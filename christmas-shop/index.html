@@ -5,21 +5,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Сhristmas-shop</title>
-  <link rel="stylesheet" type="text/css" href="./css/style.css">
+  <link rel="stylesheet" type="text/css" href="./src/css/style.css">
   <link type="image/x-icon" href="./favicon.ico" rel="shortcut icon">
 </head>
 
 <body>
-  <header class="header">
+  <header class="header" id="header">
     <div class="wrapper header__wrapper">
       <a href="./index.html" class="logo">
-        <img src="./assets/svg/snow.svg" alt="logo-snow">THE GIFTS</a>
+        <img src="./src/assets/svg/snow.svg" alt="logo-snow">THE GIFTS</a>
       <nav class="header__navigation">
         <ul class="navigation">
-          <li><a href="./gifts.html">GIFTS</a></li>
-          <li><a href="./index.html#about">ABOUT</a></li>
-          <li><a href="./index.html#best">BEST</a></li>
-          <li><a href="#footer">CONTACTS</a></li>
+          <li class="nav_item nav_item_active"><a href="./gifts.html">GIFTS</a></li>
+          <li class="nav_item"><a href="./index.html#about">ABOUT</a></li>
+          <li class="nav_item"><a href="./index.html#best">BEST</a></li>
+          <li class="nav_item"><a href="#footer">CONTACTS</a></li>
         </ul>
       </nav>
       <div class="burger"></div>
@@ -58,12 +58,16 @@
           <h2 class="slider__title_text">in the new 2025</h2>
         </div>
         <div class="slider__row">
-          <div class="row_text">Live</div>
-          <div class="picture_snowman"></div>
-          <div class="row_text">create</div>
-          <div class="picture_christmas-trees"></div>
-          <div class="row_text">Love</div>
-          <div class="picture_christmas-tree-ball"></div>
+          <div class="slider__row_line">
+            <div class="row_text">Live</div>
+            <div class="picture_snowman"></div>
+            <div class="row_text">create</div>
+            <div class="picture_christmas-trees"></div>
+            <div class="row_text">Love</div>
+            <div class="picture_christmas-tree-ball"></div>
+            <div class="row_text">Dream</div>
+            <div class="picture_fairytale-house"></div>
+          </div>
         </div>
         <div class="arrows">
           <button class="slider__button left-arrow">
@@ -88,35 +92,36 @@
           <p class="caption">Best Gifts</p>
           <h2 class="best-gifts__title_text">especially for you</h2>
         </div>
+        <div class="home_modal_root"></div>
         <div class="cards">
-          <div class="card">
+          <!-- <div class="card">
             <div class="image_gift-for-work"></div>
             <div class="card-description">
-              <h4 class="text-work">For work</h4>
+              <h4 class="category-work">For work</h4>
               <h3>Console.log Guru</h3>
             </div>
           </div>
           <div class="card">
             <div class="image_gift-for-health"></div>
             <div class="card-description">
-              <h4 class="text-health">For health</h4>
+              <h4 class="category-health">For health</h4>
               <h3>Hydration Bot</h3>
             </div>
           </div>
           <div class="card">
             <div class="image_gift-for-work"></div>
             <div class="card-description">
-              <h4 class="text-work">For work</h4>
+              <h4 class="category-work">For work</h4>
               <h3>Merge Master</h3>
             </div>
           </div>
           <div class="card">
             <div class="image_gift-for-harmony"></div>
             <div class="card-description">
-              <h4 class="text-harmony">For harmony</h4>
+              <h4 class="category-harmony">For harmony</h4>
               <h3>Spontaneous Coding Philosopher</h3>
             </div>
-          </div>
+          </div> -->
         </div>
       </div>
     </section>
@@ -131,25 +136,25 @@
             <p class="caption">The New Year is Coming Soon...</p>
             <div class="timer">
               <div class="timer_section">
-                <h2 class="timer_number">47</h2>
+                <h2 class="timer_number timer-days"></h2>
                 <h4 class="timer_word">DAYS</h4>
               </div>
               <div class="vertical-line"></div>
 
               <div class="timer_section">
-                <h2 class="timer_number">5</h2>
+                <h2 class="timer_number timer-hours"></h2>
                 <h4 class="timer_word">HOURS</h4>
               </div>
               <div class="vertical-line"></div>
 
               <div class="timer_section">
-                <h2 class="timer_number">34</h2>
+                <h2 class="timer_number timer-minutes"></h2>
                 <h4 class="timer_word">MINUTES</h4>
               </div>
               <div class="vertical-line"></div>
 
               <div class="timer_section">
-                <h2 class="timer_number">12</h2>
+                <h2 class="timer_number timer-seconds"></h2>
                 <h4 class="timer_word">SECONDS</h4>
               </div>
             </div>
@@ -222,6 +227,7 @@
       </div>
     </div>
   </footer>
+  <script src="./dist/main.js"></script>
 </body>
 
 </html>

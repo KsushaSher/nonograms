@@ -1,8 +1,14 @@
 {
   "dependencies": {
-    "sass": "^1.80.6"
+    "sass": "^1.80.6",
+    "webpack": "^5.96.1"
   },
   "scripts": {
-    "style": "sass --watch christmas-shop/css/style.scss christmas-shop/css/style.css"
+    "style": "sass --watch christmas-shop/src/css/style.scss christmas-shop/src/css/style.css",
+    "build": "webpack",
+    "dev": "webpack --watch"
+  },
+  "devDependencies": {
+    "webpack-cli": "^5.1.4"
   }
 }

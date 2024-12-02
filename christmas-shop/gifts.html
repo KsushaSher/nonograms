@@ -5,30 +5,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Сhristmas-shop</title>
-  <link rel="stylesheet" type="text/css" href="./css/style.css">
+  <link rel="stylesheet" type="text/css" href="./src/css/style.css">
   <link type="image/x-icon" href="./favicon.ico" rel="shortcut icon">
-  <style>
-    .navigation li:first-child {
-      background-color: #ff46461a;
-    }
-
-    .navigation li:first-child a {
-      color: #ff4646;
-    }
-  </style>
 </head>
 
 <body>
-  <header class="header">
+  <header class="header" id="header">
     <div class="wrapper header__wrapper">
       <a href="./index.html" class="logo">
-        <img src="./assets/svg/snow.svg" alt="logo-snow">THE GIFTS</a>
+        <img src="./src/assets/svg/snow.svg" alt="logo-snow">THE GIFTS</a>
       <nav class="header__navigation">
         <ul class="navigation">
-          <li><a href="./gifts.html">GIFTS</a></li>
-          <li><a href="./index.html#about">ABOUT</a></li>
-          <li><a href="./index.html#best">BEST</a></li>
-          <li><a href="#footer">CONTACTS</a></li>
+          <li class="nav_item nav_item_active"><a href="#header">GIFTS</a></li>
+          <li class="nav_item"><a href="./index.html#about">ABOUT</a></li>
+          <li class="nav_item"><a href="./index.html#best">BEST</a></li>
+          <li class="nav_item"><a href="#footer">CONTACTS</a></li>
         </ul>
       </nav>
       <div class="burger"></div>
@@ -41,99 +32,166 @@
           <h1 class="gifts-text">Achieve health, harmony, and inner strength</h1>
         </div>
         <div class="gifts__buttons">
-          <button type="button" class="gifts__content_button">All</button>
-          <button type="button" class="gifts__content_button">For work</button>
-          <button type="button" class="gifts__content_button">For health</button>
-          <button type="button" class="gifts__content_button">For harmony</button>
+          <button type="button" class="content_button button-selected">All</button>
+          <button type="button" class="content_button">For Work</button>
+          <button type="button" class="content_button">For Health</button>
+          <button type="button" class="content_button">For Harmony</button>
         </div>
+        <div class="modal_root">
+          <!-- <section class="background-modal">
+
+            <div class="modal">
+              <div class="button-close">
+                <div class="button-close-cross"></div>
+              </div>
+              <div class="image_gift-for-health"></div>
+              <div class="card-modal-description">
+                <h4 class="card-categories category-health">For health</h4>
+                <h3 class="card-name">Bug Magnet</h3>
+                <p class="card-description-text">Able to find bugs in code like they were placed there on purpose.</p>
+                <h4 class="superpower-title">Adds superpowers to:</h4>
+                <div class="superpower-section">
+                  <div class="superpower-name">Live</div>
+                  <div class="superpower-amount">+500</div>
+                  <div class="superpower-snowflakes">
+                    <div class="snowflake"></div>
+                    <div class="snowflake"></div>
+                    <div class="snowflake"></div>
+                    <div class="snowflake"></div>
+                    <div class="snowflake"></div>
+                  </div>
+                </div>
+                <div class="superpower-section">
+                  <div class="superpower-name">Live</div>
+                  <div class="superpower-amount">+500</div>
+                  <div class="superpower-snowflakes">
+                    <div class="snowflake"></div>
+                    <div class="snowflake"></div>
+                    <div class="snowflake"></div>
+                    <div class="snowflake"></div>
+                    <div class="snowflake"></div>
+                  </div>
+                </div>
+                <div class="superpower-section">
+                  <div class="superpower-name">Live</div>
+                  <div class="superpower-amount">+500</div>
+                  <div class="superpower-snowflakes">
+                    <div class="snowflake"></div>
+                    <div class="snowflake"></div>
+                    <div class="snowflake"></div>
+                    <div class="snowflake"></div>
+                    <div class="snowflake"></div>
+                  </div>
+                </div>
+                <div class="superpower-section">
+                  <div class="superpower-name">Live</div>
+                  <div class="superpower-amount">+500</div>
+                  <div class="superpower-snowflakes">
+                    <div class="snowflake"></div>
+                    <div class="snowflake"></div>
+                    <div class="snowflake"></div>
+                    <div class="snowflake"></div>
+                    <div class="snowflake"></div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section> -->
+        </div>
+
         <div class="gifts__cards">
-          <div class="card">
+          <!-- <div class="card work">
             <div class="image_gift-for-work"></div>
             <div class="card-description">
-              <h4 class="text-work">For work</h4>
+              <h4 class="description-text category-work">For work</h4>
               <h3>Console.log Guru</h3>
             </div>
           </div>
-          <div class="card">
+          <div class="card health">
             <div class="image_gift-for-health"></div>
             <div class="card-description">
-              <h4 class="text-health">For health</h4>
+              <h4 class="description-text category-health">For health</h4>
               <h3>Step Master</h3>
             </div>
           </div>
-          <div class="card">
+          <div class="card work">
             <div class="image_gift-for-work"></div>
             <div class="card-description">
-              <h4 class="text-work">For work</h4>
+              <h4 class="description-text category-work">For work</h4>
               <h3>Bug Magnet</h3>
             </div>
           </div>
-          <div class="card">
+          <div class="card work">
             <div class="image_gift-for-work"></div>
             <div class="card-description">
-              <h4 class="text-work">For work</h4>
+              <h4 class="description-text category-work">For work</h4>
               <h3>Shortcut Cheater</h3>
             </div>
           </div>
 
-          <div class="card">
+          <div class="card health">
             <div class="image_gift-for-health"></div>
             <div class="card-description">
-              <h4 class="text-health">For health</h4>
+              <h4 class="description-text category-health">For health</h4>
               <h3>Posture Levitation</h3>
             </div>
           </div>
-          <div class="card">
+          <div class="card harmony">
             <div class="image_gift-for-harmony"></div>
             <div class="card-description">
-              <h4 class="text-harmony">For harmony</h4>
+              <h4 class="description-text category-harmony">For harmony</h4>
               <h3>Bug Acceptance Guru</h3>
             </div>
           </div>
-          <div class="card">
+          <div class="card health">
             <div class="image_gift-for-health"></div>
             <div class="card-description">
-              <h4 class="text-health">For health</h4>
+              <h4 class="description-text category-health">For health</h4>
               <h3>Snack Resister</h3>
             </div>
           </div>
-          <div class="card">
+          <div class="card harmony">
             <div class="image_gift-for-harmony"></div>
             <div class="card-description">
-              <h4 class="text-harmony">For harmony</h4>
+              <h4 class="description-text category-harmony">For harmony</h4>
               <h3>Error Laugher</h3>
             </div>
           </div>
 
-          <div class="card">
+          <div class="card health">
             <div class="image_gift-for-health"></div>
             <div class="card-description">
-              <h4 class="text-health">For health</h4>
+              <h4 class="description-text category-health">For health</h4>
               <h3>Hydration Bot</h3>
             </div>
           </div>
-          <div class="card">
+          <div class="card work">
             <div class="image_gift-for-work"></div>
             <div class="card-description">
-              <h4 class="text-work">For work</h4>
+              <h4 class="description-text category-work">For work</h4>
               <h3>Merge Master</h3>
             </div>
           </div>
-          <div class="card">
+          <div class="card harmony">
             <div class="image_gift-for-harmony"></div>
             <div class="card-description">
-              <h4 class="text-harmony">For harmony</h4>
+              <h4 class="description-text category-harmony">For harmony</h4>
               <h3>Joy Charger</h3>
             </div>
           </div>
-          <div class="card">
+          <div class="card harmony">
             <div class="image_gift-for-harmony"></div>
             <div class="card-description">
-              <h4 class="text-harmony">For harmony</h4>
+              <h4 class="description-text category-harmony">For harmony</h4>
               <h3>Spontaneous Coding Philosopher</h3>
             </div>
-          </div>
+          </div> -->
         </div>
+      </div>
+
+      <div class="arrow-up-button">
+        <div class="arrow-up"></div>
       </div>
     </section>
   </main>
@@ -202,6 +260,7 @@
       </div>
     </div>
   </footer>
+  <script src="./dist/main.js"></script>
 </body>
 
 </html>

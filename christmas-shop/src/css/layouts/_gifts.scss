@@ -47,7 +47,7 @@
     gap: 0px;
   }
 }
-.gifts__content_button {
+.content_button {
   @include action_small();
   border-radius: 12px;
   padding: 12px 20px;
@@ -56,17 +56,17 @@
   background-color: transparent;
   cursor: pointer;
   transition: 0.5s;
-  &:first-child {
-    background-color: $color-static-white-20;
-    cursor: default;
+  @include media-mobile {
+    padding: 12px 8px;
   }
+}
+.button-selected {
+  background-color: $color-static-white-20;
+  cursor: default;
   @media (hover: hover) and (pointer: fine) {
     &:hover {
       background-color: $color-static-white-20;
     }
-  }
-  @include media-mobile {
-    padding: 12px 8px;
   }
 }
 .gifts__cards {
@@ -81,3 +81,50 @@
     grid-template-rows: repeat(auto-fill, 342px);
   }
 }
+.hidden {
+  display: none;
+}
+
+.arrow-up-button {
+  display: none;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  width: 56px;
+  height: 56px;
+  border: $color-primary 1px solid;
+  border-radius: 50%;
+  right: 30px;
+  bottom: 30px;
+  background-color: $color-static-white;
+  transition: 2s all linear;
+  .arrow-up {
+    background-image: url("../assets/svg/arrow-up.svg");
+    height: 24px;
+    width: 24px;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+}
+.active-arrow-up {
+  display: flex;
+  transition: 2s all linear;
+}
+
+// @keyframes increase_button {
+//   0% {
+//     display: none;
+//   }
+//   100% {
+//     display: flex;
+//   }
+// }
+
+// .progress_line_animation {
+//   animation-name: increase_button;
+//   animation-timing-function: linear;
+//   animation-duration: 4s;
+//   animation-iteration-count: 1;
+//   animation-play-state: running;
+// }
