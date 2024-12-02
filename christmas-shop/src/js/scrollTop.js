@@ -1,7 +1,7 @@
 const arrowUp = document.querySelector(".arrow-up-button");
 
 function hideButton() {
-  if (window.innerWidth > 768) arrowUp.classList.remove("active-arrow-up");
+  if (window.innerWidth > 768) arrowUp?.classList.remove("active-arrow-up");
   return;
 }
 const moveToTop = () => {
