@@ -4,9 +4,10 @@ const minutes_root = document.querySelector(".timer-minutes");
 const seconds_root = document.querySelector(".timer-seconds");
 
 export function getTimeToNewYear() {
-  const now = Date.now();
-  const newYear = new Date(2025, 0, 1);
-  const diff = newYear - now;
+  const now = new Date().toLocaleString("en-US", { timeZone: "Europe/Minsk" });
+  const belarusTime = new Date(now);
+  const newYear = new Date("2025-01-01T00:00:00-00:00");
+  const diff = newYear - belarusTime;
 
   const days = Math.floor(diff / 1000 / 60 / 60 / 24);
   const hours = Math.floor((diff / 1000 / 60 / 60) % 24);

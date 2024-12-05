@@ -28,6 +28,7 @@ burgerMenu.addEventListener("click", () => {
 
 const deleteClassActive = () => {
   if (window.innerWidth > 768) {
+    document.querySelector("body").classList.remove("body-no-scroll");
     const activeElements = document.querySelectorAll(".active");
     activeElements.forEach((el) => {
       el.classList.remove("active");
