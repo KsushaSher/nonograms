@@ -12,6 +12,9 @@ module.exports = {
     assetModuleFilename: 'assets/[name][ext]',
   },
   mode: 'development',
+  optimization: {
+    minimize: false,
+  },
   devtool: 'source-map',
   devServer: {
     static: {
