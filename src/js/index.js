@@ -1,10 +1,13 @@
 import '../styles/style.scss';
-import { closeDropDownOnClickOutside } from './dropDownMenu';
-import { genHeader } from './header/genHeader';
+import { genLayout } from './header/genLayout';
 
 console.log('hello');
 
 window.onload = function () {
-  genHeader();
-  closeDropDownOnClickOutside();
+  genLayout();
+};
+
+const getLevel = () => {
+  const level = document.getElementById('level').value;
+  return level;
 };

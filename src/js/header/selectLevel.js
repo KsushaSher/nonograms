@@ -1,26 +1,21 @@
+import { LEVELS } from '../constants';
 import { genElement } from '../genElement';
 
 export const selectLevel = () => {
   let level = genElement('div', { class: 'level-wrapper' }, [
-    genElement('button', { id: 'levelButton', class: 'levelButton' }, [
+    genElement('label', { class: 'levelLabel' }, [
       'Level: ',
-    ]),
-    genElement('div', { id: 'dropDown', class: 'dropDown' }, [
-      genElement(
-        'a',
-        { id: 'dropDownItem', class: 'dropDownItem', href: '#' },
-        ['Easy']
-      ),
-      genElement(
-        'a',
-        { id: 'dropDownItem', class: 'dropDownItem', href: '#' },
-        ['Medium']
-      ),
-      genElement(
-        'a',
-        { id: 'dropDownItem', class: 'dropDownItem', href: '#' },
-        ['Hard']
-      ),
+      genElement('select', { id: 'level', class: 'level' }, [
+        genElement('option', { value: LEVELS.easy, class: 'levelItem' }, [
+          LEVELS.easy,
+        ]),
+        genElement('option', { value: LEVELS.medium, class: 'levelItem' }, [
+          LEVELS.medium,
+        ]),
+        genElement('option', { value: LEVELS.hard, class: 'levelItem' }, [
+          LEVELS.hard,
+        ]),
+      ]),
     ]),
   ]);
 
