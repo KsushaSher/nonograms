@@ -1,3 +1,6 @@
+const element = document.getElementById('levelBtn');
+element?.addEventListener('click', dropDown);
+
 export const dropDown = () => {
   document.getElementById('dropDown').classList.toggle('show');
 };
