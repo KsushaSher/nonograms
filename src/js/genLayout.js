@@ -1,12 +1,12 @@
-import { genElement } from '../genElement';
+import { genElement } from './genElement';
 import { genLevel } from './genLevel';
 import { genButtonNewGame } from './genButtonNewGame';
-import { GAME_ROOT, NUMBERS } from '../constants';
-import { genKey } from '../genKey';
+import { GAME_ROOT, NUMBERS } from './constants';
+import { genKey } from './genKey';
 
 export const genLayout = () => {
   const header = genElement('header', { class: 'header' }, [
-    genElement('div', { class: 'new-game' }, [genButtonNewGame()]),
+    genButtonNewGame(),
     genElement('div', { class: 'game-parameters' }, [genLevel()]),
   ]);
   const main = genElement('main', { class: 'main' }, [
@@ -14,11 +14,9 @@ export const genLayout = () => {
       genElement('div', { class: 'inputWrapper' }, [
         genElement('input', { class: 'input' }),
       ]),
-      genElement(
-        'div',
-        { class: 'keyboard', id: 'keyboard' },
-        NUMBERS.map(genKey)
-      ),
+      genElement('div', { class: 'keyboard', id: 'keyboard' }, [
+        genElement('div', { class: 'keyboardNum' }, NUMBERS.map(genKey)),
+      ]),
       genElement('div', { class: 'controls' }, []),
     ]),
   ]);

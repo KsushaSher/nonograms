@@ -1,0 +1,67 @@
+.header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  box-sizing: border-box;
+  padding: 40px 50px;
+}
+
+.buttonNewGame {
+  padding: 5px 15px;
+  font-size: 18px;
+  border-radius: 7px;
+  border: 1.5px solid rgb(130, 136, 107);
+  background-color: rgb(180, 186, 156);
+}
+
+.game-parameters {
+}
+.content {
+}
+.inputWrapper {
+  display: flex;
+  justify-content: center;
+}
+.input {
+  font-size: 18px;
+  padding: 5px 15px;
+  border-radius: 7px;
+  border: 1.5px solid rgb(130, 136, 107);
+}
+.controls {
+}
+
+.keyboard {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  padding: 40px 0;
+}
+.keyboardNum {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+.keyboardLetter {
+  width: 700px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 7px;
+}
+.key {
+  width: 50px;
+  height: 50px;
+  font-size: 22px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  // color: #e50000;
+  color: #6d0198;
+  border: 1px solid rgb(61, 78, 0);
+  background-color: rgb(203, 223, 138);
+  border-radius: 5px;
+}

@@ -1,5 +1,5 @@
 import '../styles/style.scss';
-import { genLayout } from './header/genLayout';
+import { genLayout } from './genLayout';
 
 console.log('hello');
 

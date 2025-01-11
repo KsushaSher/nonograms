@@ -1,6 +1,6 @@
-import { changeLevel } from '../changeLevel';
-import { LEVELS } from '../constants';
-import { genElement } from '../genElement';
+import { changeLevel } from './changeLevel';
+import { LEVELS } from './constants';
+import { genElement } from './genElement';
 
 export const genLevel = () => {
   const select = genElement('select', { id: 'level', class: 'level' }, [
