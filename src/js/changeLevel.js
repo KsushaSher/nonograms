@@ -1,16 +1,28 @@
 import { LETTERS, LEVELS, NUMBERS } from './constants';
+import { genElement } from './genElement';
 import { genKey } from './genKey';
 
 export const changeLevel = (event) => {
   const valueLevel = event.target.value;
-  const keyboard = document.getElementById('keyboard');
+  const keyboardRoot = document.getElementById('keyboard');
+
+  let wrapperKeyboardNum = genElement(
+    'div',
+    { class: 'keyboardNum' },
+    NUMBERS.map(genKey)
+  );
+  let wrapperKeyboardLetter = genElement(
+    'div',
+    { class: 'keyboardLetter' },
+    LETTERS.map(genKey)
+  );
 
   keyboard.innerHTML = '';
   if (valueLevel === LEVELS.easy) {
-    keyboard.append(...NUMBERS.map(genKey));
+    keyboardRoot.append(wrapperKeyboardNum);
   } else if (valueLevel === LEVELS.medium) {
-    keyboard.append(...LETTERS.map(genKey));
+    keyboardRoot.append(wrapperKeyboardLetter);
   } else if (valueLevel === LEVELS.hard) {
-    keyboard.append(...[...NUMBERS, ...LETTERS].map(genKey));
+    keyboardRoot.append(wrapperKeyboardNum, wrapperKeyboardLetter);
   }
 };
