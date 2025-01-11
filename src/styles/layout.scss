@@ -29,6 +29,11 @@
   border: 1.5px solid rgb(130, 136, 107);
 }
 .controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding-bottom: 40px;
 }
 
 .keyboard {
