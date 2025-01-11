@@ -35,3 +35,9 @@ export const LETTERS = [
   'N',
   'M',
 ];
+
+export const arrayByLevel = {
+  1: NUMBERS,
+  2: LETTERS,
+  3: NUMBERS.concat(LETTERS),
+};

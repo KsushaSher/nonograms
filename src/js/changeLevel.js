@@ -3,6 +3,7 @@ import { genElement } from './genElement';
 import { genKey } from './genKey';
 
 export const changeLevel = (event) => {
+  const select = document.querySelector('select');
   const valueLevel = event.target.value;
   const keyboardRoot = document.getElementById('keyboard');
 
@@ -20,9 +21,12 @@ export const changeLevel = (event) => {
   keyboard.innerHTML = '';
   if (valueLevel === LEVELS.easy) {
     keyboardRoot.append(wrapperKeyboardNum);
+    select.setAttribute('data_id', '1');
   } else if (valueLevel === LEVELS.medium) {
     keyboardRoot.append(wrapperKeyboardLetter);
+    select.setAttribute('data_id', '2');
   } else if (valueLevel === LEVELS.hard) {
     keyboardRoot.append(wrapperKeyboardNum, wrapperKeyboardLetter);
+    select.setAttribute('data_id', '3');
   }
 };
