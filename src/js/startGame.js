@@ -2,23 +2,23 @@ import { arrayByLevel, NUMBERS } from './constants';
 
 export const startGame = () => {
   const isLevel = document.querySelector('.level').getAttribute('data_id');
-  let array = arrayByLevel[isLevel];
-  let randomCharacterArray = array.slice().sort(() => Math.random() - 0.5);
+  const sourceArray = arrayByLevel[isLevel];
+  const randomCharacterArray = sourceArray
+    .slice()
+    .sort(() => Math.random() - 0.5);
+  const nodeList = Array.from(document.querySelectorAll('.key'));
 
-  setInterval(() => {}, 3000);
+  randomCharacterArray.forEach((item, index) => {
+    const node = nodeList.find((key) => key.getAttribute('data_key') === item);
+    setTimeout(() => {
+      node.classList.add('activeKey');
+      setTimeout(() => {
+        node.classList.remove('activeKey');
+      }, 1500);
+    }, index * 1500); // ИЗМЕНИТЬ 1500 НА 3000!!
+    console.log('node:', node);
+  });
 
-  // showRandomChars();
-
-  console.log('array:', array);
-  console.log('randomCharacterArray:', randomCharacterArray);
+  console.log('array:', sourceArray);
+  console.log('randomCharacterArray:', randomCharacterArray); //ОСТАВИТЬ!!
 };
-
-// const showRandomChars = (array) => {
-//   if (!array || !Array.isArray(array)) {
-//     console.error('некорректный массив');
-//     return [];
-//   }
-
-//   console.log(randomArrayChars);
-//   return randomArrayChars;
-// };
