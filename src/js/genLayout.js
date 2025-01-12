@@ -30,6 +30,7 @@ export const genLayout = () => {
     genElement('section', { class: 'content' }, [
       genElement('div', { class: 'inputWrapper' }, [
         genElement('input', { class: 'input', readonly: 'readonly' }),
+        genElement('div', { class: 'wrapperMessage' }),
       ]),
       genElement('div', { class: 'keyboard', id: 'keyboard' }, [
         genElement('div', { class: 'keyboardNum' }, NUMBERS.map(genKey)),
