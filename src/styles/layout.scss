@@ -23,6 +23,14 @@
   }
 }
 
+.buttonStart {
+  position: relative;
+}
+
+.invisible {
+  display: none;
+}
+
 .gameParameters {
   display: flex;
   align-items: center;
@@ -41,10 +49,13 @@
   border: 1.5px solid rgb(130, 136, 107);
 }
 .controls {
+  height: 100px;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 20px;
+  flex-direction: column;
+  align-items: center;
+  // flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 18px;
   padding-bottom: 40px;
 }
 
