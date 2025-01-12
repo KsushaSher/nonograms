@@ -1,6 +1,6 @@
 export let variables = {
   isAttempt: true,
-  currentRound: 2,
+  currentRound: 1,
   randomCharArrayByRound: [],
-  nodeList: [],
+  nodeList: null,
 };

@@ -1,7 +1,7 @@
 export const showSymbols = (randomCharArrayByRound, nodeList) => {
   let promise = new Promise((resolve) => {
     randomCharArrayByRound.forEach((item, index) => {
-      const node = nodeList.find(
+      const node = Array.from(nodeList).find(
         (key) => key.getAttribute('data_key') === item
       );
 

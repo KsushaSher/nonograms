@@ -11,7 +11,7 @@ export const startGame = () => {
   const randomCharArray = sourceArray.slice().sort(() => Math.random() - 0.5);
 
   variables.randomCharArrayByRound = randomCharArray.slice(0, isRound * 2);
-  variables.nodeList = Array.from(document.querySelectorAll('.key'));
+  variables.nodeList = document.querySelectorAll('.key');
 
   blockUserInput();
   showSymbols(variables.randomCharArrayByRound, variables.nodeList).then(() => {
