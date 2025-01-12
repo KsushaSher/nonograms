@@ -6,15 +6,27 @@
   padding: 40px 50px;
 }
 
-.buttonNewGame {
+.buttonNewGame,
+.buttonStart,
+.buttonRepeat {
+  color: rgb(44, 45, 39);
   padding: 5px 15px;
   font-size: 18px;
   border-radius: 7px;
-  border: 1.5px solid rgb(130, 136, 107);
-  background-color: rgb(180, 186, 156);
+  border: 1.5px solid rgb(136, 141, 117);
+  background-color: rgb(221, 228, 200);
+  &:disabled {
+    color: rgb(99, 99, 95);
+    border: 1.5px solid rgb(157, 160, 147);
+    background-color: rgb(194, 200, 176);
+    cursor: not-allowed;
+  }
 }
 
-.game-parameters {
+.gameParameters {
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 .content {
 }
@@ -59,7 +71,7 @@
 .key {
   width: 50px;
   height: 50px;
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 600;
   display: flex;
   align-items: center;
@@ -72,4 +84,5 @@
 }
 .activeKey {
   background-color: rgb(227, 175, 241);
+  transform: scale(1.1);
 }

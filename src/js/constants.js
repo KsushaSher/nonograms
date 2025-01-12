@@ -36,7 +36,7 @@ export const LETTERS = [
   'M',
 ];
 
-export const arrayByLevel = {
+export const keyboardByLevel = {
   1: NUMBERS,
   2: LETTERS,
   3: NUMBERS.concat(LETTERS),

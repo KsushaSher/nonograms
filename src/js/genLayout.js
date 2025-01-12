@@ -1,15 +1,20 @@
 import { genElement } from './genElement';
 import { genLevel } from './genLevel';
-import { genButtonNewGame } from './genButtonNewGame';
 import { GAME_ROOT, NUMBERS } from './constants';
 import { startGame } from './startGame';
 import { genButtonRepeat } from './genButtonRepeat';
 import { genKey } from './genKey';
 
 export const genLayout = () => {
+  let currentRound = 3;
   const header = genElement('header', { class: 'header' }, [
-    genButtonNewGame(),
-    genElement('div', { class: 'game-parameters' }, [genLevel()]),
+    genElement('button', { class: 'buttonNewGame' }, ['New Game']),
+    genElement('div', { class: 'gameParameters' }, [
+      genLevel(),
+      genElement('div', { class: 'round', data_round: currentRound }, [
+        `Round: ${currentRound}/5`,
+      ]),
+    ]),
   ]);
 
   const buttonStart = genElement('button', { class: 'buttonStart' }, ['Start']);
