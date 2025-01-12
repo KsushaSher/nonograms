@@ -22,6 +22,8 @@ export const unblockUserInput = () => {
   buttons.forEach((el) => {
     el.disabled = false;
   });
+  // const buttonStart = document.querySelector('.buttonStart');
+  // buttonStart.disabled = true;
   document.removeEventListener('click', preventEvent, true);
   document.removeEventListener('keydown', preventEvent, true);
 };

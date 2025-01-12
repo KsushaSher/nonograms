@@ -7,6 +7,7 @@ import { variables } from './variables';
 import { repeatSequence } from './repeatSequence';
 
 export const genLayout = () => {
+  GAME_ROOT.innerHTML = '';
   const header = genElement('header', { class: 'header' }, [
     genElement('button', { class: 'buttonNewGame' }, ['New Game']),
     genElement('div', { class: 'gameParameters' }, [
@@ -22,7 +23,7 @@ export const genLayout = () => {
   const buttonStart = genElement('button', { class: 'buttonStart' }, ['Start']);
   const buttonRepeat = genElement(
     'button',
-    { class: 'buttonRepeat', disabled: 'true' },
+    { class: 'buttonRepeat', disabled: variables.toggleRepeat },
     ['Repeat the sequence']
   );
 

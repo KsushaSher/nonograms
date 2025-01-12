@@ -8,14 +8,21 @@
 
 .buttonNewGame,
 .buttonStart,
-.buttonRepeat {
+.buttonRepeat,
+.nextButtonVictory {
   color: rgb(44, 45, 39);
   padding: 5px 15px;
   font-size: 18px;
   border-radius: 7px;
   border: 1.5px solid rgb(136, 141, 117);
-  background-color: rgb(221, 228, 200);
-  &:disabled {
+  background-color: rgb(233, 240, 211);
+  &:hover,
+  &:active {
+    color: rgb(81, 95, 12);
+    background-color: rgb(247, 253, 142);
+    border: 1.5px solid rgb(103, 131, 1);
+  }
+  &[disabled='true'] {
     color: rgb(99, 99, 95);
     border: 1.5px solid rgb(157, 160, 147);
     background-color: rgb(194, 200, 176);
