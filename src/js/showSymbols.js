@@ -15,8 +15,8 @@ export const showSymbols = (randomArray) => {
           if (index === randomArray.length - 1) {
             resolve();
           }
-        }, 200);
-      }, index * 200); // ИЗМЕНИТЬ 1500 НА 3000!!
+        }, 400);
+      }, index * 400); // ИЗМЕНИТЬ 1500 НА 3000!!
     });
   });
   console.log('randomArray:', randomArray); // НЕ УДАЛЯТЬ!

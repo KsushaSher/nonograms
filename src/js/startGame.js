@@ -1,22 +1,24 @@
 import { blockUserInput, unblockUserInput } from './changePageInteraction';
+import { genLayout } from './Components/genLayout';
 import { keyboardByLevel } from './constants';
-import { processUserInput } from './processUserInput';
+import { findRootMessage, findSelect } from './findElements';
+import { startUserInput } from './startUserInput';
 import { showSymbols } from './showSymbols';
 import { variables } from './variables';
+import { changeLevel } from './changeLevel';
 
 export const startGame = (repeat = false) => {
   const randomArray = repeat
     ? variables.randomArrayByRound
     : genRandomArrayByRound();
 
-  console.log('randomArray:', randomArray);
-
   blockUserInput();
   showSymbols(randomArray).then(() => {
     unblockUserInput();
     toggleButtonStart();
-    processUserInput();
+    startUserInput();
   });
+  findSelect().removeEventListener('change', changeLevel);
 };
 
 export const genRandomArrayByRound = () => {
@@ -34,4 +36,12 @@ export const toggleButtonStart = () => {
     buttonStart.classList.remove('invisible');
   }
   buttonStart?.classList.add('invisible');
+};
+
+export const startNewGame = () => {
+  findRootMessage().innerHtml = '';
+  variables.toggleRepeat = true;
+  variables.currentRound = 1;
+  variables.randomArrayByRound = [];
+  genLayout();
 };

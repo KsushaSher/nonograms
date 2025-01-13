@@ -22,7 +22,7 @@
     background-color: rgb(247, 253, 142);
     border: 1.5px solid rgb(103, 131, 1);
   }
-  &[disabled='true'] {
+  &[disabled] {
     color: rgb(99, 99, 95);
     border: 1.5px solid rgb(157, 160, 147);
     background-color: rgb(194, 200, 176);

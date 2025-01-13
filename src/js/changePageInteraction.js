@@ -1,7 +1,5 @@
-const getButtons = () =>
-  document.querySelectorAll(
-    '.buttonStart, .buttonNewGame, .level, .buttonStart, .buttonRepeat, .input'
-  );
+import { findGetButtons } from './findElements';
+import { variables } from './variables';
 
 const preventEvent = (event) => {
   event.stopPropagation();
@@ -9,7 +7,7 @@ const preventEvent = (event) => {
 };
 
 export const blockUserInput = () => {
-  const buttons = getButtons();
+  const buttons = findGetButtons();
   buttons.forEach((el) => {
     el.disabled = true;
   });
@@ -18,12 +16,15 @@ export const blockUserInput = () => {
 };
 
 export const unblockUserInput = () => {
-  const buttons = getButtons();
+  const buttons = findGetButtons();
   buttons.forEach((el) => {
     el.disabled = false;
   });
-  // const buttonStart = document.querySelector('.buttonStart');
-  // buttonStart.disabled = true;
+
+  if (!variables.toggleRepeat) {
+    const buttonRepeat = document.querySelector('.buttonRepeat');
+    buttonRepeat.disabled = 'true';
+  }
   document.removeEventListener('click', preventEvent, true);
   document.removeEventListener('keydown', preventEvent, true);
 };

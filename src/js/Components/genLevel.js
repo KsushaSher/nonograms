@@ -4,7 +4,7 @@ import { variables } from '../variables';
 import { genElement } from './genElement';
 
 export const genLevel = () => {
-  const select = genElement('select', { id: 'level', class: 'level' }, [
+  const select = genElement('select', { class: 'level' }, [
     genElement(
       'option',
       {

@@ -1,15 +1,18 @@
 import { genElement } from './genElement';
 import { genLevel } from './genLevel';
 import { GAME_ROOT, NUMBERS } from '../constants';
-import { startGame } from '../startGame';
+import { startGame, startNewGame } from '../startGame';
 import { variables } from '../variables';
 import { repeatSequence } from '../repeatSequence';
 import { genKeyboard } from './genKeyboard';
 
 export const genLayout = () => {
   GAME_ROOT.innerHTML = '';
+  const buttonNewGame = genElement('button', { class: 'buttonNewGame' }, [
+    'New Game',
+  ]);
   const header = genElement('header', { class: 'header' }, [
-    genElement('button', { class: 'buttonNewGame' }, ['New Game']),
+    buttonNewGame,
     genElement('div', { class: 'gameParameters' }, [
       genLevel(),
       genElement(
@@ -40,6 +43,7 @@ export const genLayout = () => {
 
   GAME_ROOT.append(header, main);
 
+  buttonNewGame.addEventListener('click', startNewGame);
   buttonStart.addEventListener('click', () => startGame());
   buttonRepeat.addEventListener('click', repeatSequence);
 };
