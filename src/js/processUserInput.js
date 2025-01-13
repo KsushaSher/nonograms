@@ -75,7 +75,6 @@ const showMessageVictory = () => {
   nextButtonVictory.addEventListener('click', moveNextRound);
   //еще один обработчик
   root.innerHTML = '';
-  root.append(message);
   const controls = document.querySelector('.controls');
   controls.innerHTML = '';
   controls.prepend(nextButtonVictory);
