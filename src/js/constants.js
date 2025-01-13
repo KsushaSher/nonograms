@@ -37,7 +37,7 @@ export const LETTERS = [
 ];
 
 export const keyboardByLevel = {
-  1: NUMBERS,
-  2: LETTERS,
-  3: NUMBERS.concat(LETTERS),
+  [LEVELS.easy]: NUMBERS,
+  [LEVELS.medium]: LETTERS,
+  [LEVELS.hard]: NUMBERS.concat(LETTERS),
 };

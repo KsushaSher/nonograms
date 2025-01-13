@@ -1,5 +1,5 @@
-import { genElement } from './genElement';
-import { genLayout } from './genLayout';
+import { genElement } from './Components/genElement';
+import { genLayout } from './Components/genLayout';
 import { showSymbols } from './showSymbols';
 import { toggleButtonStart } from './startGame';
 import { variables } from './variables';
@@ -13,10 +13,20 @@ export const processUserInput = () => {
   variables.nodeList.forEach((node) => {
     node.addEventListener('click', checkReceivedValue);
   });
+  document.addEventListener('keydown', checkReceivedValue);
 };
 
 const checkReceivedValue = (e) => {
-  let currentValue = e.target.getAttribute('data_key');
+  let currentValue;
+  // console.log(e);
+
+  if (e.type === 'click') {
+    currentValue = e.target.getAttribute('data_key');
+  } else if (e.type === 'keydown') {
+    currentValue = e.key.toUpperCase();
+  }
+  if (!currentValue) return;
+
   setValueOnInput(currentValue);
   const userChars = getInput().value.split('');
   const randomChars = variables.randomCharArrayByRound;
@@ -91,7 +101,9 @@ const moveNextRound = () => {
 };
 
 const setValueOnInput = (value) => {
+  // if (Array.from(variables.nodeList).includes(value)) {
   getInput().setAttribute('value', `${getInput().value}${value}`);
+  // }
 };
 const clearValueOnInput = (value) => {
   getInput().setAttribute('value', `${getInput().value}${value}`);

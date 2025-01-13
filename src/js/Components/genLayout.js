@@ -1,10 +1,11 @@
 import { genElement } from './genElement';
 import { genLevel } from './genLevel';
-import { GAME_ROOT, NUMBERS } from './constants';
-import { startGame } from './startGame';
+import { GAME_ROOT, NUMBERS } from '../constants';
+import { startGame } from '../startGame';
 import { genKey } from './genKey';
-import { variables } from './variables';
-import { repeatSequence } from './repeatSequence';
+import { variables } from '../variables';
+import { repeatSequence } from '../repeatSequence';
+import { genKeyboard } from './genKeyboard';
 
 export const genLayout = () => {
   GAME_ROOT.innerHTML = '';
@@ -33,9 +34,7 @@ export const genLayout = () => {
         genElement('input', { class: 'input', readonly: 'readonly' }),
         genElement('div', { class: 'wrapperMessage' }),
       ]),
-      genElement('div', { class: 'keyboard', id: 'keyboard' }, [
-        genElement('div', { class: 'keyboardNum' }, NUMBERS.map(genKey)),
-      ]),
+      genElement('div', { class: 'keyboard', id: 'keyboard' }, genKeyboard()),
       genElement('div', { class: 'controls' }, [buttonStart, buttonRepeat]),
     ]),
   ]);

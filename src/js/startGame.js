@@ -5,9 +5,8 @@ import { showSymbols } from './showSymbols';
 import { variables } from './variables';
 
 export const startGame = () => {
-  const isLevel = document.querySelector('.level').getAttribute('data_id');
   const isRound = document.querySelector('.round').getAttribute('data_round');
-  const sourceArray = keyboardByLevel[isLevel];
+  const sourceArray = keyboardByLevel[variables.valueLevel];
   const randomCharArray = sourceArray.slice().sort(() => Math.random() - 0.5);
 
   variables.randomCharArrayByRound = randomCharArray.slice(0, isRound * 2);
