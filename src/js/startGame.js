@@ -5,7 +5,6 @@ import { findRootMessage, findSelect } from './findElements';
 import { startUserInput } from './startUserInput';
 import { showSymbols } from './showSymbols';
 import { variables } from './variables';
-import { changeLevel } from './changeLevel';
 
 export const startGame = (repeat = false) => {
   const randomArray = repeat
@@ -18,7 +17,7 @@ export const startGame = (repeat = false) => {
     toggleButtonStart();
     startUserInput();
   });
-  findSelect().removeEventListener('change', changeLevel);
+  findSelect().setAttribute('disabled', 'disabled');
 };
 
 export const genRandomArrayByRound = () => {

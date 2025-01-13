@@ -2,12 +2,16 @@ import { disabledInput } from './changePageInteraction';
 import { genElement } from './Components/genElement';
 import { genLayout } from './Components/genLayout';
 import { keyboardByLevel } from './constants';
-import { findInput, findKeys, findRootMessage } from './findElements';
+import {
+  findInput,
+  findKeys,
+  findRepeat,
+  findRootMessage,
+} from './findElements';
 import { startGame, toggleButtonStart } from './startGame';
 import { variables } from './variables';
 
 export const startUserInput = () => {
-  findInput().focus();
   findKeys().forEach((node) => {
     node.addEventListener('click', checkReceivedValue);
   });
@@ -15,7 +19,6 @@ export const startUserInput = () => {
 };
 
 const endUserInput = () => {
-  findInput().blur();
   findKeys().forEach((node) => {
     node.removeEventListener('click', checkReceivedValue);
   });
@@ -30,6 +33,9 @@ const checkReceivedValue = (e) => {
     currentValue = e.key.toUpperCase();
   }
   if (!currentValue) return;
+
+  highlightSymbol(currentValue);
+
   setValueOnInput(currentValue);
   const userChars = findInput().value;
   const randomChars = variables.randomArrayByRound.join('');
@@ -44,22 +50,24 @@ const checkReceivedValue = (e) => {
 };
 
 const showMessageError = () => {
-  const nextButton = genElement('button', { class: 'nextButton' }, ['Next']);
   const message = genElement('div', { class: 'errorMessage' }, [
     genElement('div', { class: 'content' }, ['Error!']),
   ]);
-  nextButton.addEventListener('click', moveCurrentRound);
+  const buttonRepeat = findRepeat();
 
   findRootMessage().innerHTML = '';
   findRootMessage().append(message);
   const controls = document.querySelector('.controls');
   controls.innerHTML = '';
-  if (variables.toggleRepeat) controls.prepend(nextButton);
+  if (variables.toggleRepeat) {
+    controls.prepend(buttonRepeat);
+  } else {
+    controls.prepend(buttonRepeat);
+  }
   endUserInput();
 };
 
 const showMessageVictory = (levelSix = false) => {
-  if (levelSix) console.log('level 6');
   const nextButton = genElement('button', { class: 'nextButton' }, ['Next']);
   const message = genElement('div', { class: 'victoryMessage' }, [
     genElement('div', { class: 'content' }, [
@@ -72,17 +80,14 @@ const showMessageVictory = (levelSix = false) => {
   findRootMessage().append(message);
   const controls = document.querySelector('.controls');
   controls.innerHTML = '';
-  if (!levelSix) controls.prepend(nextButton);
+  if (!levelSix) {
+    controls.prepend(nextButton);
+  } else {
+    controls.prepend(findRepeat());
+  }
   endUserInput();
 };
 
-const moveCurrentRound = () => {
-  findRootMessage().innerHTML = '';
-  variables.toggleRepeat = false;
-  genLayout();
-  toggleButtonStart();
-  startGame(true);
-};
 const moveNextRound = () => {
   findRootMessage().innerHTML = '';
   variables.toggleRepeat = true;
@@ -95,8 +100,22 @@ const moveNextRound = () => {
 const setValueOnInput = (value) => {
   const keyboardSymbols = keyboardByLevel[variables.valueLevel];
   if (keyboardSymbols.includes(value)) {
-    findInput().setAttribute('value', `${findInput().value}${value}`);
+    const input = findInput();
+    input.value = `${input.value}${value}`;
   }
+};
+
+const highlightSymbol = (currentValue) => {
+  let charNode = document.querySelector(`[data_key="${currentValue}"]`);
+  let promise = new Promise((resolve) => {
+    findKeys().forEach((item) => item.classList.remove('activeKey'));
+    charNode.classList.add('activeKey');
+    setTimeout(() => {
+      charNode.classList.remove('activeKey');
+      resolve();
+    }, 400);
+  });
+  return promise;
 };
 
 // console.log('e', e);
