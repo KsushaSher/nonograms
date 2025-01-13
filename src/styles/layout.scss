@@ -9,7 +9,7 @@
 .buttonNewGame,
 .buttonStart,
 .buttonRepeat,
-.nextButtonVictory {
+.nextButton {
   color: rgb(44, 45, 39);
   padding: 5px 15px;
   font-size: 18px;
@@ -43,13 +43,11 @@
   align-items: center;
   gap: 20px;
 }
-.content {
-}
 .inputWrapper {
   height: 90px;
   display: flex;
   flex-direction: column;
-  justify-content: center;
+  justify-content: flex-start;
   align-items: center;
 }
 .input {
@@ -64,18 +62,16 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  // flex-wrap: wrap;
   justify-content: flex-end;
   gap: 18px;
   padding-bottom: 40px;
 }
-
 .keyboard {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 10px;
-  padding: 40px 0;
+  padding: 40px 0 20px;
 }
 .keyboardNum {
   display: flex;
@@ -98,7 +94,6 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  // color: #e50000;
   color: #6d0198;
   border: 1px solid rgb(61, 78, 0);
   background-color: rgb(203, 223, 138);

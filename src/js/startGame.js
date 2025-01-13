@@ -4,28 +4,34 @@ import { processUserInput } from './processUserInput';
 import { showSymbols } from './showSymbols';
 import { variables } from './variables';
 
-export const startGame = () => {
-  const isRound = document.querySelector('.round').getAttribute('data_round');
-  const sourceArray = keyboardByLevel[variables.valueLevel];
-  const randomCharArray = sourceArray.slice().sort(() => Math.random() - 0.5);
+export const startGame = (repeat = false) => {
+  const randomArray = repeat
+    ? variables.randomArrayByRound
+    : genRandomArrayByRound();
 
-  variables.randomCharArrayByRound = randomCharArray.slice(0, isRound * 2);
-  variables.nodeList = document.querySelectorAll('.key');
+  console.log('randomArray:', randomArray);
 
   blockUserInput();
-  showSymbols(variables.randomCharArrayByRound, variables.nodeList).then(() => {
+  showSymbols(randomArray).then(() => {
     unblockUserInput();
     toggleButtonStart();
     processUserInput();
   });
+};
 
-  console.log('randomCharArrayByRound:', variables.randomCharArrayByRound); // НЕ УДАЛЯТЬ!
+export const genRandomArrayByRound = () => {
+  const round = variables.currentRound;
+  const sourceArray = keyboardByLevel[variables.valueLevel];
+  const randomCharArray = sourceArray.slice().sort(() => Math.random() - 0.5);
+  const randomCharArrayByRound = randomCharArray.slice(0, round * 1); // ИЗМЕНИТЬ НА *2 !!!
+  variables.randomArrayByRound = randomCharArrayByRound;
+  return randomCharArrayByRound;
 };
 
 export const toggleButtonStart = () => {
   let buttonStart = document.querySelector('.buttonStart');
-  if (buttonStart.classList.contains('invisible')) {
+  if (buttonStart?.classList.contains('invisible')) {
     buttonStart.classList.remove('invisible');
   }
-  buttonStart.classList.add('invisible');
+  buttonStart?.classList.add('invisible');
 };
