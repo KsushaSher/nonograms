@@ -1,0 +1,58 @@
+@import "../abstract/constants";
+.cta {
+  display: flex;
+  justify-content: center;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 60px 0;
+  border-radius: 0 0 20px 20px;
+  background-image: url("../assets/bg-snow.png"), url("../assets/bg-forest.png");
+  background-color: $color-primary;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.cta_wrapper {
+  display: flex;
+  align-items: center;
+  padding: 60px 0;
+}
+.cta__content {
+  max-width: 426px;
+  padding: 60px 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+}
+.cta__content_text {
+  color: $color-static-white;
+  text-align: center;
+}
+.timer {
+  background-color: $color-static-white-40;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  margin-top: 8px;
+  padding: 8px 12px 12px 12px;
+}
+
+.timer_word,
+.timer_number {
+  color: $color-static-white;
+}
+.timer_section {
+  width: 80px;
+  height: 52px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.vertical-line {
+  height: 20px;
+  border-left: 1px solid $color-static-white-40;
+}

@@ -1,0 +1,80 @@
+@import "../abstract/constants";
+.best-gifts {
+  display: flex;
+  padding: 60px 0;
+  background-image: url("../assets/bg-snow.png");
+  background-color: $color-primary;
+  max-width: 1440px;
+  margin: 0 auto;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.best-gifts__title_text {
+  color: $color-static-white;
+  text-align: center;
+  margin: 12px 0 0 0;
+}
+.cards {
+  padding-top: 20px;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.card {
+  background-color: $color-content-background;
+  border-radius: 20px;
+  overflow: hidden;
+  flex-grow: 0;
+  flex-shrink: 0;
+  width: 310px;
+  transition: 0.5s;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      color: $color-primary;
+      cursor: pointer;
+    }
+  }
+}
+.image_gift-for-work {
+  background-image: url("../assets/gift-for-work.png");
+  height: 230px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.image_gift-for-health {
+  background-image: url("../assets/gift-for-health.png");
+  height: 230px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.image_gift-for-harmony {
+  background-image: url("../assets/gift-for-harmony.png");
+  height: 230px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+}
+.card-description {
+  box-sizing: border-box;
+  height: 112px;
+  padding: 20px;
+  background-color: $color-static-white;
+  border-radius: 20px;
+}
+.category-work {
+  margin: 0;
+  color: $color-tag-purple;
+  padding-bottom: 8px;
+}
+.category-health {
+  color: $color-tag-green;
+  padding-bottom: 8px;
+}
+.category-harmony {
+  color: $color-tag-pink;
+  padding-bottom: 8px;
+}

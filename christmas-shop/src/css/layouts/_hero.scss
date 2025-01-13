@@ -1,0 +1,56 @@
+@import "../abstract/constants";
+
+.hero {
+  display: flex;
+  align-items: center;
+  background-image: url("../assets/bg-ball.png"), url("../assets/bg-snow.png");
+  background-color: $color-primary;
+  border-radius: 20px 20px 0 0;
+  height: 524px;
+  max-width: 1440px;
+  margin: 0 auto;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  @include media-mobile {
+    height: 572px;
+  }
+}
+.hero__content {
+  padding: 60px 0;
+  max-width: 426px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+}
+.caption {
+  margin: 0;
+  color: $color-static-white;
+  @include caption();
+  text-align: center;
+}
+.hero-text {
+  color: $color-static-white;
+  @include header_1();
+  text-align: center;
+  @include media-mobile {
+  }
+}
+.hero__content_button {
+  border-radius: 20px;
+  padding: 20px 32px;
+  cursor: pointer;
+  border: none;
+  color: $color-static-white;
+  background-color: $color-text-dark;
+  @include action_small();
+  transition: 0.5s;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background-color: $color-static-white;
+      color: $color-text-dark;
+    }
+  }
+}

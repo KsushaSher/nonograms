@@ -1,0 +1,99 @@
+$color-primary: #ff4646;
+$color-primary-10: #ff46461a;
+$color-dark: #181c29;
+
+$color-static-white: #ffffff;
+$color-static-white-40: #ffffff66;
+$color-static-white-20: #ffffff33;
+
+$color-tag-purple: #4361ff;
+$color-tag-pink: #ff43f7;
+$color-tag-green: #06a44f;
+
+$color-content-background: #ecf3f8;
+$color-overlay: #181c29cc;
+$color-text-dark: #181c29;
+
+$content-width: 1276px;
+$tablet-width: 768px;
+$mobile-width: 380px;
+
+@mixin header_1 {
+  font-family: "Montserrat";
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 150%;
+  letter-spacing: 5.6px;
+  text-transform: uppercase;
+}
+@mixin header_2 {
+  font-family: "Montserrat";
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 152%;
+  letter-spacing: 3.84px;
+  text-transform: uppercase;
+}
+@mixin header_3 {
+  font-family: "Montserrat";
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 152%;
+  letter-spacing: 1.28px;
+  text-transform: uppercase;
+}
+@mixin header_4 {
+  font-family: "Montserrat";
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 130%;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+@mixin paragraph {
+  font-family: "Montserrat", Verdana, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 148%;
+}
+@mixin action_large {
+  font-family: "Montserrat";
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 152%;
+  letter-spacing: 3.84px;
+  text-transform: uppercase;
+}
+@mixin action_small {
+  font-family: "Montserrat", Verdana, sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 130%;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+@mixin caption {
+  font-family: "Allura";
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 100%;
+  letter-spacing: 1.2px;
+}
+@mixin slider_text {
+  font-family: "Montserrat";
+  font-size: 80px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+@mixin media-tablet {
+  @media (max-width: 1439px) {
+    @content;
+  }
+}
+@mixin media-mobile {
+  @media (max-width: 767px) {
+    @content;
+  }
+}
