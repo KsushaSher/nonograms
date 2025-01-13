@@ -2,7 +2,7 @@ import { findKeys } from './findElements';
 import { variables } from './variables';
 
 export const showSymbols = (randomArray) => {
-  variables.randomArrayByRound = randomArray; // перезаписать перемешанный arr для repeat
+  variables.randomArrayByRound = randomArray;
   let promise = new Promise((resolve) => {
     randomArray.forEach((item, index) => {
       const node = Array.from(findKeys()).find(
@@ -15,10 +15,10 @@ export const showSymbols = (randomArray) => {
           if (index === randomArray.length - 1) {
             resolve();
           }
-        }, 400);
-      }, index * 400); // ИЗМЕНИТЬ 1500 НА 3000!!
+        }, 3000);
+      }, index * 3000);
     });
   });
-  console.log('randomArray:', randomArray); // НЕ УДАЛЯТЬ!
+  console.log('randomArray:', randomArray);
   return promise;
 };

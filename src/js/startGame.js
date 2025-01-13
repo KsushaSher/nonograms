@@ -24,7 +24,7 @@ export const genRandomArrayByRound = () => {
   const round = variables.currentRound;
   const sourceArray = keyboardByLevel[variables.valueLevel];
   const randomCharArray = sourceArray.slice().sort(() => Math.random() - 0.5);
-  const randomCharArrayByRound = randomCharArray.slice(0, round * 1); // ИЗМЕНИТЬ НА *2 !!!
+  const randomCharArrayByRound = randomCharArray.slice(0, round * 2);
   variables.randomArrayByRound = randomCharArrayByRound;
   return randomCharArrayByRound;
 };

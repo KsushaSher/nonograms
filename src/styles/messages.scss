@@ -5,6 +5,9 @@
   margin-top: 10px;
   gap: 5px;
   position: relative;
+  @media (max-width: 767px) {
+    font-size: 16px;
+  }
 }
 .victoryMessage {
   color: rgb(53, 99, 0);
@@ -13,4 +16,7 @@
   margin-top: 10px;
   gap: 5px;
   position: relative;
+  @media (max-width: 767px) {
+    font-size: 16px;
+  }
 }

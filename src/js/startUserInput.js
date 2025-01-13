@@ -1,4 +1,3 @@
-import { disabledInput } from './changePageInteraction';
 import { genElement } from './Components/genElement';
 import { genLayout } from './Components/genLayout';
 import { keyboardByLevel } from './constants';
@@ -109,13 +108,11 @@ const highlightSymbol = (currentValue) => {
   let charNode = document.querySelector(`[data_key="${currentValue}"]`);
   let promise = new Promise((resolve) => {
     findKeys().forEach((item) => item.classList.remove('activeKey'));
-    charNode.classList.add('activeKey');
+    charNode?.classList.add('activeKey');
     setTimeout(() => {
-      charNode.classList.remove('activeKey');
+      charNode?.classList.remove('activeKey');
       resolve();
     }, 400);
   });
   return promise;
 };
-
-// console.log('e', e);

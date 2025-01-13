@@ -8,7 +8,7 @@ export const repeatSequence = () => {
   const buttonRepeat = document.querySelector('.buttonRepeat');
   if (variables.toggleRepeat) {
     startGame(true);
-    variables.toggleRepeat = false; //попытки больше нет
+    variables.toggleRepeat = false;
     buttonRepeat.disabled = true;
   }
 };

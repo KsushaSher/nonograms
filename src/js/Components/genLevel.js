@@ -37,8 +37,6 @@ export const genLevel = () => {
   let level = genElement('div', { class: 'level-wrapper' }, [
     genElement('label', { class: 'levelLabel' }, ['Level: ', select]),
   ]);
-
   select.addEventListener('change', changeLevel);
-
   return level;
 };
