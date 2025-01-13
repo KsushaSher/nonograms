@@ -2,7 +2,6 @@ import { genElement } from './genElement';
 import { genLevel } from './genLevel';
 import { GAME_ROOT, NUMBERS } from '../constants';
 import { startGame } from '../startGame';
-import { genKey } from './genKey';
 import { variables } from '../variables';
 import { repeatSequence } from '../repeatSequence';
 import { genKeyboard } from './genKeyboard';
@@ -41,6 +40,6 @@ export const genLayout = () => {
 
   GAME_ROOT.append(header, main);
 
-  buttonStart.addEventListener('click', startGame);
+  buttonStart.addEventListener('click', () => startGame());
   buttonRepeat.addEventListener('click', repeatSequence);
 };

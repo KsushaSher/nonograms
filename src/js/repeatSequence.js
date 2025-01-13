@@ -1,17 +1,12 @@
-import { blockUserInput, unblockUserInput } from './changePageInteraction';
-import { showSymbols } from './showSymbols';
+import { unblockUserInput } from './changePageInteraction';
+import { startGame } from './startGame';
 import { variables } from './variables';
 
 export const repeatSequence = () => {
   const buttonRepeat = document.querySelector('.buttonRepeat');
   if (variables.isAttempt) {
-    blockUserInput();
-    showSymbols(variables.randomCharArrayByRound, variables.nodeList).then(
-      () => {
-        unblockUserInput();
-        buttonRepeat.disabled = true;
-      }
-    );
-    variables.isAttempt = false;
+    startGame(true);
+    buttonRepeat.disabled = true;
+    variables.isAttempt = false; //попытки больше нет
   }
 };

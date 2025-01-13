@@ -1,20 +1,24 @@
-export const showSymbols = (randomCharArrayByRound, nodeList) => {
+import { findKeys } from './findElements';
+import { variables } from './variables';
+
+export const showSymbols = (randomArray) => {
+  variables.randomArrayByRound = randomArray; // перезаписать перемешанный arr для repeat
   let promise = new Promise((resolve) => {
-    randomCharArrayByRound.forEach((item, index) => {
-      const node = Array.from(nodeList).find(
+    randomArray.forEach((item, index) => {
+      const node = Array.from(findKeys()).find(
         (key) => key.getAttribute('data_key') === item
       );
-
       setTimeout(() => {
         node.classList.add('activeKey');
         setTimeout(() => {
           node.classList.remove('activeKey');
-          if (index === randomCharArrayByRound.length - 1) {
+          if (index === randomArray.length - 1) {
             resolve();
           }
-        }, 500);
-      }, index * 500); // ИЗМЕНИТЬ 1500 НА 3000!!
+        }, 200);
+      }, index * 200); // ИЗМЕНИТЬ 1500 НА 3000!!
     });
   });
+  console.log('randomArray:', randomArray); // НЕ УДАЛЯТЬ!
   return promise;
 };

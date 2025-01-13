@@ -1,7 +1,8 @@
 import { genElement } from './Components/genElement';
 import { genLayout } from './Components/genLayout';
-import { showSymbols } from './showSymbols';
-import { toggleButtonStart } from './startGame';
+import { keyboardByLevel } from './constants';
+import { findKeys, root } from './findElements';
+import { startGame, toggleButtonStart } from './startGame';
 import { variables } from './variables';
 
 const getInput = () => {
@@ -10,7 +11,7 @@ const getInput = () => {
 
 export const processUserInput = () => {
   getInput().focus();
-  variables.nodeList.forEach((node) => {
+  findKeys().forEach((node) => {
     node.addEventListener('click', checkReceivedValue);
   });
   document.addEventListener('keydown', checkReceivedValue);
@@ -18,8 +19,6 @@ export const processUserInput = () => {
 
 const checkReceivedValue = (e) => {
   let currentValue;
-  // console.log(e);
-
   if (e.type === 'click') {
     currentValue = e.target.getAttribute('data_key');
   } else if (e.type === 'keydown') {
@@ -28,84 +27,70 @@ const checkReceivedValue = (e) => {
   if (!currentValue) return;
 
   setValueOnInput(currentValue);
-  const userChars = getInput().value.split('');
-  const randomChars = variables.randomCharArrayByRound;
-  userChars.forEach((userChar, index) => {
-    if (userChar !== randomChars[index]) {
-      showMessageError();
-      variables.nodeList.forEach((node) => {
-        node.removeEventListener('click', checkReceivedValue);
-      });
-    } else if (
-      userChars.length === randomChars.length &&
-      userChar === randomChars[index]
-    ) {
-      showMessageVictory();
-      variables.nodeList.forEach((node) => {
-        node.removeEventListener('click', checkReceivedValue);
-      });
-    }
-  });
+  const userChars = getInput().value;
+  const randomChars = variables.randomArrayByRound.join('');
+  if (randomChars.startsWith(userChars)) {
+    if (randomChars.length === userChars.length)
+      variables.currentRound === 5
+        ? showMessageVictory(true)
+        : showMessageVictory();
+  } else {
+    showMessageError();
+  }
 };
 
 const showMessageError = () => {
-  const root = document.querySelector('.wrapperMessage');
-  root.innerHTML = '';
+  const nextButton = genElement('button', { class: 'nextButton' }, ['Next']);
   const message = genElement('div', { class: 'errorMessage' }, [
-    genElement('button', { class: 'closeButton' }, ['×']),
     genElement('div', { class: 'content' }, ['Error!']),
-    genElement('button', { class: 'nextButtonError' }, ['Next']),
   ]);
-  root.append(message);
-};
+  nextButton.addEventListener('click', moveCurrentRound);
 
-const showMessageVictory = () => {
-  const root = document.querySelector('.wrapperMessage');
-  const closeButton = genElement('button', { class: 'closeButton' }, ['×']);
-  const nextButtonVictory = genElement(
-    'button',
-    { class: 'nextButtonVictory' },
-    ['Next']
-  );
-  const message = genElement('div', { class: 'victoryMessage' }, [
-    closeButton,
-    genElement('div', { class: 'content' }, ['You passed the round!']),
-  ]);
-
-  nextButtonVictory.addEventListener('click', moveNextRound);
-  //еще один обработчик
-  root.innerHTML = '';
+  root().innerHTML = '';
+  root().append(message);
   const controls = document.querySelector('.controls');
   controls.innerHTML = '';
-  controls.prepend(nextButtonVictory);
+  controls.prepend(nextButton);
 };
 
-const moveNextRound = () => {
-  const root = document.querySelector('.wrapperMessage');
-  root.innerHTML = '';
+const showMessageVictory = (levelSix = false) => {
+  if (levelSix) console.log('level 6');
+  const nextButton = genElement('button', { class: 'nextButton' }, ['Next']);
+  const message = genElement('div', { class: 'victoryMessage' }, [
+    genElement('div', { class: 'content' }, [
+      levelSix ? 'You won!!!' : 'You passed the round!',
+    ]),
+  ]);
+  if (!levelSix) nextButton.addEventListener('click', moveNextRound);
 
-  // const controls = document.querySelector('.controls');
-  // const buttonRepeat = document.querySelector('.buttonRepeat');
-  // controls.innerHTML = '';
-  // controls.append(buttonRepeat);
+  root().innerHTML = '';
+  root().append(message);
+  const controls = document.querySelector('.controls');
+  controls.innerHTML = '';
+  if (!levelSix) controls.prepend(nextButton);
+};
+
+const moveCurrentRound = () => {
+  // root().innerHTML = '';
   variables.toggleRepeat = false;
-  console.log('variables.toggleRepeat', variables.toggleRepeat);
-
-  variables.currentRound = variables.currentRound + 1;
+  // genLayout();
+  toggleButtonStart();
+  startGame(true);
+};
+const moveNextRound = () => {
+  // root().innerHTML = '';
+  variables.toggleRepeat = false;
+  variables.currentRound += 1;
   genLayout();
   toggleButtonStart();
-  showSymbols(variables.randomCharArrayByRound, variables.nodeList);
-
-  // console.log('variables.currentRound ', variables.currentRound);
+  startGame();
 };
 
 const setValueOnInput = (value) => {
-  // if (Array.from(variables.nodeList).includes(value)) {
-  getInput().setAttribute('value', `${getInput().value}${value}`);
-  // }
-};
-const clearValueOnInput = (value) => {
-  getInput().setAttribute('value', `${getInput().value}${value}`);
+  const keyboardSymbols = keyboardByLevel[variables.valueLevel];
+  if (keyboardSymbols.includes(value)) {
+    getInput().setAttribute('value', `${getInput().value}${value}`);
+  }
 };
 
 // console.log('e', e);
