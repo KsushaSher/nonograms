@@ -157,8 +157,12 @@ const genLevel = () => {
 ;// ./src/js/findElements.js
 const findKeys = () => document.querySelectorAll('.key');
 const findRootMessage = () => document.querySelector('.wrapperMessage');
+const findInputWrapper = () => document.querySelector('.inputWrapper');
 const findInput = () => document.querySelector('.input');
 const findSelect = () => document.querySelector('.level');
+const findControls = () => document.querySelector('.controls');
+const findGameParameters = () =>
+  document.querySelector('.gameParameters');
 const findRepeat = () => document.querySelector('.buttonRepeat');
 const findGetButtons = () =>
   document.querySelectorAll(
@@ -245,7 +249,7 @@ const checkReceivedValue = (e) => {
 
 const showMessageError = () => {
   const message = genElement('div', { class: 'errorMessage' }, [
-    genElement('div', { class: 'content' }, ['Error!']),
+    genElement('div', { class: 'main' }, ['Error!']),
   ]);
   const buttonRepeat = findRepeat();
 
@@ -264,7 +268,7 @@ const showMessageError = () => {
 const showMessageVictory = (levelSix = false) => {
   const nextButton = genElement('button', { class: 'nextButton' }, ['Next']);
   const message = genElement('div', { class: 'victoryMessage' }, [
-    genElement('div', { class: 'content' }, [
+    genElement('div', { class: 'main' }, [
       levelSix ? 'You won!!!' : 'You passed the round!',
     ]),
   ]);
@@ -277,7 +281,8 @@ const showMessageVictory = (levelSix = false) => {
   if (!levelSix) {
     controls.prepend(nextButton);
   } else {
-    controls.prepend(findRepeat());
+    const repeat = findRepeat();
+    repeat && controls.prepend(repeat);
   }
   endUserInput();
 };
@@ -330,12 +335,28 @@ const showSymbols = (randomArray) => {
           if (index === randomArray.length - 1) {
             resolve();
           }
-        }, 3000);
-      }, index * 3000);
+        }, 500);
+      }, index * 500);
     });
   });
   console.log('randomArray:', randomArray);
   return promise;
+};
+
+;// ./src/js/repeatSequence.js
+
+
+
+
+const repeatSequence = () => {
+  findInput().value = '';
+  findRootMessage().innerHTML = '';
+  const buttonRepeat = document.querySelector('.buttonRepeat');
+  if (variables.toggleRepeat) {
+    startGame(true);
+    variables.toggleRepeat = false;
+    buttonRepeat.disabled = true;
+  }
 };
 
 ;// ./src/js/startGame.js
@@ -347,15 +368,36 @@ const showSymbols = (randomArray) => {
 
 
 
+
+
 const startGame = (repeat = false) => {
+  if (!repeat) {
+    const round = genElement(
+      'div',
+      { class: 'round', data_round: variables.currentRound },
+      [`Round: ${variables.currentRound}/5`]
+    );
+    const input = genElement('input', { class: 'input', readonly: 'readonly' });
+    const buttonRepeat = genElement(
+      'button',
+      { class: 'buttonRepeat', disabled: variables.toggleRepeat },
+      ['Repeat the sequence']
+    );
+
+    findGameParameters().append(round);
+    findInputWrapper().prepend(input);
+    findControls().append(buttonRepeat);
+    buttonRepeat.addEventListener('click', repeatSequence);
+  }
+
   const randomArray = repeat
     ? variables.randomArrayByRound
     : genRandomArrayByRound();
 
   blockUserInput();
+  toggleButtonStart();
   showSymbols(randomArray).then(() => {
     unblockUserInput();
-    toggleButtonStart();
     startUserInput();
   });
   findSelect().setAttribute('disabled', 'disabled');
@@ -365,7 +407,7 @@ const genRandomArrayByRound = () => {
   const round = variables.currentRound;
   const sourceArray = keyboardByLevel[variables.valueLevel];
   const randomCharArray = sourceArray.slice().sort(() => Math.random() - 0.5);
-  const randomCharArrayByRound = randomCharArray.slice(0, round * 2);
+  const randomCharArrayByRound = randomCharArray.slice(0, round * 1);
   variables.randomArrayByRound = randomCharArrayByRound;
   return randomCharArrayByRound;
 };
@@ -386,25 +428,7 @@ const startNewGame = () => {
   genLayout();
 };
 
-;// ./src/js/repeatSequence.js
-
-
-
-
-const repeatSequence = () => {
-  findInput().value = '';
-  findRootMessage().innerHTML = '';
-  const buttonRepeat = document.querySelector('.buttonRepeat');
-  if (variables.toggleRepeat) {
-    startGame(true);
-    variables.toggleRepeat = false;
-    buttonRepeat.disabled = true;
-  }
-};
-
 ;// ./src/js/Components/genLayout.js
-
-
 
 
 
@@ -418,39 +442,23 @@ const genLayout = () => {
   ]);
   const header = genElement('header', { class: 'header' }, [
     buttonNewGame,
-    genElement('div', { class: 'gameParameters' }, [
-      genLevel(),
-      genElement(
-        'div',
-        { class: 'round', data_round: variables.currentRound },
-        [`Round: ${variables.currentRound}/5`]
-      ),
-    ]),
+    genElement('div', { class: 'gameParameters' }, [genLevel()]),
   ]);
 
   const buttonStart = genElement('button', { class: 'buttonStart' }, ['Start']);
-  const buttonRepeat = genElement(
-    'button',
-    { class: 'buttonRepeat', disabled: variables.toggleRepeat },
-    ['Repeat the sequence']
-  );
 
   const main = genElement('main', { class: 'main' }, [
-    genElement('section', { class: 'content' }, [
-      genElement('div', { class: 'inputWrapper' }, [
-        genElement('input', { class: 'input', readonly: 'readonly' }),
-        genElement('div', { class: 'wrapperMessage' }),
-      ]),
-      genElement('div', { class: 'keyboard', id: 'keyboard' }, genKeyboard()),
-      genElement('div', { class: 'controls' }, [buttonStart, buttonRepeat]),
+    genElement('div', { class: 'inputWrapper' }, [
+      genElement('div', { class: 'wrapperMessage' }),
     ]),
+    genElement('div', { class: 'keyboard', id: 'keyboard' }, genKeyboard()),
+    genElement('div', { class: 'controls' }, [buttonStart]),
   ]);
 
   GAME_ROOT.append(header, main);
 
   buttonNewGame.addEventListener('click', startNewGame);
   buttonStart.addEventListener('click', () => startGame());
-  buttonRepeat.addEventListener('click', repeatSequence);
 };
 
 ;// ./src/js/index.js

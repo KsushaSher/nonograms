@@ -50,7 +50,7 @@ const checkReceivedValue = (e) => {
 
 const showMessageError = () => {
   const message = genElement('div', { class: 'errorMessage' }, [
-    genElement('div', { class: 'content' }, ['Error!']),
+    genElement('div', { class: 'main' }, ['Error!']),
   ]);
   const buttonRepeat = findRepeat();
 
@@ -69,7 +69,7 @@ const showMessageError = () => {
 const showMessageVictory = (levelSix = false) => {
   const nextButton = genElement('button', { class: 'nextButton' }, ['Next']);
   const message = genElement('div', { class: 'victoryMessage' }, [
-    genElement('div', { class: 'content' }, [
+    genElement('div', { class: 'main' }, [
       levelSix ? 'You won!!!' : 'You passed the round!',
     ]),
   ]);
@@ -82,7 +82,8 @@ const showMessageVictory = (levelSix = false) => {
   if (!levelSix) {
     controls.prepend(nextButton);
   } else {
-    controls.prepend(findRepeat());
+    const repeat = findRepeat();
+    repeat && controls.prepend(repeat);
   }
   endUserInput();
 };
