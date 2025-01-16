@@ -3,6 +3,7 @@ export const findRootMessage = () => document.querySelector('.wrapperMessage');
 export const findInputWrapper = () => document.querySelector('.inputWrapper');
 export const findInput = () => document.querySelector('.input');
 export const findSelect = () => document.querySelector('.level');
+export const findHeader = () => document.querySelector('.header');
 export const findControls = () => document.querySelector('.controls');
 export const findGameParameters = () =>
   document.querySelector('.gameParameters');

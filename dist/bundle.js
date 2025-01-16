@@ -160,6 +160,7 @@ const findRootMessage = () => document.querySelector('.wrapperMessage');
 const findInputWrapper = () => document.querySelector('.inputWrapper');
 const findInput = () => document.querySelector('.input');
 const findSelect = () => document.querySelector('.level');
+const findHeader = () => document.querySelector('.header');
 const findControls = () => document.querySelector('.controls');
 const findGameParameters = () =>
   document.querySelector('.gameParameters');
@@ -372,6 +373,9 @@ const repeatSequence = () => {
 
 const startGame = (repeat = false) => {
   if (!repeat) {
+    const buttonNewGame = genElement('button', { class: 'buttonNewGame' }, [
+      'New Game',
+    ]);
     const round = genElement(
       'div',
       { class: 'round', data_round: variables.currentRound },
@@ -383,10 +387,11 @@ const startGame = (repeat = false) => {
       { class: 'buttonRepeat', disabled: variables.toggleRepeat },
       ['Repeat the sequence']
     );
-
+    findHeader().prepend(buttonNewGame);
     findGameParameters().append(round);
     findInputWrapper().prepend(input);
     findControls().append(buttonRepeat);
+    buttonNewGame.addEventListener('click', startNewGame);
     buttonRepeat.addEventListener('click', repeatSequence);
   }
 
@@ -437,16 +442,10 @@ const startNewGame = () => {
 
 const genLayout = () => {
   GAME_ROOT.innerHTML = '';
-  const buttonNewGame = genElement('button', { class: 'buttonNewGame' }, [
-    'New Game',
-  ]);
   const header = genElement('header', { class: 'header' }, [
-    buttonNewGame,
     genElement('div', { class: 'gameParameters' }, [genLevel()]),
   ]);
-
   const buttonStart = genElement('button', { class: 'buttonStart' }, ['Start']);
-
   const main = genElement('main', { class: 'main' }, [
     genElement('div', { class: 'inputWrapper' }, [
       genElement('div', { class: 'wrapperMessage' }),
@@ -456,8 +455,6 @@ const genLayout = () => {
   ]);
 
   GAME_ROOT.append(header, main);
-
-  buttonNewGame.addEventListener('click', startNewGame);
   buttonStart.addEventListener('click', () => startGame());
 };
 
