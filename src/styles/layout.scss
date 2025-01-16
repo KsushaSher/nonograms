@@ -7,7 +7,7 @@
   align-items: flex-start;
   gap: 20px;
   @media (max-width: 490px) {
-    height: 70px;
+    height: 65px;
   }
 }
 .buttonNewGame,
@@ -87,9 +87,6 @@
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
-  @media (max-width: 490px) {
-    height: 60px;
-  }
 }
 .input {
   height: 30px;
@@ -123,9 +120,9 @@
   flex-direction: column;
   gap: 20px;
   flex-grow: 1;
-  @media (max-width: 767px) {
-    padding: 10px 0 20px;
-  }
+  // @media (max-width: 767px) {
+  //   padding: 10px 0 20px;
+  // }
 }
 .keyboardNum {
   width: auto;
