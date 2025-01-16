@@ -4,6 +4,7 @@ import { keyboardByLevel } from './constants';
 import {
   findControls,
   findGameParameters,
+  findHeader,
   findInputWrapper,
   findRootMessage,
   findSelect,
@@ -16,6 +17,9 @@ import { repeatSequence } from './repeatSequence';
 
 export const startGame = (repeat = false) => {
   if (!repeat) {
+    const buttonNewGame = genElement('button', { class: 'buttonNewGame' }, [
+      'New Game',
+    ]);
     const round = genElement(
       'div',
       { class: 'round', data_round: variables.currentRound },
@@ -27,10 +31,11 @@ export const startGame = (repeat = false) => {
       { class: 'buttonRepeat', disabled: variables.toggleRepeat },
       ['Repeat the sequence']
     );
-
+    findHeader().prepend(buttonNewGame);
     findGameParameters().append(round);
     findInputWrapper().prepend(input);
     findControls().append(buttonRepeat);
+    buttonNewGame.addEventListener('click', startNewGame);
     buttonRepeat.addEventListener('click', repeatSequence);
   }
 
