@@ -8,6 +8,12 @@ export class NonogramsController {
   }
 
   init() {
+    this.view.selectLevel.addEventListener('change', this.changeLevel);
     this.view.render();
   }
+
+  changeLevel = (event) => {
+    this.model.level = event.target.value;
+    this.view.renderGameField(this.model.level);
+  };
 }
