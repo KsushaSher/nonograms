@@ -1,4 +1,5 @@
 import '../styles/style.scss';
+import { NonogramsController } from './controllers/NonogramsController';
 
-console.log('HELLO');
-const a = 0;
+const appController = new NonogramsController();
+appController.init();
