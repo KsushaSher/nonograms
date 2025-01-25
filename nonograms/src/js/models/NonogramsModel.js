@@ -1,9 +1,8 @@
+import { LEVELS, TEMPLATES_EASY } from '../constants';
+
 export class NonogramsModel {
-  FIRST_LEVEL = [
-    [1, 0, 0, 0, 1],
-    [1, 1, 0, 1, 1],
-    [1, 0, 1, 0, 1],
-    [1, 1, 0, 1, 1],
-    [1, 0, 0, 0, 1],
-  ];
+  constructor() {
+    this.level = LEVELS.easy;
+    this.template = TEMPLATES_EASY.infinity.value;
+  }
 }

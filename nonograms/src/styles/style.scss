@@ -37,4 +37,57 @@ body {
   display: flex;
 }
 .cell {
+  width: 20px;
+  height: 20px;
+  background-color: #ffffff;
+  border: 1px solid rgb(30, 17, 43);
+}
+.main {
+  margin: auto;
+  padding: 40px;
+}
+.wrapperField {
+  display: grid;
+  gap: 4px;
+
+  grid-template-areas:
+    '. colHints'
+    'rowHints gameField';
+}
+.colHints {
+  grid-area: colHints;
+  display: flex;
+}
+.columnHint {
+  flex-direction: column;
+  display: flex;
+  justify-content: flex-end;
+}
+.rowHints {
+  grid-area: rowHints;
+}
+.rowHint {
+  display: flex;
+  justify-content: flex-end;
+}
+.gameField {
+  grid-area: gameField;
+}
+
+.level-wrapper {
+  flex-shrink: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.level {
+  color: rgb(44, 45, 39);
+  padding: 1px 7px;
+  font-size: 18px;
+  border-radius: 5px;
+  border: 1.5px solid rgb(116, 125, 82);
+  background-color: #9b9e57;
+  @media (max-width: 767px) {
+    font-size: 16px;
+  }
 }
