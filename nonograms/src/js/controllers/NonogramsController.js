@@ -11,6 +11,7 @@ export class NonogramsController {
   init() {
     this.view.selectLevel.addEventListener('change', this.changeLevel);
     this.view.selectTemplate.addEventListener('change', this.changeTemplate);
+    this.view.gameField.addEventListener('click', this.clickCell);
     this.view.render();
   }
 
@@ -21,5 +22,18 @@ export class NonogramsController {
   changeTemplate = (event) => {
     this.model.template = TEMPLATES_EASY[event.target.value].value;
     this.view.renderGameField(this.model);
+  };
+
+  clickCell = (event) => {
+    if (event.target.classList.contains('cell')) {
+      const userMatrix = this.model.userMatrix;
+      const [row, col] = event.target.getAttribute('data-key').split('-');
+      userMatrix[row][col] = 1;
+
+      this.view.doActiveCell([row, col]);
+
+      console.log('userMatrix', userMatrix);
+      console.log('cell', userMatrix[row][col]);
+    }
   };
 }

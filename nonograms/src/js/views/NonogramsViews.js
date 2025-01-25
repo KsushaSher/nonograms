@@ -57,9 +57,11 @@ export class NonogramsViews {
       this.leftSide,
       this.rightSide,
     ]);
-    this.main = genElement('main', { class: 'main' }, [
-      this.genGameField(LEVELS.easy, TEMPLATES_EASY.infinity.value),
-    ]);
+    this.gameField = this.genGameField(
+      LEVELS.easy,
+      TEMPLATES_EASY.infinity.value
+    );
+    this.main = genElement('main', { class: 'main' }, [this.gameField]);
   }
 
   genGameField(level, template) {
@@ -80,17 +82,18 @@ export class NonogramsViews {
       { class: 'rowHints' },
       rowHints.map(arrToElement('rowHint'))
     );
-
     const field = genElement(
       'div',
       { class: 'gameField' },
-      new Array(+level).fill('').map(() =>
+      new Array(+level).fill('').map((_, i) =>
         genElement(
           'div',
           { class: 'row' },
           new Array(+level)
             .fill('')
-            .map(() => genElement('div', { class: 'cell' }, []))
+            .map((_, j) =>
+              genElement('div', { class: 'cell', 'data-key': `${i}-${j}` }, [])
+            )
         )
       )
     );
@@ -100,6 +103,11 @@ export class NonogramsViews {
       rHints,
       field,
     ]);
+  }
+
+  doActiveCell([row, col]) {
+    const cell = this.gameField.querySelector(`[data-key="${row}-${col}"]`);
+    cell.classList.add('active');
   }
 
   genHints(template) {
