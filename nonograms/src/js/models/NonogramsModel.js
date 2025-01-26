@@ -1,10 +1,16 @@
-import { LEVELS, TEMPLATES_EASY } from '../constants';
+import {
+  LEVELS,
+  TEMPLATES_EASY,
+  TEMPLATES_MEDIUM,
+  TEMPLATES_HARD,
+} from '../constants';
 
 export class NonogramsModel {
   constructor() {
     this.level = LEVELS.easy;
-    this.template = TEMPLATES_EASY.infinity.value;
-    this.userMatrix = this.createUserMatrix(this.level, 0);
+    this.template = this.getFirstTemplateByLevel();
+    // this.firstItemTemplate = this.getFirstTemplateByLevel();
+    this.userMatrix = this.createUserMatrix(0);
   }
 
   genHints() {
@@ -67,11 +73,23 @@ export class NonogramsModel {
     return { fillColumnHints, fillRowHints };
   }
 
-  createUserMatrix = (level, fillValue = null) => {
-    return Array.from({ length: level }, () =>
-      Array.from({ length: level }, () => fillValue)
+  createUserMatrix = (fillValue = 0) => {
+    return Array.from({ length: this.level }, () =>
+      Array.from({ length: this.level }, () => fillValue)
     );
   };
+
+  getFirstTemplateByLevel() {
+    if (this.level == 5) return TEMPLATES_EASY.infinity.value;
+    if (this.level == 10) return TEMPLATES_MEDIUM['letter A'].value;
+    if (this.level == 15) return TEMPLATES_HARD['digit 0'].value;
+  }
+
+  getTemplatesByLevel() {
+    if (this.level == 5) return TEMPLATES_EASY;
+    if (this.level == 10) return TEMPLATES_MEDIUM;
+    if (this.level == 15) return TEMPLATES_HARD;
+  }
 
   checkUserInput() {
     const clearUserMatrix = this.userMatrix.map((arr) => {

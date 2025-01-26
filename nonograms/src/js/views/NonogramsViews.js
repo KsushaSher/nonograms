@@ -1,4 +1,4 @@
-import { LEVELS, TEMPLATES_EASY } from '../constants';
+import { LEVELS } from '../constants';
 import { genElement } from '../utils/genElement';
 
 export class NonogramsViews {
@@ -21,25 +21,7 @@ export class NonogramsViews {
     ]);
     this.selectTemplate = genElement('label', { class: 'levelLabel' }, [
       'Template: ',
-      genElement('select', { class: 'template' }, [
-        genElement(
-          'option',
-          { value: TEMPLATES_EASY.infinity.name, selected: true },
-          [TEMPLATES_EASY.infinity.name]
-        ),
-        genElement('option', { value: TEMPLATES_EASY.plus.name }, [
-          TEMPLATES_EASY.plus.name,
-        ]),
-        genElement('option', { value: TEMPLATES_EASY.minus.name }, [
-          TEMPLATES_EASY.minus.name,
-        ]),
-        genElement('option', { value: TEMPLATES_EASY.t.name }, [
-          TEMPLATES_EASY.t.name,
-        ]),
-        genElement('option', { value: TEMPLATES_EASY.k.name }, [
-          TEMPLATES_EASY.k.name,
-        ]),
-      ]),
+      this.genSelectTemplate(),
     ]);
     this.leftSide = genElement('div', { class: 'leftSide' }, [
       this.buttonStart,
@@ -53,11 +35,28 @@ export class NonogramsViews {
       this.leftSide,
       this.rightSide,
     ]);
-    this.gameField = this.genGameField(this.model);
-    this.main = genElement('main', { class: 'main' }, [this.gameField]);
+    this.main = genElement('main', { class: 'main' }, [
+      this.genGameField(this.model),
+    ]);
   }
 
-  genGameField({ level, template }) {
+  genSelectTemplate() {
+    const templates = Object.values(this.model.getTemplatesByLevel());
+    return genElement(
+      'select',
+      { class: 'template' },
+      templates.map((item, index) =>
+        genElement(
+          'option',
+          { value: item.name, ...(index === 0 && { selected: true }) },
+          [item.name]
+        )
+      )
+    );
+  }
+
+  genGameField() {
+    const { level, template } = this.model;
     const { fillColumnHints, fillRowHints } = this.model.genHints(template);
     const arrToElement = (arr, className) => {
       return genElement(
@@ -77,7 +76,6 @@ export class NonogramsViews {
       { class: 'rowHints' },
       fillRowHints.map((item) => arrToElement(item, 'rowHint'))
     );
-
     const field = genElement(
       'div',
       { class: 'gameField' },
@@ -105,9 +103,14 @@ export class NonogramsViews {
     cell.classList.add('active');
   }
 
-  renderGameField(model) {
+  renderSelectTemplate() {
+    this.selectTemplate.innerHTML = '';
+    this.selectTemplate.append(this.genSelectTemplate());
+  }
+
+  renderGameField() {
     this.main.innerHTML = '';
-    this.main.append(this.genGameField(model));
+    this.main.append(this.genGameField());
   }
   showMessage(message) {
     this.main.prepend(genElement('div', { class: 'message' }, [message]));

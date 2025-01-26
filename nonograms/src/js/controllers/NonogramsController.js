@@ -17,11 +17,18 @@ export class NonogramsController {
 
   changeLevel = (event) => {
     this.model.level = event.target.value;
-    this.view.renderGameField(this.model);
+    this.model.template = this.model.getFirstTemplateByLevel();
+    this.model.userMatrix = this.model.createUserMatrix();
+    this.view.renderGameField();
+    this.view.renderSelectTemplate();
   };
+
   changeTemplate = (event) => {
-    this.model.template = TEMPLATES_EASY[event.target.value].value;
-    this.view.renderGameField(this.model);
+    this.model.userMatrix = this.model.createUserMatrix();
+    const template = this.model.getTemplatesByLevel()[event.target.value].value;
+    console.log(event);
+    this.model.template = template;
+    this.view.renderGameField();
   };
 
   clickCell = (event) => {
