@@ -62,10 +62,11 @@ body {
   grid-area: colHints;
   display: flex;
 }
-.columnHint {
+.colHint {
   flex-direction: column;
   display: flex;
   justify-content: flex-end;
+  width: 22px;
 }
 .rowHints {
   grid-area: rowHints;

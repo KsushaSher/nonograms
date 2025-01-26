@@ -5,7 +5,7 @@ import { NonogramsViews } from '../views/NonogramsViews';
 export class NonogramsController {
   constructor() {
     this.model = new NonogramsModel();
-    this.view = new NonogramsViews();
+    this.view = new NonogramsViews(this.model);
   }
 
   init() {

@@ -2,11 +2,9 @@ import { LEVELS, TEMPLATES_EASY } from '../constants';
 import { genElement } from '../utils/genElement';
 
 export class NonogramsViews {
-  constructor() {
+  constructor(model) {
+    this.model = model;
     this.root = document.getElementsByTagName('body')[0];
-    // this.buttonNewGame = genElement('button', { class: 'buttonNewGame' }, [
-    //   'new game',
-    // ]);
     this.buttonStart = genElement('button', { class: 'buttonStart' }, [
       'start game',
     ]);
@@ -50,38 +48,36 @@ export class NonogramsViews {
     this.rightSide = genElement('div', { class: 'rightSide' }, [
       this.selectLevel,
       this.selectTemplate,
-      // this.genTheme(),
-      // this.genSize(),
     ]);
     this.header = genElement('div', { class: 'headerWrapper' }, [
       this.leftSide,
       this.rightSide,
     ]);
-    this.gameField = this.genGameField(
-      LEVELS.easy,
-      TEMPLATES_EASY.infinity.value
-    );
+    this.gameField = this.genGameField(this.model);
     this.main = genElement('main', { class: 'main' }, [this.gameField]);
   }
 
-  genGameField(level, template) {
-    const { columnHints, rowHints } = this.genHints(template);
-    const arrToElement = (className) => (arr) =>
-      genElement(
+  genGameField({ level, template }) {
+    const { fillColumnHints, fillRowHints } = this.model.genHints(template);
+    const arrToElement = (arr, className) => {
+      return genElement(
         'div',
         { class: className },
         arr.map((item) => genElement('div', { class: 'cell' }, [item]))
       );
+    };
+
     const cHints = genElement(
       'div',
       { class: 'colHints' },
-      columnHints.map(arrToElement('columnHint'))
+      fillColumnHints.map((item) => arrToElement(item, 'colHint'))
     );
     const rHints = genElement(
       'div',
       { class: 'rowHints' },
-      rowHints.map(arrToElement('rowHint'))
+      fillRowHints.map((item) => arrToElement(item, 'rowHint'))
     );
+
     const field = genElement(
       'div',
       { class: 'gameField' },
@@ -97,7 +93,6 @@ export class NonogramsViews {
         )
       )
     );
-
     return genElement('div', { class: 'wrapperField' }, [
       cHints,
       rHints,
@@ -110,56 +105,9 @@ export class NonogramsViews {
     cell.classList.add('active');
   }
 
-  genHints(template) {
-    const columnHints = [];
-    const rowHints = [];
-    //iterate over array columns
-    for (let i = 0; i < template[0].length; i++) {
-      const arrayColumnHints = [];
-      let sum = 0;
-
-      for (let j = 0; j < template.length; j++) {
-        if (template[j][i] === 1) {
-          sum += 1;
-        } else {
-          if (sum > 0) {
-            arrayColumnHints.push(sum);
-            sum = 0;
-          }
-        }
-      }
-      if (sum > 0) {
-        arrayColumnHints.push(sum);
-      }
-      columnHints.push(arrayColumnHints);
-    }
-    //iterate over array rows
-    for (let i = 0; i < template.length; i++) {
-      const arrayRowHints = new Array();
-      let sum = 0;
-
-      for (let j = 0; j < template[i].length; j++) {
-        if (template[i][j] === 1) {
-          sum += 1;
-        } else {
-          if (sum > 0) {
-            arrayRowHints.push(sum);
-            sum = 0;
-          }
-        }
-      }
-      if (sum > 0) {
-        arrayRowHints.push(sum);
-      }
-      rowHints.push(arrayRowHints);
-    }
-    console.log({ columnHints, rowHints });
-    return { columnHints, rowHints };
-  }
-
-  renderGameField({ level, template }) {
+  renderGameField(model) {
     this.main.innerHTML = '';
-    this.main.append(this.genGameField(level, template));
+    this.main.append(this.genGameField(model));
   }
 
   render() {
