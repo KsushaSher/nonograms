@@ -72,4 +72,17 @@ export class NonogramsModel {
       Array.from({ length: level }, () => fillValue)
     );
   };
+
+  checkUserInput() {
+    const clearUserMatrix = this.userMatrix.map((arr) => {
+      return arr.map((item) => {
+        if (item === 1) {
+          return item;
+        }
+        return 0;
+      });
+    });
+
+    return clearUserMatrix.flat().join('') === this.template.flat().join('');
+  }
 }

@@ -11,7 +11,7 @@ export class NonogramsController {
   init() {
     this.view.selectLevel.addEventListener('change', this.changeLevel);
     this.view.selectTemplate.addEventListener('change', this.changeTemplate);
-    this.view.gameField.addEventListener('click', this.clickCell);
+    this.view.main.addEventListener('click', this.clickCell);
     this.view.render();
   }
 
@@ -31,7 +31,12 @@ export class NonogramsController {
       userMatrix[row][col] = 1;
 
       this.view.doActiveCell([row, col]);
+      const isValid = this.model.checkUserInput();
+      if (isValid) {
+        this.view.showMessage('You win!');
+      }
 
+      console.log('isValid', isValid);
       console.log('userMatrix', userMatrix);
       console.log('cell', userMatrix[row][col]);
     }

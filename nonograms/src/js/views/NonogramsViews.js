@@ -101,13 +101,16 @@ export class NonogramsViews {
   }
 
   doActiveCell([row, col]) {
-    const cell = this.gameField.querySelector(`[data-key="${row}-${col}"]`);
+    const cell = this.main.querySelector(`[data-key="${row}-${col}"]`);
     cell.classList.add('active');
   }
 
   renderGameField(model) {
     this.main.innerHTML = '';
     this.main.append(this.genGameField(model));
+  }
+  showMessage(message) {
+    this.main.prepend(genElement('div', { class: 'message' }, [message]));
   }
 
   render() {
