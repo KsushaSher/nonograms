@@ -18,10 +18,22 @@ body {
   border-radius: 7px;
   box-sizing: border-box;
   margin: 15px;
-  padding: 50px 50px;
+  padding: 30px 30px;
   font-family: Arial, sans-serif;
   background-color: hsl(263, 33%, 75%);
   color: #000000;
+  @media (max-width: 850px) {
+    min-width: 700px;
+    padding: 30px 30px;
+  }
+  @media (max-width: 750px) {
+    min-width: 600px;
+    padding: 20px 20px;
+  }
+  @media (max-width: 650px) {
+    min-width: 470px;
+    padding: 20px 10px;
+  }
 }
 .headerWrapper {
   display: flex;
@@ -42,17 +54,20 @@ body {
   justify-content: center;
   align-items: center;
 }
-.level {
-  color: rgb(44, 45, 39);
-  padding: 1px 7px;
-  font-size: 18px;
+.level,
+.template {
+  color: rgb(48, 41, 53);
+  padding: 0.5px 7px;
+  font-size: 16px;
   border-radius: 5px;
   border: 1.5px solid rgb(66, 38, 95);
   background-color: #9886a1;
-  @media (max-width: 767px) {
-    font-size: 16px;
-  }
 }
+.levelLabel,
+.templateLabel {
+  padding-left: 10px;
+}
+
 .row {
   display: flex;
   &:nth-child(5n) {
@@ -95,11 +110,33 @@ body {
   justify-content: center;
   align-items: center;
 }
+.wrapperNewButtons {
+  display: flex;
+  justify-content: center;
+  height: 30px;
+  padding: 6px;
+}
+.buttonReset {
+  color: rgb(48, 41, 53);
+  padding: 3px 10px;
+  font-size: 16px;
+  border-radius: 7px;
+  border: 1.5px solid rgb(66, 38, 95);
+  background-color: #9886a1;
+  &:hover {
+    color: rgb(48, 41, 53);
+    background-color: #9886a1;
+    border: 1.5px solid rgb(66, 38, 95);
+  }
+}
+.wrapperField {
+  height: 380px;
+}
 .message {
+  color: rgb(64, 99, 0);
   display: flex;
   justify-content: center;
   height: 22px;
-  background-color: #5e5e5e;
   padding: 6px;
 }
 .field {

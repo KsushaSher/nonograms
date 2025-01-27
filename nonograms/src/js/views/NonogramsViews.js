@@ -7,15 +7,10 @@ export class NonogramsViews {
     this.timer = null;
     this.time = '';
     this.root = document.getElementsByTagName('body')[0];
-    this.buttonStart = genElement('button', { class: 'buttonStart' }, [
-      'Start game',
-    ]);
     this.buttonRandom = genElement('button', { class: 'randomGame' }, [
       'Random game',
     ]);
-    this.buttonReset = genElement('button', { class: 'buttonReset' }, [
-      'Reset game',
-    ]);
+
     this.selectLevel = genElement('label', { class: 'levelLabel' }, [
       'Level: ',
       genElement('select', { class: 'level' }, [
@@ -24,15 +19,11 @@ export class NonogramsViews {
         genElement('option', { value: LEVELS.hard }, ['hard']),
       ]),
     ]);
-    this.selectTemplate = genElement('label', { class: 'levelLabel' }, [
+    this.selectTemplate = genElement('label', { class: 'templateLabel' }, [
       'Template: ',
       this.genSelectTemplate(),
     ]);
-    this.leftSide = genElement('div', { class: 'leftSide' }, [
-      this.buttonStart,
-      this.buttonRandom,
-      this.buttonReset,
-    ]);
+    this.leftSide = genElement('div', { class: 'leftSide' }, ['']);
     this.rightSide = genElement('div', { class: 'rightSide' }, [
       this.selectLevel,
       this.selectTemplate,
@@ -42,15 +33,27 @@ export class NonogramsViews {
     this.wrapperField = genElement('div', { class: 'wrapperField' }, [
       this.genGameField(this.model),
     ]);
+    this.wrapperNewButtons = genElement('div', { class: 'wrapperNewButtons' }, [
+      '',
+    ]);
+    this.buttonReset = genElement('button', { class: 'buttonReset' }, [
+      'Reset game',
+    ]);
     this.header = genElement('div', { class: 'headerWrapper' }, [
       this.leftSide,
       this.rightSide,
     ]);
     this.main = genElement('main', { class: 'main' }, [
+      this.wrapperNewButtons,
       this.message,
       this.wrapperField,
       this.stopWatch,
     ]);
+  }
+
+  renderNewButtons() {
+    this.wrapperNewButtons.innerHTML = '';
+    this.wrapperNewButtons.append(this.buttonReset);
   }
 
   genSelectTemplate() {
@@ -141,7 +144,6 @@ export class NonogramsViews {
   genStopWatch() {
     let sec = 0;
     let min = 0;
-    const runningStopWatch = this.stopWatch;
     const updateStopWatch = () => {
       sec++;
       if (sec >= 60) {
@@ -151,13 +153,15 @@ export class NonogramsViews {
       const minNode = min < 10 ? '0' + min : min;
       const secNode = sec < 10 ? '0' + sec : sec;
       this.time = minNode + ':' + secNode;
-      runningStopWatch.textContent = this.time;
+      this.stopWatch.textContent = this.time;
     };
     updateStopWatch();
     this.timer = setInterval(updateStopWatch, 1000);
   }
-  stopTimer() {
+
+  stopStopWatch(clear) {
     clearInterval(this.timer);
+    if (clear) this.stopWatch.textContent = '';
   }
 
   render() {

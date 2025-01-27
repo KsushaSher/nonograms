@@ -10,36 +10,41 @@ export class NonogramsController {
   init() {
     this.view.selectLevel.addEventListener('change', this.changeLevel);
     this.view.selectTemplate.addEventListener('change', this.changeTemplate);
-    this.view.buttonReset.addEventListener('click', this.resetGame);
     this.view.wrapperField.addEventListener('click', this.clickCell);
-    this.view.wrapperField.addEventListener('click', this.startGame, {
-      once: true,
-    });
+    this.view.buttonReset.addEventListener('click', this.resetGame);
     this.view.wrapperField.addEventListener('contextmenu', this.rightClickCell);
     this.view.render();
   }
 
+  resetGame = () => {
+    this.model.gameStarted = false;
+    this.model.userMatrix = this.model.resetUserMatrix();
+    this.view.renderGameField();
+    this.view.stopStopWatch(true);
+    this.view.wrapperNewButtons.innerHTML = '';
+  };
+
   changeLevel = (event) => {
     this.model.level = event.target.value;
     this.model.template = this.model.getFirstTemplateByLevel();
-    this.model.userMatrix = this.model.resetUserMatrix();
-    this.view.renderGameField();
+    this.resetGame();
     this.view.renderSelectTemplate();
   };
 
   changeTemplate = (event) => {
-    this.model.userMatrix = this.model.resetUserMatrix();
-    const template = this.model.getTemplatesByLevel()[event.target.value].value;
-    this.model.template = template;
-    this.view.renderGameField();
-  };
-  resetGame = () => {
-    this.view.renderGameField();
-    this.model.userMatrix = this.model.resetUserMatrix();
+    this.model.template =
+      this.model.getTemplatesByLevel()[event.target.value].value;
+    this.resetGame();
   };
 
   clickCell = (event) => {
     if (event.target.classList.contains('cell')) {
+      if (!this.model.gameStarted) {
+        this.view.genStopWatch();
+        this.view.renderNewButtons();
+        this.model.gameStarted = true;
+      }
+
       const [row, col] = event.target.getAttribute('data-key').split('-');
       const current = this.model.userMatrix[row][col];
       this.model.userMatrix[row][col] = current === 1 ? 0 : 1;
@@ -49,16 +54,12 @@ export class NonogramsController {
         this.view.showMessage(
           `Great! You have solved the nonogram in ${this.view.time} seconds!`
         );
-        this.view.stopTimer();
+        this.view.stopStopWatch();
       }
       // console.log('isValid', isValid);
       console.log('userMatrix', this.model.userMatrix);
       // console.log('cell', userMatrix[row][col]);
     }
-  };
-
-  startGame = () => {
-    this.view.genStopWatch();
   };
 
   rightClickCell = (event) => {

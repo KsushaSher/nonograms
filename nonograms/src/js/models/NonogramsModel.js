@@ -10,6 +10,7 @@ export class NonogramsModel {
     this.level = LEVELS.easy;
     this.template = this.getFirstTemplateByLevel();
     this.userMatrix = this.resetUserMatrix(0);
+    this.gameStarted = false;
   }
 
   getHints() {
