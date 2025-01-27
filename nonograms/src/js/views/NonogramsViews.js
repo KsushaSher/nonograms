@@ -6,10 +6,13 @@ export class NonogramsViews {
     this.model = model;
     this.root = document.getElementsByTagName('body')[0];
     this.buttonStart = genElement('button', { class: 'buttonStart' }, [
-      'start game',
+      'Start game',
     ]);
     this.buttonRandom = genElement('button', { class: 'randomGame' }, [
-      'random game',
+      'Random game',
+    ]);
+    this.buttonReset = genElement('button', { class: 'buttonReset' }, [
+      'Reset game',
     ]);
     this.selectLevel = genElement('label', { class: 'levelLabel' }, [
       'Level: ',
@@ -26,6 +29,7 @@ export class NonogramsViews {
     this.leftSide = genElement('div', { class: 'leftSide' }, [
       this.buttonStart,
       this.buttonRandom,
+      this.buttonReset,
     ]);
     this.rightSide = genElement('div', { class: 'rightSide' }, [
       this.selectLevel,
