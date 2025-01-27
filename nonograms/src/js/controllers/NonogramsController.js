@@ -1,4 +1,3 @@
-import { TEMPLATES_EASY } from '../constants';
 import { NonogramsModel } from '../models/NonogramsModel';
 import { NonogramsViews } from '../views/NonogramsViews';
 
@@ -18,13 +17,13 @@ export class NonogramsController {
   changeLevel = (event) => {
     this.model.level = event.target.value;
     this.model.template = this.model.getFirstTemplateByLevel();
-    this.model.userMatrix = this.model.createUserMatrix();
+    this.model.userMatrix = this.model.resetUserMatrix();
     this.view.renderGameField();
     this.view.renderSelectTemplate();
   };
 
   changeTemplate = (event) => {
-    this.model.userMatrix = this.model.createUserMatrix();
+    this.model.userMatrix = this.model.resetUserMatrix();
     const template = this.model.getTemplatesByLevel()[event.target.value].value;
     console.log(event);
     this.model.template = template;
@@ -43,9 +42,9 @@ export class NonogramsController {
         this.view.showMessage('You win!');
       }
 
-      console.log('isValid', isValid);
-      console.log('userMatrix', userMatrix);
-      console.log('cell', userMatrix[row][col]);
+      // console.log('isValid', isValid);
+      // console.log('userMatrix', userMatrix);
+      // console.log('cell', userMatrix[row][col]);
     }
   };
 }

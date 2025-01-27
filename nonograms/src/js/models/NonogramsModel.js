@@ -9,11 +9,10 @@ export class NonogramsModel {
   constructor() {
     this.level = LEVELS.easy;
     this.template = this.getFirstTemplateByLevel();
-    // this.firstItemTemplate = this.getFirstTemplateByLevel();
-    this.userMatrix = this.createUserMatrix(0);
+    this.userMatrix = this.resetUserMatrix(0);
   }
 
-  genHints() {
+  getHints() {
     const template = this.template;
     const columnHints = [];
     const rowHints = [];
@@ -73,7 +72,7 @@ export class NonogramsModel {
     return { fillColumnHints, fillRowHints };
   }
 
-  createUserMatrix = (fillValue = 0) => {
+  resetUserMatrix = (fillValue = 0) => {
     return Array.from({ length: this.level }, () =>
       Array.from({ length: this.level }, () => fillValue)
     );

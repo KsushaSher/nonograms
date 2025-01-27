@@ -57,7 +57,7 @@ export class NonogramsViews {
 
   genGameField() {
     const { level, template } = this.model;
-    const { fillColumnHints, fillRowHints } = this.model.genHints(template);
+    const { fillColumnHints, fillRowHints } = this.model.getHints(template);
     const arrToElement = (arr, className) => {
       return genElement(
         'div',
@@ -66,6 +66,7 @@ export class NonogramsViews {
       );
     };
 
+    const empty = genElement('div', { class: 'empty' }, []);
     const cHints = genElement(
       'div',
       { class: 'colHints' },
@@ -92,6 +93,7 @@ export class NonogramsViews {
       )
     );
     return genElement('div', { class: 'wrapperField' }, [
+      empty,
       cHints,
       rHints,
       field,
@@ -105,7 +107,7 @@ export class NonogramsViews {
 
   renderSelectTemplate() {
     this.selectTemplate.innerHTML = '';
-    this.selectTemplate.append(this.genSelectTemplate());
+    this.selectTemplate.append('Template: ', this.genSelectTemplate());
   }
 
   renderGameField() {
