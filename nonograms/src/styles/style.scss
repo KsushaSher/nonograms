@@ -1,5 +1,5 @@
 html {
-  background-color: #e7e0a9;
+  background-color: #ded4e3;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -36,7 +36,23 @@ body {
   align-items: flex-start;
   gap: 20px;
 }
-
+.level-wrapper {
+  flex-shrink: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.level {
+  color: rgb(44, 45, 39);
+  padding: 1px 7px;
+  font-size: 18px;
+  border-radius: 5px;
+  border: 1.5px solid rgb(66, 38, 95);
+  background-color: #9886a1;
+  @media (max-width: 767px) {
+    font-size: 16px;
+  }
+}
 .row {
   display: flex;
   &:nth-child(5n) {
@@ -57,7 +73,6 @@ body {
   &:last-child {
     border-right: none;
   }
-
   &.active {
     background-color: #5e5e5e;
   }
@@ -74,9 +89,20 @@ body {
 }
 .main {
   margin: auto;
-  padding: 40px;
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
 }
-.wrapperField {
+.message {
+  display: flex;
+  justify-content: center;
+  height: 22px;
+  background-color: #5e5e5e;
+  padding: 6px;
+}
+.field {
   display: grid;
   grid-template-areas:
     'empty colHints'
@@ -125,21 +151,10 @@ body {
   grid-area: gameField;
   border: 2px solid #000000;
 }
-
-.level-wrapper {
-  flex-shrink: 1;
+.stopWatch {
   display: flex;
   justify-content: center;
-  align-items: center;
-}
-.level {
-  color: rgb(44, 45, 39);
-  padding: 1px 7px;
-  font-size: 18px;
-  border-radius: 5px;
-  border: 1.5px solid rgb(66, 38, 95);
-  background-color: #9886a1;
-  @media (max-width: 767px) {
-    font-size: 16px;
-  }
+  height: 22px;
+  background-color: #5e5e5e;
+  padding: 5px;
 }

@@ -4,6 +4,8 @@ import { genElement } from '../utils/genElement';
 export class NonogramsViews {
   constructor(model) {
     this.model = model;
+    this.timer = null;
+    this.time = '';
     this.root = document.getElementsByTagName('body')[0];
     this.buttonStart = genElement('button', { class: 'buttonStart' }, [
       'Start game',
@@ -35,12 +37,19 @@ export class NonogramsViews {
       this.selectLevel,
       this.selectTemplate,
     ]);
+    this.message = genElement('div', { class: 'message' }, ['']);
+    this.stopWatch = genElement('div', { class: 'stopWatch' }, ['']);
+    this.wrapperField = genElement('div', { class: 'wrapperField' }, [
+      this.genGameField(this.model),
+    ]);
     this.header = genElement('div', { class: 'headerWrapper' }, [
       this.leftSide,
       this.rightSide,
     ]);
     this.main = genElement('main', { class: 'main' }, [
-      this.genGameField(this.model),
+      this.message,
+      this.wrapperField,
+      this.stopWatch,
     ]);
   }
 
@@ -96,7 +105,7 @@ export class NonogramsViews {
         )
       )
     );
-    return genElement('div', { class: 'wrapperField' }, [
+    return genElement('div', { class: 'field' }, [
       empty,
       cHints,
       rHints,
@@ -105,13 +114,13 @@ export class NonogramsViews {
   }
 
   doActiveCell([row, col]) {
-    const cell = this.main.querySelector(`[data-key="${row}-${col}"]`);
+    const cell = this.wrapperField.querySelector(`[data-key="${row}-${col}"]`);
     cell.classList.toggle('active');
     cell.classList.remove('close');
   }
 
   closeCell([row, col]) {
-    const cell = this.main.querySelector(`[data-key="${row}-${col}"]`);
+    const cell = this.wrapperField.querySelector(`[data-key="${row}-${col}"]`);
     cell.classList.toggle('close');
     cell.classList.remove('active');
   }
@@ -122,11 +131,33 @@ export class NonogramsViews {
   }
 
   renderGameField() {
-    this.main.innerHTML = '';
-    this.main.append(this.genGameField());
+    this.wrapperField.innerHTML = '';
+    this.wrapperField.append(this.genGameField());
   }
   showMessage(message) {
-    this.main.prepend(genElement('div', { class: 'message' }, [message]));
+    this.message.innerHTML = '';
+    this.message.append(message);
+  }
+  genStopWatch() {
+    let sec = 0;
+    let min = 0;
+    const runningStopWatch = this.stopWatch;
+    const updateStopWatch = () => {
+      sec++;
+      if (sec >= 60) {
+        min++;
+        sec = sec - 60;
+      }
+      const minNode = min < 10 ? '0' + min : min;
+      const secNode = sec < 10 ? '0' + sec : sec;
+      this.time = minNode + ':' + secNode;
+      runningStopWatch.textContent = this.time;
+    };
+    updateStopWatch();
+    this.timer = setInterval(updateStopWatch, 1000);
+  }
+  stopTimer() {
+    clearInterval(this.timer);
   }
 
   render() {

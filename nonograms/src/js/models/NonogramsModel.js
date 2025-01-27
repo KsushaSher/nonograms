@@ -99,7 +99,6 @@ export class NonogramsModel {
         return 0;
       });
     });
-
     return clearUserMatrix.flat().join('') === this.template.flat().join('');
   }
 }
