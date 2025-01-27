@@ -11,6 +11,7 @@ export class NonogramsController {
     this.view.selectLevel.addEventListener('change', this.changeLevel);
     this.view.selectTemplate.addEventListener('change', this.changeTemplate);
     this.view.main.addEventListener('click', this.clickCell);
+    this.view.main.addEventListener('contextmenu', this.rightClickCell);
     this.view.render();
   }
 
@@ -32,19 +33,26 @@ export class NonogramsController {
 
   clickCell = (event) => {
     if (event.target.classList.contains('cell')) {
-      const userMatrix = this.model.userMatrix;
       const [row, col] = event.target.getAttribute('data-key').split('-');
-      userMatrix[row][col] = 1;
-
+      const current = this.model.userMatrix[row][col];
+      this.model.userMatrix[row][col] = current === 1 ? 0 : 1;
       this.view.doActiveCell([row, col]);
       const isValid = this.model.checkUserInput();
       if (isValid) {
-        this.view.showMessage('You win!');
+        this.view.showMessage('Great! You have solved the nonogram!');
       }
-
       // console.log('isValid', isValid);
-      // console.log('userMatrix', userMatrix);
+      console.log('userMatrix', this.model.userMatrix);
       // console.log('cell', userMatrix[row][col]);
+    }
+  };
+
+  rightClickCell = (event) => {
+    if (event.target.classList.contains('cell')) {
+      event.preventDefault();
+      const [row, col] = event.target.getAttribute('data-key').split('-');
+      this.model.userMatrix[row][col] = 0;
+      this.view.closeCell([row, col]);
     }
   };
 }

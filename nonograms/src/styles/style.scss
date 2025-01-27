@@ -59,7 +59,17 @@ body {
   }
 
   &.active {
-    background-color: red;
+    background-color: #5e5e5e;
+  }
+  &.close {
+    background-color: #ffffff;
+    &::after {
+      color: #5e5e5e;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      content: 'X';
+    }
   }
 }
 .main {

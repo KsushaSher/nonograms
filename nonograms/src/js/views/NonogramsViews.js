@@ -102,7 +102,14 @@ export class NonogramsViews {
 
   doActiveCell([row, col]) {
     const cell = this.main.querySelector(`[data-key="${row}-${col}"]`);
-    cell.classList.add('active');
+    cell.classList.toggle('active');
+    cell.classList.remove('close');
+  }
+
+  closeCell([row, col]) {
+    const cell = this.main.querySelector(`[data-key="${row}-${col}"]`);
+    cell.classList.toggle('close');
+    cell.classList.remove('active');
   }
 
   renderSelectTemplate() {
