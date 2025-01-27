@@ -8,6 +8,7 @@ module.exports = {
     filename: 'bundle.js',
     path: path.resolve(__dirname, 'nonograms/dist'),
     clean: true,
+
   },
   mode: 'development',
   optimization: {
@@ -68,6 +69,7 @@ module.exports = {
       template: './nonograms/index.html',
       inject: 'body',
     }),
+
     new MiniCssExtractPlugin({}),
   ],
 };
