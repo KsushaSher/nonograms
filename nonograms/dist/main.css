@@ -1,0 +1,222 @@
+/*!**********************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/css-loader/dist/cjs.js??ruleSet[1].rules[1].use[1]!./node_modules/sass-loader/dist/cjs.js??ruleSet[1].rules[1].use[2]!./nonograms/src/styles/style.scss ***!
+  \**********************************************************************************************************************************************************************************/
+html {
+  background-color: #ded4e3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+body {
+  color: #6d0198;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  max-width: 800px;
+  min-width: 800px;
+  height: 600px;
+  font-size: 18px;
+  border: 2px solid hsl(264, 42%, 47%);
+  box-shadow: 5px 5px 5px rgba(114, 115, 98, 0.2901960784);
+  border-radius: 7px;
+  box-sizing: border-box;
+  margin: 15px;
+  padding: 30px 30px;
+  font-family: Arial, sans-serif;
+  background-color: hsl(263, 33%, 75%);
+  color: #000000;
+}
+@media (max-width: 850px) {
+  body {
+    min-width: 700px;
+    padding: 30px 30px;
+  }
+}
+@media (max-width: 750px) {
+  body {
+    min-width: 600px;
+    padding: 20px 20px;
+  }
+}
+@media (max-width: 650px) {
+  body {
+    min-width: 470px;
+    padding: 20px 10px;
+  }
+}
+
+.headerWrapper {
+  display: flex;
+  justify-content: space-between;
+}
+
+.header {
+  width: 100%;
+  height: 80px;
+  display: flex;
+  justify-content: flex-end;
+  box-sizing: border-box;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.level-wrapper {
+  flex-shrink: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.level,
+.template {
+  color: rgb(48, 41, 53);
+  padding: 0.5px 7px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1.5px solid rgb(66, 38, 95);
+  background-color: #9886a1;
+}
+
+.levelLabel,
+.templateLabel {
+  padding-left: 10px;
+}
+
+.row {
+  display: flex;
+}
+.row:nth-child(5n) {
+  border-bottom: 2px solid #000000;
+}
+.row:last-child {
+  border-bottom: none;
+}
+
+.cell {
+  width: 20px;
+  height: 20px;
+  background-color: #ffffff;
+  outline: 1px solid rgb(30, 17, 43);
+}
+.cell:nth-child(5n) {
+  border-right: 2px solid #000000;
+}
+.cell:last-child {
+  border-right: none;
+}
+.cell.active {
+  background-color: #5e5e5e;
+}
+.cell.close {
+  background-color: #ffffff;
+}
+.cell.close::after {
+  color: #5e5e5e;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  content: "X";
+}
+
+.main {
+  padding-top: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.wrapperNewButtons {
+  display: flex;
+  justify-content: center;
+  height: 30px;
+  padding: 6px;
+}
+
+.buttonReset {
+  color: rgb(48, 41, 53);
+  padding: 3px 10px;
+  font-size: 16px;
+  border-radius: 7px;
+  border: 1.5px solid rgb(66, 38, 95);
+  background-color: #9886a1;
+}
+.buttonReset:hover {
+  color: rgb(48, 41, 53);
+  background-color: #9886a1;
+  border: 1.5px solid rgb(66, 38, 95);
+}
+
+.message {
+  color: rgb(64, 99, 0);
+  text-align: center;
+  display: flex;
+  justify-content: center;
+  height: 45px;
+  padding: 6px;
+}
+
+.field {
+  display: grid;
+  grid-template-areas: "empty colHints" "rowHints gameField";
+}
+
+.empty {
+  grid-area: empty;
+  background-color: #ffffff;
+  border-top: 2px solid #000000;
+  border-left: 2px solid #000000;
+}
+
+.colHints {
+  grid-area: colHints;
+  display: flex;
+  border: 2px solid #000000;
+  border-bottom: none;
+}
+
+.colHint {
+  flex-direction: column;
+  display: flex;
+  justify-content: flex-end;
+  width: 20px;
+}
+.colHint:nth-child(5n) {
+  border-right: 2px solid #000000;
+}
+.colHint:last-child {
+  border-right: none;
+}
+
+.rowHints {
+  grid-area: rowHints;
+  border: 2px solid #000000;
+  border-right: none;
+}
+
+.rowHint {
+  display: flex;
+  justify-content: flex-end;
+}
+.rowHint:nth-child(5n) {
+  border-bottom: 2px solid #000000;
+}
+.rowHint:last-child {
+  border-bottom: none;
+}
+
+.gameField {
+  grid-area: gameField;
+  border: 2px solid #000000;
+}
+
+.stopWatch {
+  display: flex;
+  justify-content: center;
+  height: 22px;
+  padding: 5px;
+}
+
+/*# sourceMappingURL=main.css.map*/
