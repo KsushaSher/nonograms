@@ -3,7 +3,7 @@ import {
   TEMPLATES_EASY,
   TEMPLATES_MEDIUM,
   TEMPLATES_HARD,
-} from '../constants';
+} from './constants';
 
 export class NonogramsModel {
   constructor() {
@@ -11,8 +11,20 @@ export class NonogramsModel {
     this.template = this.getFirstTemplateByLevel();
     this.userMatrix = this.resetUserMatrix(0);
     this.gameStarted = false;
+    this.gameFinished = false;
   }
 
+  getFirstTemplateByLevel() {
+    if (this.level == 5) return TEMPLATES_EASY.infinity.value;
+    if (this.level == 10) return TEMPLATES_MEDIUM['letter A'].value;
+    if (this.level == 15) return TEMPLATES_HARD['digit 0'].value;
+  }
+
+  getTemplatesByLevel() {
+    if (this.level == 5) return TEMPLATES_EASY;
+    if (this.level == 10) return TEMPLATES_MEDIUM;
+    if (this.level == 15) return TEMPLATES_HARD;
+  }
   getHints() {
     const template = this.template;
     const columnHints = [];
@@ -38,7 +50,7 @@ export class NonogramsModel {
     }
     //iterate rows
     for (let i = 0; i < template.length; i++) {
-      const arrayRowHints = new Array();
+      const arrayRowHints = [];
       let sum = 0;
       for (let j = 0; j < template[i].length; j++) {
         if (template[i][j] === 1) {
@@ -79,18 +91,6 @@ export class NonogramsModel {
     );
   };
 
-  getFirstTemplateByLevel() {
-    if (this.level == 5) return TEMPLATES_EASY.infinity.value;
-    if (this.level == 10) return TEMPLATES_MEDIUM['letter A'].value;
-    if (this.level == 15) return TEMPLATES_HARD['digit 0'].value;
-  }
-
-  getTemplatesByLevel() {
-    if (this.level == 5) return TEMPLATES_EASY;
-    if (this.level == 10) return TEMPLATES_MEDIUM;
-    if (this.level == 15) return TEMPLATES_HARD;
-  }
-
   checkUserInput() {
     const clearUserMatrix = this.userMatrix.map((arr) => {
       return arr.map((item) => {
@@ -100,6 +100,6 @@ export class NonogramsModel {
         return 0;
       });
     });
-    return clearUserMatrix.flat().join('') === this.template.flat().join('');
+    return clearUserMatrix.flat().join(',') === this.template.flat().join(',');
   }
 }

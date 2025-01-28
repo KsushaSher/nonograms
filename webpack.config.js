@@ -51,7 +51,7 @@ module.exports = {
         ],
       },
       {
-        test: /\.(?:ico|gif|png|jpg|jpeg|svg)$/i,
+        test: /\.(?:ico|gif|png|mp3|jpg|jpeg|svg)$/i,
         type: 'asset/resource',
       },
       {

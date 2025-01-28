@@ -1,5 +1,7 @@
-import { NonogramsModel } from '../models/NonogramsModel';
-import { NonogramsViews } from '../views/NonogramsViews';
+import { NonogramsModel } from './NonogramsModel';
+import { NonogramsViews } from './NonogramsViews';
+import audioClick from '../assets/audio/knopka-klik.mp3';
+import audioWin from '../assets/audio/zvuk-pobedyi.mp3';
 
 export class NonogramsController {
   constructor() {
@@ -11,24 +13,25 @@ export class NonogramsController {
     this.view.selectLevel.addEventListener('change', this.changeLevel);
     this.view.selectTemplate.addEventListener('change', this.changeTemplate);
     this.view.wrapperField.addEventListener('click', this.clickCell);
-    this.view.buttonReset.addEventListener('click', this.resetGame);
     this.view.wrapperField.addEventListener('contextmenu', this.rightClickCell);
+    this.view.buttonReset.addEventListener('click', this.resetGame);
     this.view.render();
   }
-
   resetGame = () => {
+    this.model.gameFinished = false;
     this.model.gameStarted = false;
     this.model.userMatrix = this.model.resetUserMatrix();
     this.view.renderGameField();
     this.view.stopStopWatch(true);
     this.view.wrapperNewButtons.innerHTML = '';
+    this.view.message.innerHTML = '';
   };
 
   changeLevel = (event) => {
     this.model.level = event.target.value;
     this.model.template = this.model.getFirstTemplateByLevel();
     this.resetGame();
-    this.view.renderSelectTemplate();
+    this.view.renderOptionsSelectTemplate();
   };
 
   changeTemplate = (event) => {
@@ -44,19 +47,24 @@ export class NonogramsController {
         this.view.renderNewButtons();
         this.model.gameStarted = true;
       }
+      if (this.model.gameFinished) {
+        return;
+      }
 
+      this.playAudioClick();
       const [row, col] = event.target.getAttribute('data-key').split('-');
-      const current = this.model.userMatrix[row][col];
-      this.model.userMatrix[row][col] = current === 1 ? 0 : 1;
+      const currentCell = this.model.userMatrix[row][col];
+      this.model.userMatrix[row][col] = currentCell === 1 ? 0 : 1;
       this.view.doActiveCell([row, col]);
       const isValid = this.model.checkUserInput();
       if (isValid) {
+        this.model.gameFinished = true;
+        this.playAudioWin();
         this.view.showMessage(
           `Great! You have solved the nonogram in ${this.view.time} seconds!`
         );
         this.view.stopStopWatch();
       }
-      // console.log('isValid', isValid);
       console.log('userMatrix', this.model.userMatrix);
       // console.log('cell', userMatrix[row][col]);
     }
@@ -65,9 +73,19 @@ export class NonogramsController {
   rightClickCell = (event) => {
     if (event.target.classList.contains('cell')) {
       event.preventDefault();
+      this.playAudioClick();
       const [row, col] = event.target.getAttribute('data-key').split('-');
       this.model.userMatrix[row][col] = 0;
       this.view.closeCell([row, col]);
     }
   };
+
+  playAudioClick() {
+    const createdAudioClick = new Audio(audioClick);
+    createdAudioClick.play();
+  }
+  playAudioWin() {
+    const createdAudioWin = new Audio(audioWin);
+    createdAudioWin.play();
+  }
 }

@@ -95,11 +95,11 @@ body {
   &.close {
     background-color: #ffffff;
     &::after {
+      content: 'X';
       color: #5e5e5e;
       display: flex;
       justify-content: center;
       align-items: center;
-      content: 'X';
     }
   }
 }

@@ -1,5 +1,5 @@
-import { LEVELS } from '../constants';
-import { genElement } from '../utils/genElement';
+import { LEVELS } from './constants';
+import { genElement } from './utils/genElement';
 
 export class NonogramsViews {
   constructor(model) {
@@ -10,7 +10,6 @@ export class NonogramsViews {
     this.buttonRandom = genElement('button', { class: 'randomGame' }, [
       'Random game',
     ]);
-
     this.selectLevel = genElement('label', { class: 'levelLabel' }, [
       'Level: ',
       genElement('select', { class: 'level' }, [
@@ -21,7 +20,7 @@ export class NonogramsViews {
     ]);
     this.selectTemplate = genElement('label', { class: 'templateLabel' }, [
       'Template: ',
-      this.genSelectTemplate(),
+      this.genOptionsSelectTemplate(),
     ]);
     this.leftSide = genElement('div', { class: 'leftSide' }, ['']);
     this.rightSide = genElement('div', { class: 'rightSide' }, [
@@ -56,7 +55,7 @@ export class NonogramsViews {
     this.wrapperNewButtons.append(this.buttonReset);
   }
 
-  genSelectTemplate() {
+  genOptionsSelectTemplate() {
     const templates = Object.values(this.model.getTemplatesByLevel());
     return genElement(
       'select',
@@ -73,7 +72,7 @@ export class NonogramsViews {
 
   genGameField() {
     const { level, template } = this.model;
-    const { fillColumnHints, fillRowHints } = this.model.getHints(template);
+    const { fillColumnHints, fillRowHints } = this.model.getHints();
     const arrToElement = (arr, className) => {
       return genElement(
         'div',
@@ -128,19 +127,11 @@ export class NonogramsViews {
     cell.classList.remove('active');
   }
 
-  renderSelectTemplate() {
-    this.selectTemplate.innerHTML = '';
-    this.selectTemplate.append('Template: ', this.genSelectTemplate());
-  }
-
-  renderGameField() {
-    this.wrapperField.innerHTML = '';
-    this.wrapperField.append(this.genGameField());
-  }
   showMessage(message) {
     this.message.innerHTML = '';
     this.message.append(message);
   }
+
   genStopWatch() {
     let sec = 0;
     let min = 0;
@@ -150,9 +141,9 @@ export class NonogramsViews {
         min++;
         sec = sec - 60;
       }
-      const minNode = min < 10 ? '0' + min : min;
-      const secNode = sec < 10 ? '0' + sec : sec;
-      this.time = minNode + ':' + secNode;
+      const twoDigitMin = min < 10 ? '0' + min : min;
+      const twoDigitSec = sec < 10 ? '0' + sec : sec;
+      this.time = twoDigitMin + ':' + twoDigitSec;
       this.stopWatch.textContent = this.time;
     };
     updateStopWatch();
@@ -161,7 +152,17 @@ export class NonogramsViews {
 
   stopStopWatch(clear) {
     clearInterval(this.timer);
-    if (clear) this.stopWatch.textContent = '';
+    if (clear) this.stopWatch.innerHTML = '';
+  }
+
+  renderOptionsSelectTemplate() {
+    this.selectTemplate.innerHTML = '';
+    this.selectTemplate.append('Template: ', this.genOptionsSelectTemplate());
+  }
+
+  renderGameField() {
+    this.wrapperField.innerHTML = '';
+    this.wrapperField.append(this.genGameField());
   }
 
   render() {
