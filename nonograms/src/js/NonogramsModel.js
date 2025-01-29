@@ -82,6 +82,8 @@ export class NonogramsModel {
     const fillColumnHints = columnHints.map((i) => fillArr(i, biggestColumn));
     const fillRowHints = rowHints.map((i) => fillArr(i, biggestRow));
 
+    console.log('fillRowHints', fillRowHints);
+
     return { fillColumnHints, fillRowHints };
   }
 

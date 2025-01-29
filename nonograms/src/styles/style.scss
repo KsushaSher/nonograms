@@ -116,16 +116,20 @@ body {
   height: 30px;
   padding: 6px;
 }
-.buttonReset {
+.buttonReset,
+.buttonSaveGame,
+.randomGame,
+.buttonContinue {
   color: rgb(48, 41, 53);
   padding: 3px 10px;
   font-size: 16px;
   border-radius: 7px;
   border: 1.5px solid rgb(66, 38, 95);
-  background-color: #9886a1;
+  background-color: #ccbad6;
+  margin-right: 7px;
   &:hover {
     color: rgb(48, 41, 53);
-    background-color: #9886a1;
+    background-color: #e1a8ff;
     border: 1.5px solid rgb(66, 38, 95);
   }
 }

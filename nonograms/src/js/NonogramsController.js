@@ -15,6 +15,7 @@ export class NonogramsController {
     this.view.wrapperField.addEventListener('click', this.clickCell);
     this.view.wrapperField.addEventListener('contextmenu', this.rightClickCell);
     this.view.buttonReset.addEventListener('click', this.resetGame);
+    this.view.buttonSaveGame.addEventListener('click', this.saveGame);
     this.view.render();
   }
   resetGame = () => {
@@ -25,6 +26,22 @@ export class NonogramsController {
     this.view.stopStopWatch(true);
     this.view.wrapperNewButtons.innerHTML = '';
     this.view.message.innerHTML = '';
+  };
+
+  saveGame = () => {
+    if (this.model.gameStarted) {
+      const infoAboutGame = {
+        level: this.model.level,
+        template: this.model.template,
+        userMatrix: this.model.userMatrix,
+        gameStarted: this.model.gameStarted,
+        sec: this.view.sec,
+        min: this.view.min,
+      };
+      localStorage.setItem('savedGame', JSON.stringify(infoAboutGame));
+      const getSavedItem = localStorage.getItem('savedGame');
+      console.log('getItem', JSON.parse(getSavedItem));
+    }
   };
 
   changeLevel = (event) => {
