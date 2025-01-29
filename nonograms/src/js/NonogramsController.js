@@ -16,6 +16,7 @@ export class NonogramsController {
     this.view.wrapperField.addEventListener('contextmenu', this.rightClickCell);
     this.view.buttonReset.addEventListener('click', this.resetGame);
     this.view.buttonSaveGame.addEventListener('click', this.saveGame);
+    this.view.buttonContinue.addEventListener('click', this.continueGame);
     this.view.render();
   }
   resetGame = () => {
@@ -37,11 +38,29 @@ export class NonogramsController {
         gameStarted: this.model.gameStarted,
         sec: this.view.sec,
         min: this.view.min,
+        time: this.view.time,
       };
       localStorage.setItem('savedGame', JSON.stringify(infoAboutGame));
       const getSavedItem = localStorage.getItem('savedGame');
-      console.log('getItem', JSON.parse(getSavedItem));
+      console.log('getSavedItem:', JSON.parse(getSavedItem));
     }
+  };
+
+  continueGame = () => {
+    const getSavedItem = JSON.parse(localStorage.getItem('savedGame'));
+
+    this.model.level = getSavedItem.level;
+    this.model.template = getSavedItem.template;
+    this.model.userMatrix = getSavedItem.userMatrix;
+    this.model.gameStarted = getSavedItem.gameStarted;
+    this.model.gameFinished = getSavedItem.gameFinished;
+    this.view.sec = getSavedItem.sec;
+    this.view.min = getSavedItem.min;
+    this.view.time = getSavedItem.time;
+
+    this.view.renderNewButtons();
+    this.view.renderGameField();
+    this.view.genStopWatch();
   };
 
   changeLevel = (event) => {
@@ -83,7 +102,6 @@ export class NonogramsController {
         this.view.stopStopWatch();
       }
       console.log('userMatrix', this.model.userMatrix);
-      // console.log('cell', userMatrix[row][col]);
     }
   };
 
@@ -92,9 +110,12 @@ export class NonogramsController {
       event.preventDefault();
       this.playAudioClick();
       const [row, col] = event.target.getAttribute('data-key').split('-');
-      this.model.userMatrix[row][col] = 0;
+      // const currentCell = this.model.userMatrix[row][col];
+      // this.model.userMatrix[row][col] = currentCell === 1 ? 0 : 1;
+      this.model.userMatrix[row][col] = 'x';
       this.view.closeCell([row, col]);
     }
+    console.log('userMatrix', this.model.userMatrix);
   };
 
   playAudioClick() {

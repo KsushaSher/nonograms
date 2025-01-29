@@ -7,7 +7,7 @@ export class NonogramsViews {
     this.min = 0;
     this.model = model;
     this.timer = null;
-    this.time = '';
+    this.time = '00:00';
     this.root = document.getElementsByTagName('body')[0];
     this.buttonRandom = genElement('button', { class: 'randomGame' }, [
       'Random game',
@@ -38,7 +38,7 @@ export class NonogramsViews {
     this.message = genElement('div', { class: 'message' }, ['']);
     this.stopWatch = genElement('div', { class: 'stopWatch' }, ['']);
     this.wrapperField = genElement('div', { class: 'wrapperField' }, [
-      this.genGameField(this.model),
+      this.genGameField(),
     ]);
     this.wrapperNewButtons = genElement('div', { class: 'wrapperNewButtons' }, [
       '',
@@ -83,7 +83,7 @@ export class NonogramsViews {
   }
 
   genGameField() {
-    const { level } = this.model;
+    const level = this.model.level;
     const { fillColumnHints, fillRowHints } = this.model.getHints();
     const arrToElement = (arr, className) => {
       return genElement(
@@ -104,21 +104,43 @@ export class NonogramsViews {
       { class: 'rowHints' },
       fillRowHints.map((item) => arrToElement(item, 'rowHint'))
     );
-    const field = genElement(
-      'div',
-      { class: 'gameField' },
-      new Array(+level).fill('').map((_, i) =>
-        genElement(
-          'div',
-          { class: 'row' },
-          new Array(+level)
-            .fill('')
-            .map((_, j) =>
-              genElement('div', { class: 'cell', 'data-key': `${i}-${j}` }, [])
+
+    const genMatrixNode = () => {
+      const contentCell = (i, j) => {
+        const userMatrix = this.model.userMatrix;
+        // console.log('userMatrix:', userMatrix);
+        if (userMatrix[i][j] == 1) {
+          return 'active';
+        } else if (userMatrix[i][j] === 'x') {
+          return 'close';
+        } else {
+          return '';
+        }
+      };
+
+      const playingField = genElement(
+        'div',
+        { class: 'gameField' },
+        new Array(+level).fill('').map((_, i) =>
+          genElement(
+            'div',
+            { class: 'row' },
+            new Array(+level).fill('').map((_, j) =>
+              genElement(
+                'div',
+                {
+                  class: `cell ${contentCell(i, j)}`,
+                  'data-key': `${i}-${j}`,
+                },
+                []
+              )
             )
+          )
         )
-      )
-    );
+      );
+      return playingField;
+    };
+    const field = genMatrixNode();
     return genElement('div', { class: 'field' }, [
       empty,
       cHints,
@@ -145,6 +167,8 @@ export class NonogramsViews {
   }
 
   genStopWatch() {
+    this.stopWatch.textContent = this.time;
+
     const updateStopWatch = () => {
       this.sec++;
       if (this.sec >= 60) {
@@ -156,7 +180,7 @@ export class NonogramsViews {
       this.time = twoDigitMin + ':' + twoDigitSec;
       this.stopWatch.textContent = this.time;
     };
-    updateStopWatch();
+    // if (this.sec === 0 && this.sec === 0) updateStopWatch();
     this.timer = setInterval(updateStopWatch, 1000);
   }
 
