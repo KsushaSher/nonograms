@@ -14,299 +14,90 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
-/***/ "./nonograms/src/js/constants.js":
-/*!***************************************!*\
-  !*** ./nonograms/src/js/constants.js ***!
-  \***************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
-
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   LEVELS: () => (/* binding */ LEVELS),
-/* harmony export */   TEMPLATES_EASY: () => (/* binding */ TEMPLATES_EASY),
-/* harmony export */   TEMPLATES_HARD: () => (/* binding */ TEMPLATES_HARD),
-/* harmony export */   TEMPLATES_MEDIUM: () => (/* binding */ TEMPLATES_MEDIUM)
-/* harmony export */ });
-const TEMPLATES_EASY = {
-  infinity: {
-    name: 'infinity',
-    value: [
-      [0, 0, 0, 0, 0],
-      [0, 1, 0, 1, 0],
-      [1, 0, 1, 0, 1],
-      [0, 1, 0, 1, 0],
-      [0, 0, 0, 0, 0],
-    ],
-  },
-  plus: {
-    name: 'plus',
-    value: [
-      [0, 0, 1, 0, 0],
-      [0, 0, 1, 0, 0],
-      [1, 1, 1, 1, 1],
-      [0, 0, 1, 0, 0],
-      [0, 0, 1, 0, 0],
-    ],
-  },
-  minus: {
-    name: 'minus',
-    value: [
-      [0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0],
-      [1, 1, 1, 1, 1],
-      [0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0],
-    ],
-  },
-  multiply: {
-    name: 'multiply',
-    value: [
-      [1, 0, 1, 0, 1],
-      [0, 1, 1, 1, 0],
-      [1, 1, 1, 1, 1],
-      [0, 1, 1, 1, 0],
-      [1, 0, 1, 0, 1],
-    ],
-  },
-  divide: {
-    name: 'divide',
-    value: [
-      [0, 0, 0, 0, 1],
-      [0, 0, 0, 1, 0],
-      [0, 0, 1, 0, 0],
-      [0, 1, 0, 0, 0],
-      [1, 0, 0, 0, 0],
-    ],
-  },
-};
-const TEMPLATES_MEDIUM = {
-  'letter A': {
-    name: 'letter A',
-    value: [
-      [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-      [0, 0, 0, 1, 0, 0, 1, 0, 0, 0],
-      [0, 0, 1, 0, 0, 0, 0, 1, 0, 0],
-      [0, 1, 0, 0, 0, 0, 0, 0, 1, 0],
-      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-    ],
-  },
-  'letter E': {
-    name: 'letter E',
-    value: [
-      [1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 1, 1, 1, 1, 0, 0, 0, 0, 0],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
-    ],
-  },
-  'letter T': {
-    name: 'letter T',
-    value: [
-      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-      [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-      [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-      [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-      [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-      [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-      [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-      [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-      [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-      [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-    ],
-  },
-  'letter L': {
-    name: 'letter L',
-    value: [
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-    ],
-  },
-  'letter H': {
-    name: 'letter H',
-    value: [
-      [0, 1, 0, 0, 0, 0, 0, 0, 1, 0],
-      [0, 1, 0, 0, 0, 0, 0, 0, 1, 0],
-      [0, 1, 0, 0, 0, 0, 0, 0, 1, 0],
-      [0, 1, 0, 0, 0, 0, 0, 0, 1, 0],
-      [0, 1, 1, 1, 1, 1, 1, 1, 1, 0],
-      [0, 1, 0, 0, 0, 0, 0, 0, 1, 0],
-      [0, 1, 0, 0, 0, 0, 0, 0, 1, 0],
-      [0, 1, 0, 0, 0, 0, 0, 0, 1, 0],
-      [0, 1, 0, 0, 0, 0, 0, 0, 1, 0],
-      [0, 1, 0, 0, 0, 0, 0, 0, 1, 0],
-    ],
-  },
-};
-const TEMPLATES_HARD = {
-  'digit 0': {
-    name: 'digit 0',
-    value: [
-      [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
-      [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-      [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
-      [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
-      [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
-      [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
-      [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
-      [0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0],
-      [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
-      [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-      [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ],
-  },
-  'digit 1': {
-    name: 'digit 1',
-    value: [
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ],
-  },
-  'digit 2': {
-    name: 'digit 2',
-    value: [
-      [0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
-      [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ],
-  },
-  'digit 3': {
-    name: 'digit 3',
-    value: [
-      [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
-      [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-      [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-      [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
-    ],
-  },
-  'digit 4': {
-    name: 'digit 4',
-    value: [
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
-    ],
-  },
-};
-
-const LEVELS = { easy: 5, medium: 10, hard: 15 };
-
-
-/***/ }),
-
-/***/ "./nonograms/src/js/controllers/NonogramsController.js":
-/*!*************************************************************!*\
-  !*** ./nonograms/src/js/controllers/NonogramsController.js ***!
-  \*************************************************************/
+/***/ "./nonograms/src/js/NonogramsController.js":
+/*!*************************************************!*\
+  !*** ./nonograms/src/js/NonogramsController.js ***!
+  \*************************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   NonogramsController: () => (/* binding */ NonogramsController)
 /* harmony export */ });
-/* harmony import */ var _models_NonogramsModel__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../models/NonogramsModel */ "./nonograms/src/js/models/NonogramsModel.js");
-/* harmony import */ var _views_NonogramsViews__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../views/NonogramsViews */ "./nonograms/src/js/views/NonogramsViews.js");
+/* harmony import */ var _NonogramsModel__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./NonogramsModel */ "./nonograms/src/js/NonogramsModel.js");
+/* harmony import */ var _NonogramsViews__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./NonogramsViews */ "./nonograms/src/js/NonogramsViews.js");
+/* harmony import */ var _assets_audio_knopka_klik_mp3__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../assets/audio/knopka-klik.mp3 */ "./nonograms/src/assets/audio/knopka-klik.mp3");
+/* harmony import */ var _assets_audio_zvuk_pobedyi_mp3__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../assets/audio/zvuk-pobedyi.mp3 */ "./nonograms/src/assets/audio/zvuk-pobedyi.mp3");
+
+
 
 
 
 class NonogramsController {
   constructor() {
-    this.model = new _models_NonogramsModel__WEBPACK_IMPORTED_MODULE_0__.NonogramsModel();
-    this.view = new _views_NonogramsViews__WEBPACK_IMPORTED_MODULE_1__.NonogramsViews(this.model);
+    this.model = new _NonogramsModel__WEBPACK_IMPORTED_MODULE_0__.NonogramsModel();
+    this.view = new _NonogramsViews__WEBPACK_IMPORTED_MODULE_1__.NonogramsViews(this.model);
   }
 
   init() {
     this.view.selectLevel.addEventListener('change', this.changeLevel);
     this.view.selectTemplate.addEventListener('change', this.changeTemplate);
     this.view.wrapperField.addEventListener('click', this.clickCell);
-    this.view.buttonReset.addEventListener('click', this.resetGame);
     this.view.wrapperField.addEventListener('contextmenu', this.rightClickCell);
+    this.view.buttonReset.addEventListener('click', this.resetGame);
+    this.view.buttonSaveGame.addEventListener('click', this.saveGame);
+    this.view.buttonContinue.addEventListener('click', this.continueGame);
     this.view.render();
   }
-
   resetGame = () => {
+    this.model.gameFinished = false;
     this.model.gameStarted = false;
     this.model.userMatrix = this.model.resetUserMatrix();
     this.view.renderGameField();
     this.view.stopStopWatch(true);
     this.view.wrapperNewButtons.innerHTML = '';
+    this.view.message.innerHTML = '';
+  };
+
+  saveGame = () => {
+    if (this.model.gameStarted) {
+      const infoAboutGame = {
+        level: this.model.level,
+        template: this.model.template,
+        userMatrix: this.model.userMatrix,
+        gameStarted: this.model.gameStarted,
+        sec: this.view.sec,
+        min: this.view.min,
+        time: this.view.time,
+      };
+      localStorage.setItem('savedGame', JSON.stringify(infoAboutGame));
+      const getSavedItem = localStorage.getItem('savedGame');
+      console.log('getSavedItem:', JSON.parse(getSavedItem));
+    }
+  };
+
+  continueGame = () => {
+    const getSavedItem = JSON.parse(localStorage.getItem('savedGame'));
+
+    this.model.level = getSavedItem.level;
+    this.model.template = getSavedItem.template;
+    this.model.userMatrix = getSavedItem.userMatrix;
+    this.model.gameStarted = getSavedItem.gameStarted;
+    this.model.gameFinished = getSavedItem.gameFinished;
+    this.view.sec = getSavedItem.sec;
+    this.view.min = getSavedItem.min;
+    this.view.time = getSavedItem.time;
+
+    this.view.renderNewButtons();
+    this.view.renderGameField();
+    this.view.genStopWatch();
   };
 
   changeLevel = (event) => {
     this.model.level = event.target.value;
     this.model.template = this.model.getFirstTemplateByLevel();
     this.resetGame();
-    this.view.renderSelectTemplate();
+    this.view.renderOptionsSelectTemplate();
   };
 
   changeTemplate = (event) => {
@@ -322,48 +113,65 @@ class NonogramsController {
         this.view.renderNewButtons();
         this.model.gameStarted = true;
       }
+      if (this.model.gameFinished) {
+        return;
+      }
 
+      this.playAudioClick();
       const [row, col] = event.target.getAttribute('data-key').split('-');
-      const current = this.model.userMatrix[row][col];
-      this.model.userMatrix[row][col] = current === 1 ? 0 : 1;
+      const currentCell = this.model.userMatrix[row][col];
+      this.model.userMatrix[row][col] = currentCell === 1 ? 0 : 1;
       this.view.doActiveCell([row, col]);
       const isValid = this.model.checkUserInput();
       if (isValid) {
+        this.model.gameFinished = true;
+        this.playAudioWin();
         this.view.showMessage(
           `Great! You have solved the nonogram in ${this.view.time} seconds!`
         );
         this.view.stopStopWatch();
       }
-      // console.log('isValid', isValid);
       console.log('userMatrix', this.model.userMatrix);
-      // console.log('cell', userMatrix[row][col]);
     }
   };
 
   rightClickCell = (event) => {
     if (event.target.classList.contains('cell')) {
       event.preventDefault();
+      this.playAudioClick();
       const [row, col] = event.target.getAttribute('data-key').split('-');
-      this.model.userMatrix[row][col] = 0;
+      // const currentCell = this.model.userMatrix[row][col];
+      // this.model.userMatrix[row][col] = currentCell === 1 ? 0 : 1;
+      this.model.userMatrix[row][col] = 'x';
       this.view.closeCell([row, col]);
     }
+    console.log('userMatrix', this.model.userMatrix);
   };
+
+  playAudioClick() {
+    const createdAudioClick = new Audio(_assets_audio_knopka_klik_mp3__WEBPACK_IMPORTED_MODULE_2__);
+    createdAudioClick.play();
+  }
+  playAudioWin() {
+    const createdAudioWin = new Audio(_assets_audio_zvuk_pobedyi_mp3__WEBPACK_IMPORTED_MODULE_3__);
+    createdAudioWin.play();
+  }
 }
 
 
 /***/ }),
 
-/***/ "./nonograms/src/js/models/NonogramsModel.js":
-/*!***************************************************!*\
-  !*** ./nonograms/src/js/models/NonogramsModel.js ***!
-  \***************************************************/
+/***/ "./nonograms/src/js/NonogramsModel.js":
+/*!********************************************!*\
+  !*** ./nonograms/src/js/NonogramsModel.js ***!
+  \********************************************/
 /***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
 /* harmony export */   NonogramsModel: () => (/* binding */ NonogramsModel)
 /* harmony export */ });
-/* harmony import */ var _constants__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../constants */ "./nonograms/src/js/constants.js");
+/* harmony import */ var _constants__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./constants */ "./nonograms/src/js/constants.js");
 
 
 class NonogramsModel {
@@ -372,8 +180,20 @@ class NonogramsModel {
     this.template = this.getFirstTemplateByLevel();
     this.userMatrix = this.resetUserMatrix(0);
     this.gameStarted = false;
+    this.gameFinished = false;
   }
 
+  getFirstTemplateByLevel() {
+    if (this.level == 5) return _constants__WEBPACK_IMPORTED_MODULE_0__.TEMPLATES_EASY.sharp.value;
+    if (this.level == 10) return _constants__WEBPACK_IMPORTED_MODULE_0__.TEMPLATES_MEDIUM['design 1'].value;
+    if (this.level == 15) return _constants__WEBPACK_IMPORTED_MODULE_0__.TEMPLATES_HARD['smiley 1'].value;
+  }
+
+  getTemplatesByLevel() {
+    if (this.level == 5) return _constants__WEBPACK_IMPORTED_MODULE_0__.TEMPLATES_EASY;
+    if (this.level == 10) return _constants__WEBPACK_IMPORTED_MODULE_0__.TEMPLATES_MEDIUM;
+    if (this.level == 15) return _constants__WEBPACK_IMPORTED_MODULE_0__.TEMPLATES_HARD;
+  }
   getHints() {
     const template = this.template;
     const columnHints = [];
@@ -399,7 +219,7 @@ class NonogramsModel {
     }
     //iterate rows
     for (let i = 0; i < template.length; i++) {
-      const arrayRowHints = new Array();
+      const arrayRowHints = [];
       let sum = 0;
       for (let j = 0; j < template[i].length; j++) {
         if (template[i][j] === 1) {
@@ -430,7 +250,6 @@ class NonogramsModel {
 
     const fillColumnHints = columnHints.map((i) => fillArr(i, biggestColumn));
     const fillRowHints = rowHints.map((i) => fillArr(i, biggestRow));
-
     return { fillColumnHints, fillRowHints };
   }
 
@@ -439,18 +258,6 @@ class NonogramsModel {
       Array.from({ length: this.level }, () => fillValue)
     );
   };
-
-  getFirstTemplateByLevel() {
-    if (this.level == 5) return _constants__WEBPACK_IMPORTED_MODULE_0__.TEMPLATES_EASY.infinity.value;
-    if (this.level == 10) return _constants__WEBPACK_IMPORTED_MODULE_0__.TEMPLATES_MEDIUM['letter A'].value;
-    if (this.level == 15) return _constants__WEBPACK_IMPORTED_MODULE_0__.TEMPLATES_HARD['digit 0'].value;
-  }
-
-  getTemplatesByLevel() {
-    if (this.level == 5) return _constants__WEBPACK_IMPORTED_MODULE_0__.TEMPLATES_EASY;
-    if (this.level == 10) return _constants__WEBPACK_IMPORTED_MODULE_0__.TEMPLATES_MEDIUM;
-    if (this.level == 15) return _constants__WEBPACK_IMPORTED_MODULE_0__.TEMPLATES_HARD;
-  }
 
   checkUserInput() {
     const clearUserMatrix = this.userMatrix.map((arr) => {
@@ -461,9 +268,486 @@ class NonogramsModel {
         return 0;
       });
     });
-    return clearUserMatrix.flat().join('') === this.template.flat().join('');
+    return clearUserMatrix.flat().join(',') === this.template.flat().join(',');
   }
 }
+
+
+/***/ }),
+
+/***/ "./nonograms/src/js/NonogramsViews.js":
+/*!********************************************!*\
+  !*** ./nonograms/src/js/NonogramsViews.js ***!
+  \********************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   NonogramsViews: () => (/* binding */ NonogramsViews)
+/* harmony export */ });
+/* harmony import */ var _constants__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./constants */ "./nonograms/src/js/constants.js");
+/* harmony import */ var _utils_genElement__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./utils/genElement */ "./nonograms/src/js/utils/genElement.js");
+
+
+
+class NonogramsViews {
+  constructor(model) {
+    this.sec = 0;
+    this.min = 0;
+    this.model = model;
+    this.timer = null;
+    this.time = '00:00';
+    this.root = document.getElementsByTagName('body')[0];
+    this.buttonRandom = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('button', { class: 'randomGame' }, [
+      'Random game',
+    ]);
+    this.buttonContinue = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('button', { class: 'buttonContinue' }, [
+      'Continue last game',
+    ]);
+    this.selectLevel = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('label', { class: 'levelLabel' }, [
+      'Level: ',
+      (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('select', { class: 'level' }, [
+        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('option', { value: _constants__WEBPACK_IMPORTED_MODULE_0__.LEVELS.easy, selected: true }, ['easy']),
+        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('option', { value: _constants__WEBPACK_IMPORTED_MODULE_0__.LEVELS.medium }, ['medium']),
+        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('option', { value: _constants__WEBPACK_IMPORTED_MODULE_0__.LEVELS.hard }, ['hard']),
+      ]),
+    ]);
+    this.selectTemplate = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('label', { class: 'templateLabel' }, [
+      'Template: ',
+      this.genOptionsSelectTemplate(),
+    ]);
+    this.leftSide = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'leftSide' }, [
+      this.buttonRandom,
+      this.buttonContinue,
+    ]);
+    this.rightSide = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'rightSide' }, [
+      this.selectLevel,
+      this.selectTemplate,
+    ]);
+    this.message = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'message' }, ['']);
+    this.stopWatch = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'stopWatch' }, ['']);
+    this.wrapperField = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'wrapperField' }, [
+      this.genGameField(),
+    ]);
+    this.wrapperNewButtons = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'wrapperNewButtons' }, [
+      '',
+    ]);
+    this.buttonReset = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('button', { class: 'buttonReset' }, [
+      'Reset game',
+    ]);
+    this.buttonSaveGame = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('button', { class: 'buttonSaveGame' }, [
+      'Save game',
+    ]);
+    this.header = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'headerWrapper' }, [
+      this.leftSide,
+      this.rightSide,
+    ]);
+    this.main = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('main', { class: 'main' }, [
+      this.wrapperNewButtons,
+      this.message,
+      this.wrapperField,
+      this.stopWatch,
+    ]);
+  }
+
+  renderNewButtons() {
+    this.wrapperNewButtons.innerHTML = '';
+    this.wrapperNewButtons.append(this.buttonReset);
+    this.wrapperNewButtons.append(this.buttonSaveGame);
+  }
+
+  genOptionsSelectTemplate() {
+    const templates = Object.values(this.model.getTemplatesByLevel());
+    return (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
+      'select',
+      { class: 'template' },
+      templates.map((item, index) =>
+        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
+          'option',
+          { value: item.name, ...(index === 0 && { selected: true }) },
+          [item.name]
+        )
+      )
+    );
+  }
+
+  genGameField() {
+    const level = this.model.level;
+    const { fillColumnHints, fillRowHints } = this.model.getHints();
+    const arrToElement = (arr, className) => {
+      return (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
+        'div',
+        { class: className },
+        arr.map((item) => (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'cellHint' }, [item]))
+      );
+    };
+
+    const empty = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'empty' }, []);
+    const cHints = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
+      'div',
+      { class: 'colHints' },
+      fillColumnHints.map((item) => arrToElement(item, 'colHint'))
+    );
+    const rHints = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
+      'div',
+      { class: 'rowHints' },
+      fillRowHints.map((item) => arrToElement(item, 'rowHint'))
+    );
+
+    const genMatrixNode = () => {
+      const contentCell = (i, j) => {
+        const userMatrix = this.model.userMatrix;
+        // console.log('userMatrix:', userMatrix);
+        if (userMatrix[i][j] == 1) {
+          return 'active';
+        } else if (userMatrix[i][j] === 'x') {
+          return 'close';
+        } else {
+          return '';
+        }
+      };
+
+      const playingField = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
+        'div',
+        { class: 'gameField' },
+        new Array(+level).fill('').map((_, i) =>
+          (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
+            'div',
+            { class: 'row' },
+            new Array(+level).fill('').map((_, j) =>
+              (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
+                'div',
+                {
+                  class: `cell ${contentCell(i, j)}`,
+                  'data-key': `${i}-${j}`,
+                },
+                []
+              )
+            )
+          )
+        )
+      );
+      return playingField;
+    };
+    const field = genMatrixNode();
+    return (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'field' }, [
+      empty,
+      cHints,
+      rHints,
+      field,
+    ]);
+  }
+
+  doActiveCell([row, col]) {
+    const cell = this.wrapperField.querySelector(`[data-key="${row}-${col}"]`);
+    cell.classList.toggle('active');
+    cell.classList.remove('close');
+  }
+
+  closeCell([row, col]) {
+    const cell = this.wrapperField.querySelector(`[data-key="${row}-${col}"]`);
+    cell.classList.toggle('close');
+    cell.classList.remove('active');
+  }
+
+  showMessage(message) {
+    this.message.innerHTML = '';
+    this.message.append(message);
+  }
+
+  genStopWatch() {
+    this.stopWatch.textContent = this.time;
+
+    const updateStopWatch = () => {
+      this.sec++;
+      if (this.sec >= 60) {
+        this.min++;
+        this.sec = this.sec - 60;
+      }
+      const twoDigitMin = this.min < 10 ? '0' + this.min : this.min;
+      const twoDigitSec = this.sec < 10 ? '0' + this.sec : this.sec;
+      this.time = twoDigitMin + ':' + twoDigitSec;
+      this.stopWatch.textContent = this.time;
+    };
+    // if (this.sec === 0 && this.sec === 0) updateStopWatch();
+    this.timer = setInterval(updateStopWatch, 1000);
+  }
+
+  stopStopWatch(clear) {
+    clearInterval(this.timer);
+    this.sec = 0;
+    this.min = 0;
+    if (clear) {
+      this.stopWatch.innerHTML = '';
+    }
+  }
+
+  renderOptionsSelectTemplate() {
+    this.selectTemplate.innerHTML = '';
+    this.selectTemplate.append('Template: ', this.genOptionsSelectTemplate());
+  }
+
+  renderGameField() {
+    this.wrapperField.innerHTML = '';
+    this.wrapperField.append(this.genGameField());
+  }
+
+  render() {
+    if (this.root) {
+      this.root.append(this.header, this.main);
+    }
+  }
+}
+
+
+/***/ }),
+
+/***/ "./nonograms/src/js/constants.js":
+/*!***************************************!*\
+  !*** ./nonograms/src/js/constants.js ***!
+  \***************************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   LEVELS: () => (/* binding */ LEVELS),
+/* harmony export */   TEMPLATES_EASY: () => (/* binding */ TEMPLATES_EASY),
+/* harmony export */   TEMPLATES_HARD: () => (/* binding */ TEMPLATES_HARD),
+/* harmony export */   TEMPLATES_MEDIUM: () => (/* binding */ TEMPLATES_MEDIUM)
+/* harmony export */ });
+const TEMPLATES_EASY = {
+  sharp: {
+    name: 'sharp',
+    value: [
+      [0, 1, 0, 1, 0],
+      [1, 1, 1, 1, 1],
+      [0, 1, 0, 1, 0],
+      [1, 1, 1, 1, 1],
+      [0, 1, 0, 1, 0],
+    ],
+  },
+  percent: {
+    name: 'percent',
+    value: [
+      [1, 1, 0, 0, 1],
+      [1, 1, 0, 1, 0],
+      [0, 0, 1, 0, 0],
+      [0, 1, 0, 1, 1],
+      [1, 0, 0, 1, 1],
+    ],
+  },
+  snowflake: {
+    name: 'snowflake',
+    value: [
+      [1, 0, 1, 0, 1],
+      [0, 1, 1, 1, 0],
+      [1, 1, 1, 1, 1],
+      [0, 1, 1, 1, 0],
+      [1, 0, 1, 0, 1],
+    ],
+  },
+  rhombus: {
+    name: 'rhombus',
+    value: [
+      [0, 0, 1, 0, 0],
+      [0, 1, 1, 1, 0],
+      [1, 1, 1, 1, 1],
+      [0, 1, 1, 1, 0],
+      [0, 0, 1, 0, 0],
+    ],
+  },
+  snake: {
+    name: 'snake',
+    value: [
+      [1, 1, 1, 1, 1],
+      [1, 0, 0, 0, 0],
+      [1, 1, 1, 1, 1],
+      [0, 0, 0, 0, 1],
+      [1, 1, 1, 1, 1],
+    ],
+  },
+};
+const TEMPLATES_MEDIUM = {
+  'design 1': {
+    name: 'design 1',
+    value: [
+      [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+      [0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
+      [0, 0, 1, 1, 0, 0, 1, 1, 0, 0],
+      [0, 1, 1, 0, 0, 0, 0, 1, 1, 0],
+      [1, 1, 0, 0, 1, 1, 0, 0, 1, 1],
+      [1, 1, 0, 0, 1, 1, 0, 0, 1, 1],
+      [0, 1, 1, 0, 0, 0, 0, 1, 1, 0],
+      [0, 0, 1, 1, 0, 0, 1, 1, 0, 0],
+      [0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
+      [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+    ],
+  },
+  'design 2': {
+    name: 'design 2',
+    value: [
+      [0, 0, 0, 0, 1, 0, 0, 1, 1, 1],
+      [0, 1, 1, 0, 1, 0, 0, 1, 1, 1],
+      [0, 1, 1, 0, 1, 0, 0, 1, 1, 1],
+      [0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
+      [1, 1, 1, 1, 1, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 1, 1, 1, 1, 1],
+      [0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+      [1, 1, 1, 0, 0, 1, 0, 1, 1, 0],
+      [1, 1, 1, 0, 0, 1, 0, 1, 1, 0],
+      [1, 1, 1, 0, 0, 1, 0, 0, 0, 0],
+    ],
+  },
+  'design 3': {
+    name: 'design 3',
+    value: [
+      [0, 0, 0, 1, 0, 1, 1, 0, 0, 0],
+      [0, 0, 0, 1, 0, 1, 1, 0, 0, 0],
+      [0, 0, 0, 1, 0, 1, 1, 0, 0, 0],
+      [0, 0, 0, 1, 0, 1, 1, 0, 0, 0],
+      [1, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
+      [0, 0, 0, 1, 1, 0, 1, 0, 0, 0],
+      [0, 0, 0, 1, 1, 0, 1, 0, 0, 0],
+      [0, 0, 0, 1, 1, 0, 1, 0, 0, 0],
+      [0, 0, 0, 1, 1, 0, 1, 0, 0, 0],
+    ],
+  },
+  'design 4': {
+    name: 'design 4',
+    value: [
+      [1, 1, 1, 1, 0, 0, 1, 1, 1, 1],
+      [1, 0, 0, 1, 0, 0, 1, 0, 0, 1],
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [0, 0, 0, 1, 0, 0, 1, 0, 0, 0],
+      [0, 0, 0, 1, 0, 0, 1, 0, 0, 0],
+      [0, 0, 0, 1, 0, 0, 1, 0, 0, 0],
+      [0, 0, 0, 1, 0, 0, 1, 0, 0, 0],
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 0, 0, 1, 0, 0, 1, 0, 0, 1],
+      [1, 1, 1, 1, 0, 0, 1, 1, 1, 1],
+    ],
+  },
+  'design 5': {
+    name: 'design 5',
+    value: [
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [0, 1, 1, 0, 0, 0, 0, 0, 0, 1],
+      [0, 0, 1, 1, 0, 0, 1, 1, 0, 1],
+      [0, 0, 0, 1, 1, 0, 0, 1, 0, 1],
+      [0, 0, 0, 0, 1, 1, 0, 0, 0, 1],
+      [0, 0, 0, 0, 0, 1, 1, 0, 0, 1],
+      [0, 0, 1, 0, 0, 0, 1, 1, 0, 1],
+      [0, 0, 1, 1, 0, 0, 0, 1, 1, 1],
+      [0, 0, 0, 0, 0, 0, 0, 0, 1, 1],
+      [0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+    ],
+  },
+};
+const TEMPLATES_HARD = {
+  'smiley 1': {
+    name: 'smiley 1',
+    value: [
+      [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0],
+      [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+      [0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0],
+      [1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+      [1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1],
+      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      [1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1],
+      [1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
+      [1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1],
+      [1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1],
+      [0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0],
+      [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+      [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+      [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0],
+    ],
+  },
+  'smiley 2': {
+    name: 'smiley 2',
+    value: [
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
+      [1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1],
+      [1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1],
+      [1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 1],
+      [1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1],
+      [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1],
+      [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
+      [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    ],
+  },
+  'smiley 3': {
+    name: 'smiley 3',
+    value: [
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
+      [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
+      [1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1],
+      [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1],
+      [1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1],
+      [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1],
+      [1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1],
+      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+      [1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1],
+      [1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1],
+      [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
+      [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    ],
+  },
+  'smiley 4': {
+    name: 'smiley 4',
+    value: [
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
+      [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
+      [1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1],
+      [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+      [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1],
+      [1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1],
+      [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
+      [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    ],
+  },
+  'smiley 5': {
+    name: 'smiley 5',
+    value: [
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
+      [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
+      [1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1],
+      [1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
+      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+      [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1],
+      [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
+      [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+    ],
+  },
+};
+
+const LEVELS = { easy: 5, medium: 10, hard: 15 };
 
 
 /***/ }),
@@ -488,191 +772,23 @@ const genElement = (tag, attrs = {}, children) => {
 
 /***/ }),
 
-/***/ "./nonograms/src/js/views/NonogramsViews.js":
-/*!**************************************************!*\
-  !*** ./nonograms/src/js/views/NonogramsViews.js ***!
-  \**************************************************/
-/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+/***/ "./nonograms/src/assets/audio/knopka-klik.mp3":
+/*!****************************************************!*\
+  !*** ./nonograms/src/assets/audio/knopka-klik.mp3 ***!
+  \****************************************************/
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
-__webpack_require__.r(__webpack_exports__);
-/* harmony export */ __webpack_require__.d(__webpack_exports__, {
-/* harmony export */   NonogramsViews: () => (/* binding */ NonogramsViews)
-/* harmony export */ });
-/* harmony import */ var _constants__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../constants */ "./nonograms/src/js/constants.js");
-/* harmony import */ var _utils_genElement__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ../utils/genElement */ "./nonograms/src/js/utils/genElement.js");
+module.exports = __webpack_require__.p + "b5019d8922e512168984.mp3";
 
+/***/ }),
 
+/***/ "./nonograms/src/assets/audio/zvuk-pobedyi.mp3":
+/*!*****************************************************!*\
+  !*** ./nonograms/src/assets/audio/zvuk-pobedyi.mp3 ***!
+  \*****************************************************/
+/***/ ((module, __unused_webpack_exports, __webpack_require__) => {
 
-class NonogramsViews {
-  constructor(model) {
-    this.model = model;
-    this.timer = null;
-    this.time = '';
-    this.root = document.getElementsByTagName('body')[0];
-    this.buttonRandom = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('button', { class: 'randomGame' }, [
-      'Random game',
-    ]);
-
-    this.selectLevel = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('label', { class: 'levelLabel' }, [
-      'Level: ',
-      (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('select', { class: 'level' }, [
-        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('option', { value: _constants__WEBPACK_IMPORTED_MODULE_0__.LEVELS.easy, selected: true }, ['easy']),
-        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('option', { value: _constants__WEBPACK_IMPORTED_MODULE_0__.LEVELS.medium }, ['medium']),
-        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('option', { value: _constants__WEBPACK_IMPORTED_MODULE_0__.LEVELS.hard }, ['hard']),
-      ]),
-    ]);
-    this.selectTemplate = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('label', { class: 'templateLabel' }, [
-      'Template: ',
-      this.genSelectTemplate(),
-    ]);
-    this.leftSide = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'leftSide' }, ['']);
-    this.rightSide = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'rightSide' }, [
-      this.selectLevel,
-      this.selectTemplate,
-    ]);
-    this.message = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'message' }, ['']);
-    this.stopWatch = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'stopWatch' }, ['']);
-    this.wrapperField = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'wrapperField' }, [
-      this.genGameField(this.model),
-    ]);
-    this.wrapperNewButtons = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'wrapperNewButtons' }, [
-      '',
-    ]);
-    this.buttonReset = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('button', { class: 'buttonReset' }, [
-      'Reset game',
-    ]);
-    this.header = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'headerWrapper' }, [
-      this.leftSide,
-      this.rightSide,
-    ]);
-    this.main = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('main', { class: 'main' }, [
-      this.wrapperNewButtons,
-      this.message,
-      this.wrapperField,
-      this.stopWatch,
-    ]);
-  }
-
-  renderNewButtons() {
-    this.wrapperNewButtons.innerHTML = '';
-    this.wrapperNewButtons.append(this.buttonReset);
-  }
-
-  genSelectTemplate() {
-    const templates = Object.values(this.model.getTemplatesByLevel());
-    return (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
-      'select',
-      { class: 'template' },
-      templates.map((item, index) =>
-        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
-          'option',
-          { value: item.name, ...(index === 0 && { selected: true }) },
-          [item.name]
-        )
-      )
-    );
-  }
-
-  genGameField() {
-    const { level, template } = this.model;
-    const { fillColumnHints, fillRowHints } = this.model.getHints(template);
-    const arrToElement = (arr, className) => {
-      return (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
-        'div',
-        { class: className },
-        arr.map((item) => (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'cell' }, [item]))
-      );
-    };
-
-    const empty = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'empty' }, []);
-    const cHints = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
-      'div',
-      { class: 'colHints' },
-      fillColumnHints.map((item) => arrToElement(item, 'colHint'))
-    );
-    const rHints = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
-      'div',
-      { class: 'rowHints' },
-      fillRowHints.map((item) => arrToElement(item, 'rowHint'))
-    );
-    const field = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
-      'div',
-      { class: 'gameField' },
-      new Array(+level).fill('').map((_, i) =>
-        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
-          'div',
-          { class: 'row' },
-          new Array(+level)
-            .fill('')
-            .map((_, j) =>
-              (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'cell', 'data-key': `${i}-${j}` }, [])
-            )
-        )
-      )
-    );
-    return (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'field' }, [
-      empty,
-      cHints,
-      rHints,
-      field,
-    ]);
-  }
-
-  doActiveCell([row, col]) {
-    const cell = this.wrapperField.querySelector(`[data-key="${row}-${col}"]`);
-    cell.classList.toggle('active');
-    cell.classList.remove('close');
-  }
-
-  closeCell([row, col]) {
-    const cell = this.wrapperField.querySelector(`[data-key="${row}-${col}"]`);
-    cell.classList.toggle('close');
-    cell.classList.remove('active');
-  }
-
-  renderSelectTemplate() {
-    this.selectTemplate.innerHTML = '';
-    this.selectTemplate.append('Template: ', this.genSelectTemplate());
-  }
-
-  renderGameField() {
-    this.wrapperField.innerHTML = '';
-    this.wrapperField.append(this.genGameField());
-  }
-  showMessage(message) {
-    this.message.innerHTML = '';
-    this.message.append(message);
-  }
-  genStopWatch() {
-    let sec = 0;
-    let min = 0;
-    const updateStopWatch = () => {
-      sec++;
-      if (sec >= 60) {
-        min++;
-        sec = sec - 60;
-      }
-      const minNode = min < 10 ? '0' + min : min;
-      const secNode = sec < 10 ? '0' + sec : sec;
-      this.time = minNode + ':' + secNode;
-      this.stopWatch.textContent = this.time;
-    };
-    updateStopWatch();
-    this.timer = setInterval(updateStopWatch, 1000);
-  }
-
-  stopStopWatch(clear) {
-    clearInterval(this.timer);
-    if (clear) this.stopWatch.textContent = '';
-  }
-
-  render() {
-    if (this.root) {
-      this.root.append(this.header, this.main);
-    }
-  }
-}
-
+module.exports = __webpack_require__.p + "6e1f7ceff265ea7fe037.mp3";
 
 /***/ })
 
@@ -715,6 +831,18 @@ class NonogramsViews {
 /******/ 		};
 /******/ 	})();
 /******/ 	
+/******/ 	/* webpack/runtime/global */
+/******/ 	(() => {
+/******/ 		__webpack_require__.g = (function() {
+/******/ 			if (typeof globalThis === 'object') return globalThis;
+/******/ 			try {
+/******/ 				return this || new Function('return this')();
+/******/ 			} catch (e) {
+/******/ 				if (typeof window === 'object') return window;
+/******/ 			}
+/******/ 		})();
+/******/ 	})();
+/******/ 	
 /******/ 	/* webpack/runtime/hasOwnProperty shorthand */
 /******/ 	(() => {
 /******/ 		__webpack_require__.o = (obj, prop) => (Object.prototype.hasOwnProperty.call(obj, prop))
@@ -731,6 +859,29 @@ class NonogramsViews {
 /******/ 		};
 /******/ 	})();
 /******/ 	
+/******/ 	/* webpack/runtime/publicPath */
+/******/ 	(() => {
+/******/ 		var scriptUrl;
+/******/ 		if (__webpack_require__.g.importScripts) scriptUrl = __webpack_require__.g.location + "";
+/******/ 		var document = __webpack_require__.g.document;
+/******/ 		if (!scriptUrl && document) {
+/******/ 			if (document.currentScript && document.currentScript.tagName.toUpperCase() === 'SCRIPT')
+/******/ 				scriptUrl = document.currentScript.src;
+/******/ 			if (!scriptUrl) {
+/******/ 				var scripts = document.getElementsByTagName("script");
+/******/ 				if(scripts.length) {
+/******/ 					var i = scripts.length - 1;
+/******/ 					while (i > -1 && (!scriptUrl || !/^http(s?):/.test(scriptUrl))) scriptUrl = scripts[i--].src;
+/******/ 				}
+/******/ 			}
+/******/ 		}
+/******/ 		// When supporting browsers where an automatic publicPath is not supported you must specify an output.publicPath manually via configuration
+/******/ 		// or pass an empty string ("") and set the __webpack_public_path__ variable from your code to use your own logic.
+/******/ 		if (!scriptUrl) throw new Error("Automatic publicPath is not supported in this browser");
+/******/ 		scriptUrl = scriptUrl.replace(/#.*$/, "").replace(/\?.*$/, "").replace(/\/[^\/]+$/, "/");
+/******/ 		__webpack_require__.p = scriptUrl;
+/******/ 	})();
+/******/ 	
 /************************************************************************/
 var __webpack_exports__ = {};
 // This entry needs to be wrapped in an IIFE because it needs to be isolated against other modules in the chunk.
@@ -740,11 +891,11 @@ var __webpack_exports__ = {};
   \***********************************/
 __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _styles_style_scss__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ../styles/style.scss */ "./nonograms/src/styles/style.scss");
-/* harmony import */ var _controllers_NonogramsController__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./controllers/NonogramsController */ "./nonograms/src/js/controllers/NonogramsController.js");
+/* harmony import */ var _NonogramsController__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./NonogramsController */ "./nonograms/src/js/NonogramsController.js");
 
 
 
-const appController = new _controllers_NonogramsController__WEBPACK_IMPORTED_MODULE_1__.NonogramsController();
+const appController = new _NonogramsController__WEBPACK_IMPORTED_MODULE_1__.NonogramsController();
 appController.init();
 
 })();

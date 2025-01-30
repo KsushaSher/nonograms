@@ -49,7 +49,7 @@ export class NonogramsController {
   continueGame = () => {
     const getSavedItem = JSON.parse(localStorage.getItem('savedGame'));
 
-    this.model.level = getSavedItem.level;
+    this.model.level = +getSavedItem.level;
     this.model.template = getSavedItem.template;
     this.model.userMatrix = getSavedItem.userMatrix;
     this.model.gameStarted = getSavedItem.gameStarted;
@@ -61,6 +61,8 @@ export class NonogramsController {
     this.view.renderNewButtons();
     this.view.renderGameField();
     this.view.genStopWatch();
+    this.view.renderOptionsSelectLevel();
+    this.view.renderOptionsSelectTemplate();
   };
 
   changeLevel = (event) => {
@@ -71,8 +73,10 @@ export class NonogramsController {
   };
 
   changeTemplate = (event) => {
-    this.model.template =
-      this.model.getTemplatesByLevel()[event.target.value].value;
+    console.log('event.target.value:', event);
+    const templates = this.model.getTemplatesByLevel();
+    const template = templates.find((item) => item.name === event.target.value);
+    this.model.template = template;
     this.resetGame();
   };
 
@@ -110,8 +114,6 @@ export class NonogramsController {
       event.preventDefault();
       this.playAudioClick();
       const [row, col] = event.target.getAttribute('data-key').split('-');
-      // const currentCell = this.model.userMatrix[row][col];
-      // this.model.userMatrix[row][col] = currentCell === 1 ? 0 : 1;
       this.model.userMatrix[row][col] = 'x';
       this.view.closeCell([row, col]);
     }

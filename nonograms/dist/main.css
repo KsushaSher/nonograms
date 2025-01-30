@@ -16,7 +16,7 @@ body {
   justify-content: flex-start;
   max-width: 800px;
   min-width: 800px;
-  height: 600px;
+  height: 650px;
   font-size: 18px;
   border: 2px solid hsl(264, 42%, 47%);
   box-shadow: 5px 5px 5px rgba(114, 115, 98, 0.2901960784);
@@ -95,10 +95,10 @@ body {
 }
 
 .cell {
-  width: 20px;
-  height: 20px;
+  width: 21px;
+  height: 21px;
   background-color: #ffffff;
-  outline: 1px solid rgb(30, 17, 43);
+  outline: 1px solid rgb(0, 0, 0);
 }
 .cell:nth-child(5n) {
   border-right: 2px solid #000000;
@@ -113,11 +113,24 @@ body {
   background-color: #ffffff;
 }
 .cell.close::after {
+  content: "X";
   color: #5e5e5e;
   display: flex;
   justify-content: center;
   align-items: center;
-  content: "X";
+}
+
+.cellHint {
+  width: 21px;
+  height: 21px;
+  background-color: #ffffff;
+  outline: 1px solid rgb(0, 0, 0);
+}
+.cellHint:nth-child(5n) {
+  border-right: 2px solid #000000;
+}
+.cellHint:last-child {
+  border-right: none;
 }
 
 .main {
@@ -135,17 +148,24 @@ body {
   padding: 6px;
 }
 
-.buttonReset {
+.buttonReset,
+.buttonSaveGame,
+.randomGame,
+.buttonContinue {
   color: rgb(48, 41, 53);
   padding: 3px 10px;
   font-size: 16px;
   border-radius: 7px;
   border: 1.5px solid rgb(66, 38, 95);
-  background-color: #9886a1;
+  background-color: #ccbad6;
+  margin-right: 7px;
 }
-.buttonReset:hover {
+.buttonReset:hover,
+.buttonSaveGame:hover,
+.randomGame:hover,
+.buttonContinue:hover {
   color: rgb(48, 41, 53);
-  background-color: #9886a1;
+  background-color: #e1a8ff;
   border: 1.5px solid rgb(66, 38, 95);
 }
 

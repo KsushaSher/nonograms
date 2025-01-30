@@ -17,11 +17,7 @@ export class NonogramsViews {
     ]);
     this.selectLevel = genElement('label', { class: 'levelLabel' }, [
       'Level: ',
-      genElement('select', { class: 'level' }, [
-        genElement('option', { value: LEVELS.easy, selected: true }, ['easy']),
-        genElement('option', { value: LEVELS.medium }, ['medium']),
-        genElement('option', { value: LEVELS.hard }, ['hard']),
-      ]),
+      this.genLevel(),
     ]);
     this.selectTemplate = genElement('label', { class: 'templateLabel' }, [
       'Template: ',
@@ -61,21 +57,39 @@ export class NonogramsViews {
     ]);
   }
 
-  renderNewButtons() {
-    this.wrapperNewButtons.innerHTML = '';
-    this.wrapperNewButtons.append(this.buttonReset);
-    this.wrapperNewButtons.append(this.buttonSaveGame);
+  genLevel() {
+    return genElement(
+      'select',
+      {
+        class: 'level',
+      },
+      Object.keys(LEVELS).map((key) =>
+        genElement(
+          'option',
+          {
+            value: LEVELS[key],
+            ...(this.model.level == LEVELS[key] && { selected: 'selected' }),
+          },
+          [key]
+        )
+      )
+    );
   }
 
   genOptionsSelectTemplate() {
-    const templates = Object.values(this.model.getTemplatesByLevel());
+    const templates = this.model.getTemplatesByLevel();
     return genElement(
       'select',
       { class: 'template' },
-      templates.map((item, index) =>
+      templates.map((item) =>
         genElement(
           'option',
-          { value: item.name, ...(index === 0 && { selected: true }) },
+          {
+            value: item.name,
+            ...(this.model.template.name === item.name && {
+              selected: 'selected',
+            }),
+          },
           [item.name]
         )
       )
@@ -89,7 +103,7 @@ export class NonogramsViews {
       return genElement(
         'div',
         { class: className },
-        arr.map((item) => genElement('div', { class: 'cell' }, [item]))
+        arr.map((item) => genElement('div', { class: 'cellHint' }, [item]))
       );
     };
 
@@ -180,7 +194,6 @@ export class NonogramsViews {
       this.time = twoDigitMin + ':' + twoDigitSec;
       this.stopWatch.textContent = this.time;
     };
-    // if (this.sec === 0 && this.sec === 0) updateStopWatch();
     this.timer = setInterval(updateStopWatch, 1000);
   }
 
@@ -193,9 +206,19 @@ export class NonogramsViews {
     }
   }
 
+  renderOptionsSelectLevel() {
+    this.selectLevel.innerHTML = '';
+    this.selectLevel.append('Level: ', this.genLevel());
+  }
   renderOptionsSelectTemplate() {
     this.selectTemplate.innerHTML = '';
     this.selectTemplate.append('Template: ', this.genOptionsSelectTemplate());
+  }
+
+  renderNewButtons() {
+    this.wrapperNewButtons.innerHTML = '';
+    this.wrapperNewButtons.append(this.buttonReset);
+    this.wrapperNewButtons.append(this.buttonSaveGame);
   }
 
   renderGameField() {

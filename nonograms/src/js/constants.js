@@ -1,5 +1,5 @@
-export const TEMPLATES_EASY = {
-  sharp: {
+export const TEMPLATES_EASY = [
+  {
     name: 'sharp',
     value: [
       [0, 1, 0, 1, 0],
@@ -9,7 +9,7 @@ export const TEMPLATES_EASY = {
       [0, 1, 0, 1, 0],
     ],
   },
-  percent: {
+  {
     name: 'percent',
     value: [
       [1, 1, 0, 0, 1],
@@ -19,7 +19,7 @@ export const TEMPLATES_EASY = {
       [1, 0, 0, 1, 1],
     ],
   },
-  snowflake: {
+  {
     name: 'snowflake',
     value: [
       [1, 0, 1, 0, 1],
@@ -29,7 +29,7 @@ export const TEMPLATES_EASY = {
       [1, 0, 1, 0, 1],
     ],
   },
-  rhombus: {
+  {
     name: 'rhombus',
     value: [
       [0, 0, 1, 0, 0],
@@ -39,7 +39,7 @@ export const TEMPLATES_EASY = {
       [0, 0, 1, 0, 0],
     ],
   },
-  snake: {
+  {
     name: 'snake',
     value: [
       [1, 1, 1, 1, 1],
@@ -49,9 +49,9 @@ export const TEMPLATES_EASY = {
       [1, 1, 1, 1, 1],
     ],
   },
-};
-export const TEMPLATES_MEDIUM = {
-  'design 1': {
+];
+export const TEMPLATES_MEDIUM = [
+  {
     name: 'design 1',
     value: [
       [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
@@ -66,7 +66,7 @@ export const TEMPLATES_MEDIUM = {
       [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
     ],
   },
-  'design 2': {
+  {
     name: 'design 2',
     value: [
       [0, 0, 0, 0, 1, 0, 0, 1, 1, 1],
@@ -81,7 +81,7 @@ export const TEMPLATES_MEDIUM = {
       [1, 1, 1, 0, 0, 1, 0, 0, 0, 0],
     ],
   },
-  'design 3': {
+  {
     name: 'design 3',
     value: [
       [0, 0, 0, 1, 0, 1, 1, 0, 0, 0],
@@ -96,7 +96,7 @@ export const TEMPLATES_MEDIUM = {
       [0, 0, 0, 1, 1, 0, 1, 0, 0, 0],
     ],
   },
-  'design 4': {
+  {
     name: 'design 4',
     value: [
       [1, 1, 1, 1, 0, 0, 1, 1, 1, 1],
@@ -111,7 +111,7 @@ export const TEMPLATES_MEDIUM = {
       [1, 1, 1, 1, 0, 0, 1, 1, 1, 1],
     ],
   },
-  'design 5': {
+  {
     name: 'design 5',
     value: [
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -126,9 +126,9 @@ export const TEMPLATES_MEDIUM = {
       [0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
     ],
   },
-};
-export const TEMPLATES_HARD = {
-  'smiley 1': {
+];
+export const TEMPLATES_HARD = [
+  {
     name: 'smiley 1',
     value: [
       [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0],
@@ -148,7 +148,7 @@ export const TEMPLATES_HARD = {
       [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0],
     ],
   },
-  'smiley 2': {
+  {
     name: 'smiley 2',
     value: [
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -168,7 +168,7 @@ export const TEMPLATES_HARD = {
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     ],
   },
-  'smiley 3': {
+  {
     name: 'smiley 3',
     value: [
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -188,7 +188,7 @@ export const TEMPLATES_HARD = {
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     ],
   },
-  'smiley 4': {
+  {
     name: 'smiley 4',
     value: [
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -208,7 +208,7 @@ export const TEMPLATES_HARD = {
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     ],
   },
-  'smiley 5': {
+  {
     name: 'smiley 5',
     value: [
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
@@ -228,6 +228,11 @@ export const TEMPLATES_HARD = {
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
     ],
   },
-};
+];
 
 export const LEVELS = { easy: 5, medium: 10, hard: 15 };
+// export const LEVELS = [
+//   { name: 'easy', value: 5 },
+//   { name: 'medium', value: 10 },
+//   { name: 'hard', value: 15 },
+// ];

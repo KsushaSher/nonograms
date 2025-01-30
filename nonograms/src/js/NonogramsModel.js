@@ -15,9 +15,9 @@ export class NonogramsModel {
   }
 
   getFirstTemplateByLevel() {
-    if (this.level == 5) return TEMPLATES_EASY.infinity.value;
-    if (this.level == 10) return TEMPLATES_MEDIUM['letter A'].value;
-    if (this.level == 15) return TEMPLATES_HARD['digit 0'].value;
+    if (this.level == 5) return TEMPLATES_EASY[0];
+    if (this.level == 10) return TEMPLATES_MEDIUM[0];
+    if (this.level == 15) return TEMPLATES_HARD[0];
   }
 
   getTemplatesByLevel() {
@@ -26,15 +26,15 @@ export class NonogramsModel {
     if (this.level == 15) return TEMPLATES_HARD;
   }
   getHints() {
-    const template = this.template;
+    const templateValue = this.template.value;
     const columnHints = [];
     const rowHints = [];
     //iterate columns
-    for (let i = 0; i < template[0].length; i++) {
+    for (let i = 0; i < templateValue[0].length; i++) {
       const arrayColumnHints = [];
       let sum = 0;
-      for (let j = 0; j < template.length; j++) {
-        if (template[j][i] === 1) {
+      for (let j = 0; j < templateValue.length; j++) {
+        if (templateValue[j][i] === 1) {
           sum += 1;
         } else {
           if (sum > 0) {
@@ -49,11 +49,11 @@ export class NonogramsModel {
       columnHints.push(arrayColumnHints);
     }
     //iterate rows
-    for (let i = 0; i < template.length; i++) {
+    for (let i = 0; i < templateValue.length; i++) {
       const arrayRowHints = [];
       let sum = 0;
-      for (let j = 0; j < template[i].length; j++) {
-        if (template[i][j] === 1) {
+      for (let j = 0; j < templateValue[i].length; j++) {
+        if (templateValue[i][j] === 1) {
           sum += 1;
         } else {
           if (sum > 0) {
@@ -99,6 +99,8 @@ export class NonogramsModel {
         return 0;
       });
     });
-    return clearUserMatrix.flat().join(',') === this.template.flat().join(',');
+    return (
+      clearUserMatrix.flat().join(',') === this.template.value.flat().join(',')
+    );
   }
 }
