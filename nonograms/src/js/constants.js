@@ -230,9 +230,10 @@ export const TEMPLATES_HARD = [
   },
 ];
 
+export const ALL_TEMPLATES = [
+  ...TEMPLATES_EASY,
+  ...TEMPLATES_MEDIUM,
+  ...TEMPLATES_HARD,
+];
+
 export const LEVELS = { easy: 5, medium: 10, hard: 15 };
-// export const LEVELS = [
-//   { name: 'easy', value: 5 },
-//   { name: 'medium', value: 10 },
-//   { name: 'hard', value: 15 },
-// ];

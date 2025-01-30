@@ -3,6 +3,7 @@ import {
   TEMPLATES_EASY,
   TEMPLATES_MEDIUM,
   TEMPLATES_HARD,
+  ALL_TEMPLATES,
 } from './constants';
 
 export class NonogramsModel {
@@ -102,5 +103,19 @@ export class NonogramsModel {
     return (
       clearUserMatrix.flat().join(',') === this.template.value.flat().join(',')
     );
+  }
+
+  genRandomLevel() {
+    const levels = Object.values(LEVELS);
+    const randomLevel = levels.slice().sort(() => Math.random() - 0.5)[0];
+    return randomLevel;
+  }
+  genRandomTemplate() {
+    const templatesByLevel = this.getTemplatesByLevel();
+    const randomTemplate = templatesByLevel
+      .slice()
+      .sort(() => Math.random() - 0.5)[0];
+    console.log('randomTemplate:', randomTemplate);
+    return randomTemplate;
   }
 }

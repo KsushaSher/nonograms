@@ -17,6 +17,7 @@ export class NonogramsController {
     this.view.buttonReset.addEventListener('click', this.resetGame);
     this.view.buttonSaveGame.addEventListener('click', this.saveGame);
     this.view.buttonContinue.addEventListener('click', this.continueGame);
+    this.view.buttonRandom.addEventListener('click', this.selectRandomGame);
     this.view.render();
   }
   resetGame = () => {
@@ -73,7 +74,6 @@ export class NonogramsController {
   };
 
   changeTemplate = (event) => {
-    console.log('event.target.value:', event);
     const templates = this.model.getTemplatesByLevel();
     const template = templates.find((item) => item.name === event.target.value);
     this.model.template = template;
@@ -128,4 +128,16 @@ export class NonogramsController {
     const createdAudioWin = new Audio(audioWin);
     createdAudioWin.play();
   }
+  selectRandomGame = () => {
+    // console.log('this.model.level:', this.model.level);
+    // console.log('this.model.genRandomLevel():', this.model.genRandomLevel());
+
+    this.model.level = this.model.genRandomLevel();
+    this.model.template = this.model.genRandomTemplate();
+    this.model.userMatrix = this.model.resetUserMatrix(0);
+
+    this.view.renderOptionsSelectLevel();
+    this.view.renderOptionsSelectTemplate();
+    this.view.renderGameField();
+  };
 }
