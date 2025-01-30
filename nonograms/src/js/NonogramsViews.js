@@ -23,11 +23,13 @@ export class NonogramsViews {
       'Template: ',
       this.genOptionsSelectTemplate(),
     ]);
+    this.buttonTheme = genElement('button', { class: 'theme' }, ['theme']);
     this.leftSide = genElement('div', { class: 'leftSide' }, [
       this.buttonRandom,
       this.buttonContinue,
     ]);
     this.rightSide = genElement('div', { class: 'rightSide' }, [
+      this.buttonTheme,
       this.selectLevel,
       this.selectTemplate,
     ]);

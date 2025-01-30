@@ -18,8 +18,17 @@ export class NonogramsController {
     this.view.buttonSaveGame.addEventListener('click', this.saveGame);
     this.view.buttonContinue.addEventListener('click', this.continueGame);
     this.view.buttonRandom.addEventListener('click', this.selectRandomGame);
+    this.view.buttonTheme.addEventListener('click', this.changeTheme);
     this.view.render();
   }
+
+  changeTheme = () => {
+    console.log('this.view.root', this.view.root);
+
+    const root = this.view.root;
+    root.classList.toggle('darkTheme');
+    console.log('');
+  };
   resetGame = () => {
     this.model.gameFinished = false;
     this.model.gameStarted = false;
@@ -28,6 +37,7 @@ export class NonogramsController {
     this.view.stopStopWatch(true);
     this.view.wrapperNewButtons.innerHTML = '';
     this.view.message.innerHTML = '';
+    this.view.stopStopWatch(true);
   };
 
   saveGame = () => {
@@ -48,6 +58,7 @@ export class NonogramsController {
   };
 
   continueGame = () => {
+    this.view.stopStopWatch(true);
     const getSavedItem = JSON.parse(localStorage.getItem('savedGame'));
 
     this.model.level = +getSavedItem.level;
