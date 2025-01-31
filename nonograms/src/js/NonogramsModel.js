@@ -3,7 +3,6 @@ import {
   TEMPLATES_EASY,
   TEMPLATES_MEDIUM,
   TEMPLATES_HARD,
-  ALL_TEMPLATES,
 } from './constants';
 
 export class NonogramsModel {

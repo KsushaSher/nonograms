@@ -76,6 +76,28 @@ body {
 .templateLabel {
   padding-left: 10px;
 }
+.wrapperTheme {
+}
+.theme {
+  width: 30px;
+  height: 30px;
+  color: var(--text-element);
+  padding: 3px 10px;
+  font-size: 16px;
+  border-radius: 7px;
+  border: 1.5px solid var(--border-elements);
+  margin-right: 7px;
+  &:hover {
+    background-color: var(--bg-button-hover);
+  }
+}
+
+.theme.themeDark {
+  background-color: rgb(179, 155, 194);
+}
+.theme.themeLight {
+  background-color: rgb(67, 52, 77);
+}
 .main {
   padding-top: 20px;
   display: flex;

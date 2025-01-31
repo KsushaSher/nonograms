@@ -1,5 +1,7 @@
 import { LEVELS } from './constants';
 import { genElement } from './utils/genElement';
+import imgSun from '../assets/images/svg/sun.svg';
+import imgMoon from '../assets/images/svg/moon.svg';
 
 export class NonogramsViews {
   constructor(model) {
@@ -23,7 +25,9 @@ export class NonogramsViews {
       'Template: ',
       this.genOptionsSelectTemplate(),
     ]);
-    this.buttonTheme = genElement('button', { class: 'theme' }, ['theme']);
+    this.buttonTheme = genElement('div', { class: 'wrapperTheme' }, [
+      this.genButtonTheme(),
+    ]);
     this.leftSide = genElement('div', { class: 'leftSide' }, [
       this.buttonRandom,
       this.buttonContinue,
@@ -57,6 +61,58 @@ export class NonogramsViews {
       this.wrapperField,
       this.stopWatch,
     ]);
+  }
+
+  genButtonTheme() {
+    const nodeDark = genElement('div', { class: 'theme themeDark' }, [
+      genElement('img', {
+        src: imgMoon,
+        alt: 'dark theme',
+        width: '30px',
+        height: '30px',
+      }),
+    ]);
+    const nodeLight = genElement('div', { class: 'theme themeLight' }, [
+      genElement('img', {
+        src: imgSun,
+        alt: 'light theme',
+        width: '30px',
+        height: '30px',
+      }),
+    ]);
+
+    return localStorage.getItem('theme') === 'darkTheme' ? nodeDark : nodeLight;
+  }
+
+  genImgTheme() {
+    const light = genElement('img', {
+      src: imgSun,
+      alt: 'light theme',
+      width: '30px',
+      height: '30px',
+    });
+    const dark = genElement('img', {
+      src: imgMoon,
+      alt: 'dark theme',
+      width: '30px',
+      height: '30px',
+    });
+    return localStorage.getItem('theme') === 'darkTheme' ? dark : light;
+  }
+
+  addThemeForBody() {
+    localStorage.getItem('theme') === 'darkTheme' &&
+      this.root.classList.add(localStorage.getItem('theme'));
+  }
+
+  addThemeForButton() {
+    if (localStorage.getItem('theme') === 'darkTheme') {
+      this.buttonTheme.classList.remove('themeLight');
+      this.buttonTheme.classList.add('themeDark');
+    } else {
+      this.buttonTheme.classList.remove('themeDark');
+      this.buttonTheme.classList.add('themeLight');
+    }
   }
 
   genLevel() {
@@ -226,6 +282,15 @@ export class NonogramsViews {
   renderGameField() {
     this.wrapperField.innerHTML = '';
     this.wrapperField.append(this.genGameField());
+  }
+
+  renderImgTheme() {
+    const getSavedTheme = localStorage.getItem('theme');
+    console.log('getSavedTheme:', getSavedTheme);
+
+    this.buttonTheme.innerHTML = '';
+    this.buttonTheme.append(this.genButtonTheme());
+    // this.addThemeForButton();
   }
 
   render() {

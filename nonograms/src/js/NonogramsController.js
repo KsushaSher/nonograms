@@ -20,15 +20,25 @@ export class NonogramsController {
     this.view.buttonRandom.addEventListener('click', this.selectRandomGame);
     this.view.buttonTheme.addEventListener('click', this.changeTheme);
     this.view.render();
+    this.view.addThemeForBody();
+    this.view.renderImgTheme();
   }
 
   changeTheme = () => {
-    console.log('this.view.root', this.view.root);
-
     const root = this.view.root;
     root.classList.toggle('darkTheme');
-    console.log('');
+    root.classList.contains('darkTheme')
+      ? localStorage.setItem('theme', 'darkTheme')
+      : localStorage.setItem('theme', '');
+
+    this.view.genButtonTheme();
+    this.view.renderImgTheme();
+
+    // this.view.renderImgTheme();
+    const getSavedTheme = localStorage.getItem('theme');
+    console.log('getSavedTheme:', getSavedTheme);
   };
+
   resetGame = () => {
     this.model.gameFinished = false;
     this.model.gameStarted = false;
