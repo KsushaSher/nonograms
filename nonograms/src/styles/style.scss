@@ -90,14 +90,14 @@ body {
   &:hover {
     background-color: var(--bg-button-hover);
   }
+  &.themeDark {
+    background-color: rgb(179, 155, 194);
+  }
+  &.themeLight {
+    background-color: rgb(67, 52, 77);
+  }
 }
 
-.theme.themeDark {
-  background-color: rgb(179, 155, 194);
-}
-.theme.themeLight {
-  background-color: rgb(67, 52, 77);
-}
 .main {
   padding-top: 20px;
   display: flex;
@@ -169,6 +169,7 @@ body {
   }
   &.active {
     background-color: var(--bg-cell-active);
+    background-color: red;
   }
   &.close {
     background-color: var(--bg-cell);

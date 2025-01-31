@@ -17,6 +17,9 @@ export class NonogramsViews {
     this.buttonContinue = genElement('button', { class: 'buttonContinue' }, [
       'Continue last game',
     ]);
+    this.buttonSolution = genElement('button', { class: 'buttonContinue' }, [
+      'Solution',
+    ]);
     this.selectLevel = genElement('label', { class: 'levelLabel' }, [
       'Level: ',
       this.genLevel(),
@@ -31,6 +34,7 @@ export class NonogramsViews {
     this.leftSide = genElement('div', { class: 'leftSide' }, [
       this.buttonRandom,
       this.buttonContinue,
+      this.buttonSolution,
     ]);
     this.rightSide = genElement('div', { class: 'rightSide' }, [
       this.buttonTheme,
@@ -210,6 +214,8 @@ export class NonogramsViews {
           )
         )
       );
+      // console.log('playingField:', playingField);
+
       return playingField;
     };
     const field = genMatrixNode();

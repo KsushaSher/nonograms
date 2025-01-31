@@ -19,10 +19,15 @@ export class NonogramsController {
     this.view.buttonContinue.addEventListener('click', this.continueGame);
     this.view.buttonRandom.addEventListener('click', this.selectRandomGame);
     this.view.buttonTheme.addEventListener('click', this.changeTheme);
+    this.view.buttonSolution.addEventListener('click', this.showSolution);
     this.view.render();
     this.view.addThemeForBody();
     this.view.renderImgTheme();
   }
+  showSolution = () => {
+    this.model.userMatrix = this.model.template.value;
+    this.view.renderGameField();
+  };
 
   changeTheme = () => {
     const root = this.view.root;
