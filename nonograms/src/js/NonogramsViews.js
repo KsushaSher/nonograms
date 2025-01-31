@@ -46,14 +46,15 @@ export class NonogramsViews {
     this.wrapperField = genElement('div', { class: 'wrapperField' }, [
       this.genGameField(),
     ]);
-    this.wrapperNewButtons = genElement('div', { class: 'wrapperNewButtons' }, [
-      '',
-    ]);
     this.buttonReset = genElement('button', { class: 'buttonReset' }, [
       'Reset game',
     ]);
     this.buttonSaveGame = genElement('button', { class: 'buttonSaveGame' }, [
       'Save game',
+    ]);
+    this.wrapperNewButtons = genElement('div', { class: 'wrapperNewButtons' }, [
+      this.buttonReset,
+      this.buttonSaveGame,
     ]);
     this.header = genElement('div', { class: 'headerWrapper' }, [
       this.leftSide,
@@ -279,11 +280,11 @@ export class NonogramsViews {
     this.selectTemplate.append('Template: ', this.genOptionsSelectTemplate());
   }
 
-  renderNewButtons() {
-    this.wrapperNewButtons.innerHTML = '';
-    this.wrapperNewButtons.append(this.buttonReset);
-    this.wrapperNewButtons.append(this.buttonSaveGame);
-  }
+  // renderNewButtons() {
+  //   this.wrapperNewButtons.innerHTML = '';
+  //   this.wrapperNewButtons.append(this.buttonReset);
+  //   this.wrapperNewButtons.append(this.buttonSaveGame);
+  // }
 
   renderGameField() {
     this.wrapperField.innerHTML = '';

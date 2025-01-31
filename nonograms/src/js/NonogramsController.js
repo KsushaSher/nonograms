@@ -85,7 +85,7 @@ export class NonogramsController {
     this.view.min = getSavedItem.min;
     this.view.time = getSavedItem.time;
 
-    this.view.renderNewButtons();
+    // this.view.renderNewButtons();
     this.view.renderGameField();
     this.view.genStopWatch();
     this.view.renderOptionsSelectLevel();
@@ -110,7 +110,7 @@ export class NonogramsController {
     if (event.target.classList.contains('cell')) {
       if (!this.model.gameStarted) {
         this.view.genStopWatch();
-        this.view.renderNewButtons();
+        // this.view.renderNewButtons();
         this.model.gameStarted = true;
       }
       if (this.model.gameFinished) {
