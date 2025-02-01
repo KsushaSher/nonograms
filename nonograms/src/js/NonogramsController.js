@@ -22,7 +22,8 @@ export class NonogramsController {
     this.view.buttonSolution.addEventListener('click', this.showSolution);
     this.view.render();
     this.view.addThemeForBody();
-    this.view.renderImgTheme();
+    this.view.renderButtonTheme();
+    this.initScoreTable();
   }
   showSolution = () => {
     this.model.userMatrix = this.model.template.value;
@@ -36,12 +37,7 @@ export class NonogramsController {
       ? localStorage.setItem('theme', 'darkTheme')
       : localStorage.setItem('theme', '');
 
-    this.view.genButtonTheme();
-    this.view.renderImgTheme();
-
-    // this.view.renderImgTheme();
-    const getSavedTheme = localStorage.getItem('theme');
-    console.log('getSavedTheme:', getSavedTheme);
+    this.view.renderButtonTheme();
   };
 
   resetGame = () => {
@@ -110,13 +106,11 @@ export class NonogramsController {
     if (event.target.classList.contains('cell')) {
       if (!this.model.gameStarted) {
         this.view.genStopWatch();
-        // this.view.renderNewButtons();
         this.model.gameStarted = true;
       }
       if (this.model.gameFinished) {
         return;
       }
-
       this.playAudioClick();
       const [row, col] = event.target.getAttribute('data-key').split('-');
       const currentCell = this.model.userMatrix[row][col];
@@ -124,15 +118,40 @@ export class NonogramsController {
       this.view.doActiveCell([row, col]);
       const isValid = this.model.checkUserInput();
       if (isValid) {
-        this.model.gameFinished = true;
-        this.playAudioWin();
-        this.view.showMessage(
-          `Great! You have solved the nonogram in ${this.view.time} seconds!`
-        );
-        this.view.stopStopWatch();
+        this.getWin();
       }
-      console.log('userMatrix', this.model.userMatrix);
+      // console.log('userMatrix', this.model.userMatrix);
     }
+  };
+
+  win = () => {
+    this.model.gameFinished = true;
+    this.playAudioWin();
+    this.view.showMessage(
+      `Great! You have solved the nonogram in ${this.view.time} seconds!`
+    );
+    this.view.stopStopWatch();
+
+    const infoAboutWinGame = {
+      title: this.model.template.name,
+      level: this.model.level,
+      time: this.view.time,
+    };
+    const dataTable = JSON.parse(localStorage.getItem('scoreTable'));
+    const updatedDataTable = dataTable.unshift(infoAboutWinGame).pop();
+    localStorage.setItem('scoreTable', JSON.stringify(updatedDataTable));
+
+    //удалить
+    const getUpdatedDataTable = JSON.parse(localStorage.getItem('scoreTable'));
+    console.log('getUpdatedDataTable:', getUpdatedDataTable);
+  };
+
+  initScoreTable = () => {
+    const scoreTable = Array(5);
+
+    //удалить
+    const scoreTableFromLS = JSON.parse(localStorage.getItem('scoreTable'));
+    console.log('scoreTableFromLS:', scoreTableFromLS);
   };
 
   rightClickCell = (event) => {

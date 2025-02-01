@@ -89,22 +89,6 @@ export class NonogramsViews {
     return localStorage.getItem('theme') === 'darkTheme' ? nodeDark : nodeLight;
   }
 
-  genImgTheme() {
-    const light = genElement('img', {
-      src: imgSun,
-      alt: 'light theme',
-      width: '30px',
-      height: '30px',
-    });
-    const dark = genElement('img', {
-      src: imgMoon,
-      alt: 'dark theme',
-      width: '30px',
-      height: '30px',
-    });
-    return localStorage.getItem('theme') === 'darkTheme' ? dark : light;
-  }
-
   addThemeForBody() {
     localStorage.getItem('theme') === 'darkTheme' &&
       this.root.classList.add(localStorage.getItem('theme'));
@@ -291,13 +275,9 @@ export class NonogramsViews {
     this.wrapperField.append(this.genGameField());
   }
 
-  renderImgTheme() {
-    const getSavedTheme = localStorage.getItem('theme');
-    console.log('getSavedTheme:', getSavedTheme);
-
+  renderButtonTheme() {
     this.buttonTheme.innerHTML = '';
     this.buttonTheme.append(this.genButtonTheme());
-    // this.addThemeForButton();
   }
 
   render() {
