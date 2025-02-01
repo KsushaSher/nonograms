@@ -3,6 +3,7 @@ import {
   TEMPLATES_EASY,
   TEMPLATES_MEDIUM,
   TEMPLATES_HARD,
+  LS_KEY_SCORE_TABLE,
 } from './constants';
 
 export class NonogramsModel {
@@ -12,6 +13,7 @@ export class NonogramsModel {
     this.userMatrix = this.resetUserMatrix(0);
     this.gameStarted = false;
     this.gameFinished = false;
+    this.tableLS = JSON.parse(localStorage.getItem(LS_KEY_SCORE_TABLE) || '[]');
   }
 
   getFirstTemplateByLevel() {

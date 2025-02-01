@@ -3,10 +3,10 @@ export const TEMPLATES_EASY = [
     name: 'sharp',
     value: [
       [0, 1, 0, 1, 0],
-      [1, 1, 1, 1, 1],
-      [0, 1, 0, 1, 0],
-      [1, 1, 1, 1, 1],
-      [0, 1, 0, 1, 0],
+      [0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0],
     ],
   },
   {
@@ -237,3 +237,5 @@ export const ALL_TEMPLATES = [
 ];
 
 export const LEVELS = { easy: 5, medium: 10, hard: 15 };
+
+export const LS_KEY_SCORE_TABLE = 'scoreTable';

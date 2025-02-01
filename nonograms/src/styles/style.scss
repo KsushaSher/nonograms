@@ -114,14 +114,16 @@ body {
 .buttonReset,
 .buttonSaveGame,
 .randomGame,
-.buttonContinue {
+.buttonContinue,
+.buttonScoreTable,
+.buttonCloseModal {
   color: var(--text-element);
   padding: 3px 10px;
   font-size: 16px;
   border-radius: 7px;
   border: 1.5px solid var(--border-elements);
   background-color: var(--bg-button);
-  margin-right: 7px;
+  // margin-right: 7px;
   &:hover {
     background-color: var(--bg-button-hover);
   }
@@ -311,4 +313,38 @@ body {
   justify-content: center;
   height: 22px;
   padding: 5px;
+}
+
+//modal window
+.wrapperModal {
+  z-index: 2;
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: rgba(#000000, 0.6);
+  &.notActive {
+    display: none;
+  }
+}
+.modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 400px;
+  width: 400px;
+  border-radius: 10px;
+  transition: 0.5s;
+  padding: 20px;
+  background-color: aliceblue;
+}
+.noScroll {
+  overflow: hidden;
 }

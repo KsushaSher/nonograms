@@ -2,6 +2,7 @@ import { NonogramsModel } from './NonogramsModel';
 import { NonogramsViews } from './NonogramsViews';
 import audioClick from '../assets/audio/knopka-klik.mp3';
 import audioWin from '../assets/audio/zvuk-pobedyi.mp3';
+import { LS_KEY_SCORE_TABLE } from './constants';
 
 export class NonogramsController {
   constructor() {
@@ -20,11 +21,16 @@ export class NonogramsController {
     this.view.buttonRandom.addEventListener('click', this.selectRandomGame);
     this.view.buttonTheme.addEventListener('click', this.changeTheme);
     this.view.buttonSolution.addEventListener('click', this.showSolution);
+    this.view.buttonScoreTable.addEventListener('click', this.showScoreTable);
     this.view.render();
     this.view.addThemeForBody();
     this.view.renderButtonTheme();
-    this.initScoreTable();
   }
+
+  showScoreTable = () => {
+    this.view.renderScoreTableModal();
+  };
+
   showSolution = () => {
     this.model.userMatrix = this.model.template.value;
     this.view.renderGameField();
@@ -46,9 +52,8 @@ export class NonogramsController {
     this.model.userMatrix = this.model.resetUserMatrix();
     this.view.renderGameField();
     this.view.stopStopWatch(true);
-    this.view.wrapperNewButtons.innerHTML = '';
     this.view.message.innerHTML = '';
-    this.view.stopStopWatch(true);
+    this.view.time = '00:00';
   };
 
   saveGame = () => {
@@ -81,7 +86,6 @@ export class NonogramsController {
     this.view.min = getSavedItem.min;
     this.view.time = getSavedItem.time;
 
-    // this.view.renderNewButtons();
     this.view.renderGameField();
     this.view.genStopWatch();
     this.view.renderOptionsSelectLevel();
@@ -118,18 +122,16 @@ export class NonogramsController {
       this.view.doActiveCell([row, col]);
       const isValid = this.model.checkUserInput();
       if (isValid) {
-        this.getWin();
+        this.win();
       }
       // console.log('userMatrix', this.model.userMatrix);
     }
   };
-
+  //--------------------------------------------------------
   win = () => {
     this.model.gameFinished = true;
     this.playAudioWin();
-    this.view.showMessage(
-      `Great! You have solved the nonogram in ${this.view.time} seconds!`
-    );
+    this.view.renderMessageModal();
     this.view.stopStopWatch();
 
     const infoAboutWinGame = {
@@ -137,21 +139,18 @@ export class NonogramsController {
       level: this.model.level,
       time: this.view.time,
     };
-    const dataTable = JSON.parse(localStorage.getItem('scoreTable'));
-    const updatedDataTable = dataTable.unshift(infoAboutWinGame).pop();
-    localStorage.setItem('scoreTable', JSON.stringify(updatedDataTable));
+    this.model.tableLS.unshift(infoAboutWinGame);
+    this.model.tableLS.length > 5 && this.model.tableLS.pop();
+    localStorage.setItem(
+      LS_KEY_SCORE_TABLE,
+      JSON.stringify(this.model.tableLS)
+    );
 
     //удалить
-    const getUpdatedDataTable = JSON.parse(localStorage.getItem('scoreTable'));
-    console.log('getUpdatedDataTable:', getUpdatedDataTable);
-  };
-
-  initScoreTable = () => {
-    const scoreTable = Array(5);
-
-    //удалить
-    const scoreTableFromLS = JSON.parse(localStorage.getItem('scoreTable'));
-    console.log('scoreTableFromLS:', scoreTableFromLS);
+    const getUpdatedScoreTable = JSON.parse(
+      localStorage.getItem(LS_KEY_SCORE_TABLE)
+    );
+    console.log('getUpdatedDataTable:', getUpdatedScoreTable);
   };
 
   rightClickCell = (event) => {
