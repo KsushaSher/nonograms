@@ -2,7 +2,11 @@ import { NonogramsModel } from './NonogramsModel';
 import { NonogramsViews } from './NonogramsViews';
 import audioClick from '../assets/audio/knopka-klik.mp3';
 import audioWin from '../assets/audio/zvuk-pobedyi.mp3';
-import { LS_KEY_SCORE_TABLE } from './constants';
+import {
+  LS_KEY_SAVED_GAME,
+  LS_KEY_SCORE_TABLE,
+  LS_KEY_THEME,
+} from './constants';
 
 export class NonogramsController {
   constructor() {
@@ -37,13 +41,15 @@ export class NonogramsController {
   };
 
   changeTheme = () => {
-    const root = this.view.root;
-    root.classList.toggle('darkTheme');
-    root.classList.contains('darkTheme')
-      ? localStorage.setItem('theme', 'darkTheme')
-      : localStorage.setItem('theme', '');
-
-    this.view.renderButtonTheme();
+    const hasAttribute = document.documentElement.hasAttribute('data-theme');
+    if (hasAttribute) {
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem(LS_KEY_THEME, '');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem(LS_KEY_THEME, 'darkTheme');
+    }
+    this.model.themeLS = localStorage.getItem(LS_KEY_THEME);
   };
 
   resetGame = () => {
@@ -67,16 +73,17 @@ export class NonogramsController {
         min: this.view.min,
         time: this.view.time,
       };
-      localStorage.setItem('savedGame', JSON.stringify(infoAboutGame));
-      const getSavedItem = localStorage.getItem('savedGame');
-      console.log('getSavedItem:', JSON.parse(getSavedItem));
+      localStorage.setItem(LS_KEY_SAVED_GAME, JSON.stringify(infoAboutGame));
+      this.model.savedGameLS = JSON.parse(
+        localStorage.getItem(LS_KEY_SAVED_GAME)
+      );
+      this.view.renderContinueButton();
     }
   };
 
   continueGame = () => {
     this.view.stopStopWatch(true);
-    const getSavedItem = JSON.parse(localStorage.getItem('savedGame'));
-
+    const getSavedItem = this.model.savedGameLS;
     this.model.level = +getSavedItem.level;
     this.model.template = getSavedItem.template;
     this.model.userMatrix = getSavedItem.userMatrix;
@@ -124,10 +131,9 @@ export class NonogramsController {
       if (isValid) {
         this.win();
       }
-      // console.log('userMatrix', this.model.userMatrix);
     }
   };
-  //--------------------------------------------------------
+
   win = () => {
     this.model.gameFinished = true;
     this.playAudioWin();
@@ -145,12 +151,6 @@ export class NonogramsController {
       LS_KEY_SCORE_TABLE,
       JSON.stringify(this.model.tableLS)
     );
-
-    //удалить
-    const getUpdatedScoreTable = JSON.parse(
-      localStorage.getItem(LS_KEY_SCORE_TABLE)
-    );
-    console.log('getUpdatedDataTable:', getUpdatedScoreTable);
   };
 
   rightClickCell = (event) => {
@@ -173,9 +173,6 @@ export class NonogramsController {
     createdAudioWin.play();
   }
   selectRandomGame = () => {
-    // console.log('this.model.level:', this.model.level);
-    // console.log('this.model.genRandomLevel():', this.model.genRandomLevel());
-
     this.model.level = this.model.genRandomLevel();
     this.model.template = this.model.genRandomTemplate();
     this.model.userMatrix = this.model.resetUserMatrix(0);

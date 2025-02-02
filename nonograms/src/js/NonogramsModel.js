@@ -4,6 +4,8 @@ import {
   TEMPLATES_MEDIUM,
   TEMPLATES_HARD,
   LS_KEY_SCORE_TABLE,
+  LS_KEY_THEME,
+  LS_KEY_SAVED_GAME,
 } from './constants';
 
 export class NonogramsModel {
@@ -14,6 +16,8 @@ export class NonogramsModel {
     this.gameStarted = false;
     this.gameFinished = false;
     this.tableLS = JSON.parse(localStorage.getItem(LS_KEY_SCORE_TABLE) || '[]');
+    this.themeLS = localStorage.getItem(LS_KEY_THEME);
+    this.savedGameLS = JSON.parse(localStorage.getItem(LS_KEY_SAVED_GAME));
   }
 
   getFirstTemplateByLevel() {

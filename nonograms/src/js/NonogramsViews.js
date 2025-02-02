@@ -1,7 +1,5 @@
 import { LEVELS } from './constants';
 import { genElement } from './utils/genElement';
-import imgSun from '../assets/images/svg/sun.svg';
-import imgMoon from '../assets/images/svg/moon.svg';
 import { Modal } from './Modal';
 
 export class NonogramsViews {
@@ -17,9 +15,14 @@ export class NonogramsViews {
     this.buttonRandom = genElement('button', { class: 'randomGame' }, [
       'Random game',
     ]);
-    this.buttonContinue = genElement('button', { class: 'buttonContinue' }, [
-      'Continue last game',
-    ]);
+    this.buttonContinue = genElement(
+      'button',
+      {
+        class: 'buttonContinue',
+        ...(!this.model.savedGameLS && { disabled: true }),
+      },
+      ['Continue last game']
+    );
     this.buttonSolution = genElement('button', { class: 'buttonContinue' }, [
       'Solution',
     ]);
@@ -37,7 +40,7 @@ export class NonogramsViews {
       this.genOptionsSelectTemplate(),
     ]);
     this.buttonTheme = genElement('div', { class: 'wrapperTheme' }, [
-      this.genButtonTheme(),
+      genElement('div', { class: 'theme' }, []),
     ]);
     this.leftSide = genElement('div', { class: 'leftSide' }, [
       this.buttonRandom,
@@ -65,7 +68,6 @@ export class NonogramsViews {
       this.buttonReset,
       this.buttonSaveGame,
     ]);
-
     this.header = genElement('div', { class: 'headerWrapper' }, [
       this.leftSide,
       this.rightSide,
@@ -79,40 +81,9 @@ export class NonogramsViews {
     this.root.append(this.modalRoot);
   }
 
-  genButtonTheme() {
-    const nodeDark = genElement('div', { class: 'theme themeDark' }, [
-      genElement('img', {
-        src: imgMoon,
-        alt: 'dark theme',
-        width: '30px',
-        height: '30px',
-      }),
-    ]);
-    const nodeLight = genElement('div', { class: 'theme themeLight' }, [
-      genElement('img', {
-        src: imgSun,
-        alt: 'light theme',
-        width: '30px',
-        height: '30px',
-      }),
-    ]);
-
-    return localStorage.getItem('theme') === 'darkTheme' ? nodeDark : nodeLight;
-  }
-
   addThemeForBody() {
-    localStorage.getItem('theme') === 'darkTheme' &&
-      this.root.classList.add(localStorage.getItem('theme'));
-  }
-
-  addThemeForButton() {
-    if (localStorage.getItem('theme') === 'darkTheme') {
-      this.buttonTheme.classList.remove('themeLight');
-      this.buttonTheme.classList.add('themeDark');
-    } else {
-      this.buttonTheme.classList.remove('themeDark');
-      this.buttonTheme.classList.add('themeLight');
-    }
+    this.model.themeLS === 'darkTheme' &&
+      this.root.classList.add(this.model.themeLS);
   }
 
   genLevel() {
@@ -271,14 +242,15 @@ export class NonogramsViews {
     this.selectTemplate.append('Template: ', this.genOptionsSelectTemplate());
   }
 
+  renderContinueButton() {
+    this.model.savedGameLS
+      ? this.buttonContinue.removeAttribute('disabled')
+      : this.buttonContinue.setAttribute('disabled');
+  }
+
   renderGameField() {
     this.wrapperField.innerHTML = '';
     this.wrapperField.append(this.genGameField());
-  }
-
-  renderButtonTheme() {
-    this.buttonTheme.innerHTML = '';
-    this.buttonTheme.append(this.genButtonTheme());
   }
 
   genWinMessageModalContent() {

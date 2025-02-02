@@ -239,3 +239,5 @@ export const ALL_TEMPLATES = [
 export const LEVELS = { easy: 5, medium: 10, hard: 15 };
 
 export const LS_KEY_SCORE_TABLE = 'scoreTable';
+export const LS_KEY_THEME = 'theme';
+export const LS_KEY_SAVED_GAME = 'savedGame';

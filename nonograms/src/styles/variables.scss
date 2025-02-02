@@ -7,38 +7,28 @@
   --bg-cell: rgb(255, 255, 255);
   --bg-cell-active: rgb(94, 94, 94);
   --text-default: rgb(0, 0, 0);
-  --text-element: rgb(48, 41, 53);
+  --text-element: rgb(53, 44, 60);
   --text-messageWin: rgb(64, 99, 0);
   --border-page: rgb(110, 70, 170);
   --border-elements: rgb(66, 38, 95);
   --border-cell: rgb(0, 0, 0);
   --shadow: rgba(106, 106, 106, 0.29);
-
-  // --page-bg-color: #171615;
-  // --text-color: var(--white);
-  // --sidebar-color: var(--blue-lava);
-  // --btn-bg: var(--text-color);
-  // --btn-text: var(--page-bg-color);
-  // --btn-text-hover: var(--text-color);
-  // --btn-outline-focus: var(--white-70);
-  // --btn-bg-hover: var(--planetarium);
-  // --btn-disabled: var(--gray);
-  // --list-link-bg-color: var(--green-light);
-  // --list-link-bg-color: var(--blue-lava);
+  --image-button-theme: url('../assets/images/svg/sun.svg');
 }
-body.darkTheme {
-  --bg-color: rgb(44, 42, 45);
-  --bg-accent: rgb(78, 60, 105);
-  --bg-options: rgb(152, 134, 161);
-  --bg-button: rgb(204, 186, 214);
-  --bg-button-hover: rgb(225, 168, 255);
-  --bg-cell: rgb(255, 255, 255);
-  --bg-cell-active: rgb(94, 94, 94);
-  --text-default: rgb(0, 0, 0);
-  --text-element: rgb(48, 41, 53);
-  --text-messageWin: rgb(64, 99, 0);
-  --border-page: rgb(110, 70, 170);
-  --border-elements: rgb(66, 38, 95);
-  --border-cell: rgb(0, 0, 0);
-  --shadow: rgba(106, 106, 106, 0.29);
+:root[data-theme='dark'] {
+  --bg-color: rgb(72, 72, 72);
+  --bg-accent: rgb(107, 95, 138);
+  --bg-options: rgb(65, 57, 69);
+  --bg-button: rgb(85, 73, 95);
+  --bg-button-hover: rgb(87, 25, 120);
+  --bg-cell: rgb(71, 71, 71);
+  --bg-cell-active: rgb(177, 177, 177);
+  --text-default: rgb(255, 255, 255);
+  --text-element: rgb(231, 199, 255);
+  --text-messageWin: rgb(130, 170, 57);
+  --border-page: rgb(55, 35, 85);
+  --border-elements: rgb(63, 56, 70);
+  --border-cell: rgb(228, 228, 228);
+  --shadow: rgba(104, 47, 203, 0.29);
+  --image-button-theme: url('../assets/images/svg/moon.svg');
 }

@@ -70,11 +70,12 @@ body {
   width: 96px;
 }
 .template {
-  width: 110px;
+  width: 120px;
 }
 .levelLabel,
 .templateLabel {
   padding-left: 10px;
+  color: var(--text-element);
 }
 .wrapperTheme {
 }
@@ -87,14 +88,13 @@ body {
   border-radius: 7px;
   border: 1.5px solid var(--border-elements);
   margin-right: 7px;
+  background-color: var(--bg-button);
+  background-image: var(--image-button-theme);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
   &:hover {
     background-color: var(--bg-button-hover);
-  }
-  &.themeDark {
-    background-color: rgb(179, 155, 194);
-  }
-  &.themeLight {
-    background-color: rgb(67, 52, 77);
   }
 }
 
@@ -123,9 +123,14 @@ body {
   border-radius: 7px;
   border: 1.5px solid var(--border-elements);
   background-color: var(--bg-button);
-  // margin-right: 7px;
   &:hover {
     background-color: var(--bg-button-hover);
+  }
+  &[disabled='true'] {
+    cursor: not-allowed;
+    color: rgb(62, 62, 62);
+    background-color: rgb(144, 144, 144);
+    border: 1.5px solid rgb(91, 91, 91);
   }
 }
 
