@@ -28,7 +28,6 @@ export class NonogramsController {
     this.view.buttonScoreTable.addEventListener('click', this.showScoreTable);
     this.view.render();
     this.view.addThemeForBody();
-    this.view.renderButtonTheme();
   }
 
   showScoreTable = () => {
@@ -38,6 +37,12 @@ export class NonogramsController {
   showSolution = () => {
     this.model.userMatrix = this.model.template.value;
     this.view.renderGameField();
+
+    this.view.wrapperField.removeEventListener('click', this.clickCell);
+    this.view.wrapperField.removeEventListener(
+      'contextmenu',
+      this.rightClickCell
+    );
   };
 
   changeTheme = () => {
@@ -68,7 +73,7 @@ export class NonogramsController {
         level: this.model.level,
         template: this.model.template,
         userMatrix: this.model.userMatrix,
-        gameStarted: this.model.gameStarted,
+        gameStarted: this.model.gameStarted, // убрать
         sec: this.view.sec,
         min: this.view.min,
         time: this.view.time,
@@ -82,19 +87,19 @@ export class NonogramsController {
   };
 
   continueGame = () => {
+    this.model.gameStarted = false;
+
     this.view.stopStopWatch(true);
     const getSavedItem = this.model.savedGameLS;
     this.model.level = +getSavedItem.level;
     this.model.template = getSavedItem.template;
-    this.model.userMatrix = getSavedItem.userMatrix;
-    this.model.gameStarted = getSavedItem.gameStarted;
+    this.model.userMatrix = JSON.parse(JSON.stringify(getSavedItem.userMatrix));
     this.model.gameFinished = getSavedItem.gameFinished;
     this.view.sec = getSavedItem.sec;
     this.view.min = getSavedItem.min;
     this.view.time = getSavedItem.time;
 
     this.view.renderGameField();
-    this.view.genStopWatch();
     this.view.renderOptionsSelectLevel();
     this.view.renderOptionsSelectTemplate();
   };
@@ -116,7 +121,7 @@ export class NonogramsController {
   clickCell = (event) => {
     if (event.target.classList.contains('cell')) {
       if (!this.model.gameStarted) {
-        this.view.genStopWatch();
+        this.view.renderStopWatch();
         this.model.gameStarted = true;
       }
       if (this.model.gameFinished) {
@@ -131,6 +136,7 @@ export class NonogramsController {
       if (isValid) {
         this.win();
       }
+      this.view.doActiveSaveGame(); //
     }
   };
 
@@ -139,6 +145,7 @@ export class NonogramsController {
     this.playAudioWin();
     this.view.renderMessageModal();
     this.view.stopStopWatch();
+    this.view.doActiveSaveGame(); //
 
     const infoAboutWinGame = {
       title: this.model.template.name,
@@ -151,6 +158,8 @@ export class NonogramsController {
       LS_KEY_SCORE_TABLE,
       JSON.stringify(this.model.tableLS)
     );
+
+    this.model.time = '00:00';
   };
 
   rightClickCell = (event) => {
@@ -160,8 +169,11 @@ export class NonogramsController {
       const [row, col] = event.target.getAttribute('data-key').split('-');
       this.model.userMatrix[row][col] = 'x';
       this.view.closeCell([row, col]);
+      const isValid = this.model.checkUserInput();
+      if (isValid) {
+        this.win();
+      }
     }
-    console.log('userMatrix', this.model.userMatrix);
   };
 
   playAudioClick() {

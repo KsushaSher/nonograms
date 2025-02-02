@@ -120,7 +120,6 @@ export class NonogramsModel {
     const randomTemplate = templatesByLevel
       .slice()
       .sort(() => Math.random() - 0.5)[0];
-    console.log('randomTemplate:', randomTemplate);
     return randomTemplate;
   }
 }

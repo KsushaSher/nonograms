@@ -23,7 +23,7 @@ export class NonogramsViews {
       },
       ['Continue last game']
     );
-    this.buttonSolution = genElement('button', { class: 'buttonContinue' }, [
+    this.buttonSolution = genElement('button', { class: 'buttonSolution' }, [
       'Solution',
     ]);
     this.buttonScoreTable = genElement(
@@ -61,9 +61,14 @@ export class NonogramsViews {
     this.buttonReset = genElement('button', { class: 'buttonReset' }, [
       'Reset game',
     ]);
-    this.buttonSaveGame = genElement('button', { class: 'buttonSaveGame' }, [
-      'Save game',
-    ]);
+    this.buttonSaveGame = genElement(
+      'button',
+      {
+        class: 'buttonSaveGame',
+        ...(!this.model.gameStarted && { disabled: true }),
+      },
+      ['Save game']
+    );
     this.wrapperNewButtons = genElement('div', { class: 'wrapperNewButtons' }, [
       this.buttonReset,
       this.buttonSaveGame,
@@ -151,7 +156,6 @@ export class NonogramsViews {
     const genMatrixNode = () => {
       const contentCell = (i, j) => {
         const userMatrix = this.model.userMatrix;
-        // console.log('userMatrix:', userMatrix);
         if (userMatrix[i][j] == 1) {
           return 'active';
         } else if (userMatrix[i][j] === 'x') {
@@ -181,7 +185,6 @@ export class NonogramsViews {
           )
         )
       );
-      // console.log('playingField:', playingField);
 
       return playingField;
     };
@@ -208,7 +211,6 @@ export class NonogramsViews {
 
   genStopWatch() {
     this.stopWatch.textContent = this.time;
-
     const updateStopWatch = () => {
       this.sec++;
       if (this.sec >= 60) {
@@ -221,6 +223,11 @@ export class NonogramsViews {
       this.stopWatch.textContent = this.time;
     };
     this.timer = setInterval(updateStopWatch, 1000);
+  }
+
+  renderStopWatch() {
+    this.stopWatch.innerHTML = '';
+    this.genStopWatch();
   }
 
   stopStopWatch(clear) {
@@ -243,9 +250,16 @@ export class NonogramsViews {
   }
 
   renderContinueButton() {
+    //изменить название
     this.model.savedGameLS
       ? this.buttonContinue.removeAttribute('disabled')
       : this.buttonContinue.setAttribute('disabled');
+  }
+
+  doActiveSaveGame() {
+    this.model.gameStarted
+      ? this.buttonSaveGame.removeAttribute('disabled')
+      : this.buttonSaveGame.setAttribute('disabled');
   }
 
   renderGameField() {
@@ -262,6 +276,7 @@ export class NonogramsViews {
   renderMessageModal() {
     this.modal.open('Congratulations!', this.genWinMessageModalContent());
   }
+
   genScoreTableModalContent() {
     const dataFromTable = this.model.tableLS;
     const sortDataFromTable = dataFromTable
@@ -272,7 +287,6 @@ export class NonogramsViews {
           b.time.slice(3) -
           (a.time.slice(0, 2) + a.time.slice(3))
       );
-    console.log('sortDataFromTable', sortDataFromTable);
 
     const genTableData = () => {
       return sortDataFromTable.map((item, index) => {
@@ -283,17 +297,6 @@ export class NonogramsViews {
         ]);
       });
     };
-    // const genTableData = () => {
-    //   return sortDataFromTable.map((item, index) => {
-    //     return genElement('tr', { class: 'bodyRow' }, [
-    //       ...Object.values(item).map((item) => {
-    //         console.log(item);
-
-    //         return genElement('td', { class: 'td' }, [item]);
-    //       }),
-    //     ]);
-    //   });
-    // };
 
     const table = genElement('table', { class: 'table' }, [
       genElement('thead', { class: 'thead' }, [

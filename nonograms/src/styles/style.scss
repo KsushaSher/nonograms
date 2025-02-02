@@ -115,6 +115,7 @@ body {
 .buttonSaveGame,
 .randomGame,
 .buttonContinue,
+.buttonSolution,
 .buttonScoreTable,
 .buttonCloseModal {
   color: var(--text-element);
@@ -124,10 +125,11 @@ body {
   border: 1.5px solid var(--border-elements);
   background-color: var(--bg-button);
   &:hover {
+    cursor: pointer;
     background-color: var(--bg-button-hover);
   }
   &[disabled='true'] {
-    cursor: not-allowed;
+    cursor: default;
     color: rgb(62, 62, 62);
     background-color: rgb(144, 144, 144);
     border: 1.5px solid rgb(91, 91, 91);
