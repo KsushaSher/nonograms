@@ -48,20 +48,7 @@ export class NonogramsViews {
       this.buttonScoreTable,
     ]);
     this.stopWatch = genElement('div', { class: 'stopWatch' }, ['']);
-    this.menu = genElement('aside', { class: 'menu' }, [
-      genElement('p', { class: 'settings' }, [
-        genElement('h2', { class: 'titleSettings' }, ['Game settings:']),
-        genElement('div', { class: 'buttonsSettingsMenu' }, [
-          this.selectLevel,
-          this.selectTemplate,
-        ]),
-      ]),
-      genElement('div', { class: 'buttonsMenu' }, [
-        this.buttonRandom,
-        this.buttonContinue,
-      ]),
-      this.buttonSolution,
-    ]);
+
     this.wrapperField = genElement('div', { class: 'wrapperField' }, [
       this.genGameField(),
     ]);
@@ -81,9 +68,23 @@ export class NonogramsViews {
       },
       ['Save game']
     );
+    this.menu = genElement('aside', { class: 'menu' }, [
+      genElement('p', { class: 'settings' }, [
+        genElement('h2', { class: 'titleSettings' }, ['Game settings:']),
+        genElement('div', { class: 'buttonsSettingsMenu' }, [
+          this.selectLevel,
+          this.selectTemplate,
+        ]),
+      ]),
+      genElement('div', { class: 'buttonsMenu' }, [
+        this.buttonSaveGame,
+        this.buttonContinue,
+      ]),
+      this.buttonRandom,
+    ]);
     this.wrapperNewButtons = genElement('div', { class: 'wrapperNewButtons' }, [
       this.buttonReset,
-      this.buttonSaveGame,
+      this.buttonSolution,
     ]);
     this.header = genElement('header', { class: 'header' }, [
       this.leftSide,
@@ -267,7 +268,7 @@ export class NonogramsViews {
       : this.buttonContinue.setAttribute('disabled');
   }
 
-  doActiveSaveGameAndReset() {
+  doActiveSaveGameAndReset(active = false) {
     this.model.gameStarted
       ? this.buttonSaveGame.removeAttribute('disabled')
       : this.buttonSaveGame.setAttribute('disabled', 'true');
@@ -277,6 +278,7 @@ export class NonogramsViews {
     } else {
       this.buttonReset.removeAttribute('disabled');
     }
+    if (active) this.buttonReset.removeAttribute('disabled');
   }
 
   renderGameField() {
@@ -306,9 +308,9 @@ export class NonogramsViews {
       .slice()
       .sort(
         (a, b) =>
-          b.time.slice(0, 2) +
-          b.time.slice(3) -
-          (a.time.slice(0, 2) + a.time.slice(3))
+          +a.time.slice(0, 2) * 60 +
+          +a.time.slice(3) -
+          (+b.time.slice(0, 2) * 60 + +b.time.slice(3))
       );
 
     const getKey = (value) =>

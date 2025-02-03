@@ -4,14 +4,16 @@
 :root {
   --bg-color: linear-gradient(to bottom right, #b9b9b9, rgb(255, 227, 233));
   --bg-options: #c4c8ff;
+  --bg-options-hover: #9ea3ed;
   --bg-button: #ffe8ff;
   --bg-button-hover: rgb(225, 168, 255);
   --bg-cell: rgb(255, 255, 255);
+  --border-cell-hover: rgb(255, 255, 255);
   --bg-cell-active: rgb(94, 94, 94);
   --bg-menu: #1d1e35;
-  --disabled-color: rgb(62, 62, 62);
-  --disabled-bg-color: rgba(144, 144, 144, 0.7);
-  --disabled-border: rgba(91, 91, 91, 0.7);
+  --disabled-color: rgb(110, 110, 110);
+  --disabled-bg-color: rgba(87, 87, 87, 0.7);
+  --disabled-border: rgba(105, 105, 105, 0.7);
   --text-default: rgb(0, 0, 0);
   --text-element: rgb(35, 8, 55);
   --text-menu: #84838a;
@@ -24,7 +26,7 @@
   --shadow: rgba(106, 106, 106, 0.29);
   --image-button-theme: url(95bfe9344ba6eeca12dd.svg);
   --image-button-score: url(42ba32cdf0097bde775a.svg);
-  --image-button-theme-media: url(f69dabbc733e12dd71f3.svg);
+  --image-button-theme-media: url(6dfe19051d9547c3ccde.svg);
   --image-button-score-media: url(7db0e87e36d4d411db6f.svg);
 }
 
@@ -35,27 +37,28 @@
     rgb(39, 37, 69)
   );
   --bg-options: rgb(45, 43, 88);
+  --bg-options-hover: rgb(36, 31, 117);
   --bg-button: rgb(215, 148, 156);
-  --bg-button-hover: rgb(241, 113, 128);
-  --bg-cell: rgb(93, 93, 93);
+  --bg-button-hover: rgb(210, 99, 127);
+  --bg-cell: rgb(110, 110, 110);
   --bg-cell-active: rgb(210, 210, 210);
-  --bg-menu: #e4e4e4;
-  --disabled-color: rgb(48, 48, 48);
-  --disabled-bg-color: rgba(112, 112, 112, 0.7);
-  --disabled-border: rgba(59, 59, 59, 0.7);
+  --bg-menu: rgb(251, 236, 239);
+  --disabled-color: rgb(108, 108, 108);
+  --disabled-bg-color: rgba(145, 145, 145, 0.7);
+  --disabled-border: rgba(78, 78, 78, 0.7);
   --text-default: rgb(255, 255, 255);
   --text-element: rgb(255, 225, 231);
   --text-menu: #5d5c60;
   --text-select: #d7d3e1;
   --text-media-header: #000000;
   --border-cell: rgb(255, 255, 255);
-  --modal-bg: rgba(255, 255, 255, 0.7);
+  --modal-bg: rgba(91, 91, 91, 0.7);
   --modal: rgb(44, 44, 48);
   --modal-row: rgb(148, 148, 176);
   --shadow: rgba(169, 169, 169, 0.29);
   --image-button-theme: url(f69dabbc733e12dd71f3.svg);
   --image-button-score: url(7db0e87e36d4d411db6f.svg);
-  --image-button-theme-media: url(95bfe9344ba6eeca12dd.svg);
+  --image-button-theme-media: url(90e62d7dc902a2fe026c.svg);
   --image-button-score-media: url(42ba32cdf0097bde775a.svg);
 }
 
@@ -376,6 +379,11 @@ body {
   border: 1.5px solid var(--border-elements);
   background-color: var(--bg-options);
 }
+.level:hover,
+.template:hover {
+  cursor: pointer;
+  background-color: var(--bg-options-hover);
+}
 
 .buttonsMenu {
   display: flex;
@@ -417,7 +425,7 @@ body {
   }
 }
 
-.randomGame,
+.buttonSaveGame,
 .buttonContinue {
   flex-shrink: 0;
   color: var(--text-element);
@@ -427,20 +435,19 @@ body {
   border: none;
   background-color: var(--bg-button);
 }
-.randomGame:hover,
-.buttonContinue:hover {
+.buttonSaveGame:hover:not([disabled=true]),
+.buttonContinue:hover:not([disabled=true]) {
   cursor: pointer;
   background-color: var(--bg-button-hover);
 }
-.randomGame[disabled=true],
+.buttonSaveGame[disabled=true],
 .buttonContinue[disabled=true] {
   cursor: default;
   color: var(--disabled-color);
   background-color: var(--disabled-bg-color);
-  border: 1.5px solid var(--disabled-border);
 }
 
-.buttonSolution {
+.randomGame {
   color: var(--bg-button);
   padding: 5px 10px;
   font-size: 16px;
@@ -449,46 +456,46 @@ body {
   border: 2.5px solid var(--bg-button);
   background-color: transparent;
 }
-.buttonSolution:hover {
+.randomGame:hover:not([disabled=true]) {
   cursor: pointer;
   border: 2.5px solid var(--bg-button-hover);
   color: var(--bg-button-hover);
 }
-.buttonSolution[disabled=true] {
+.randomGame[disabled=true] {
   cursor: default;
   color: var(--disabled-color);
   background-color: var(--disabled-bg-color);
   border: 1.5px solid var(--disabled-border);
 }
 @media (max-width: 1000px) {
-  .buttonSolution {
+  .randomGame {
     width: 110px;
   }
 }
 
 .buttonReset,
-.buttonSaveGame,
+.buttonSolution,
 .buttonCloseModal {
   color: var(--text-element);
-  padding: 6px 10px;
+  padding: 5px 10px;
   font-size: 16px;
   border-radius: 5px;
-  border: 1.5px solid var(--text-element);
+  border: 2.5px solid var(--text-element);
   background-color: transparent;
 }
-.buttonReset:hover,
-.buttonSaveGame:hover,
-.buttonCloseModal:hover {
+.buttonReset:hover:not([disabled=true]),
+.buttonSolution:hover:not([disabled=true]),
+.buttonCloseModal:hover:not([disabled=true]) {
   cursor: pointer;
   background-color: var(--bg-options);
 }
 .buttonReset[disabled=true],
-.buttonSaveGame[disabled=true],
+.buttonSolution[disabled=true],
 .buttonCloseModal[disabled=true] {
   cursor: default;
   color: var(--disabled-color);
-  background-color: var(--disabled-bg-color);
-  border: 1.5px solid var(--disabled-border);
+  border: 2.5px solid var(--disabled-border);
+  background-color: transparent;
 }
 
 .empty {

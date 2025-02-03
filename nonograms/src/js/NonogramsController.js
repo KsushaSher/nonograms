@@ -102,7 +102,7 @@ export class NonogramsController {
     this.view.renderOptionsSelectTemplate();
     this.view.renderGameField();
 
-    this.view.doActiveSaveGameAndReset();
+    this.view.doActiveSaveGameAndReset(true);
   };
 
   changeLevel = (event) => {

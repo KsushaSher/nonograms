@@ -172,6 +172,10 @@ body {
   border-radius: 5px;
   border: 1.5px solid var(--border-elements);
   background-color: var(--bg-options);
+  &:hover {
+    cursor: pointer;
+    background-color: var(--bg-options-hover);
+  }
 }
 .buttonsMenu {
   display: flex;
@@ -206,7 +210,7 @@ body {
   }
 }
 
-.randomGame,
+.buttonSaveGame,
 .buttonContinue {
   flex-shrink: 0;
   color: var(--text-element);
@@ -215,7 +219,7 @@ body {
   border-radius: 5px;
   border: none;
   background-color: var(--bg-button);
-  &:hover {
+  &:hover:not([disabled='true']) {
     cursor: pointer;
     background-color: var(--bg-button-hover);
   }
@@ -223,11 +227,10 @@ body {
     cursor: default;
     color: var(--disabled-color);
     background-color: var(--disabled-bg-color);
-    border: 1.5px solid var(--disabled-border);
   }
 }
 
-.buttonSolution {
+.randomGame {
   color: var(--bg-button);
   padding: 5px 10px;
   font-size: 16px;
@@ -235,7 +238,7 @@ body {
   border-radius: 5px;
   border: 2.5px solid var(--bg-button);
   background-color: transparent;
-  &:hover {
+  &:hover:not([disabled='true']) {
     cursor: pointer;
     border: 2.5px solid var(--bg-button-hover);
     color: var(--bg-button-hover);
@@ -251,23 +254,23 @@ body {
   }
 }
 .buttonReset,
-.buttonSaveGame,
+.buttonSolution,
 .buttonCloseModal {
   color: var(--text-element);
-  padding: 6px 10px;
+  padding: 5px 10px;
   font-size: 16px;
   border-radius: 5px;
-  border: 1.5px solid var(--text-element);
+  border: 2.5px solid var(--text-element);
   background-color: transparent;
-  &:hover {
+  &:hover:not([disabled='true']) {
     cursor: pointer;
     background-color: var(--bg-options);
   }
   &[disabled='true'] {
     cursor: default;
     color: var(--disabled-color);
-    background-color: var(--disabled-bg-color);
-    border: 1.5px solid var(--disabled-border);
+    border: 2.5px solid var(--disabled-border);
+    background-color: transparent;
   }
 }
 

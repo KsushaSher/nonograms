@@ -1,14 +1,16 @@
 :root {
   --bg-color: linear-gradient(to bottom right, #b9b9b9, rgb(255, 227, 233));
   --bg-options: #c4c8ff;
+  --bg-options-hover: #9ea3ed;
   --bg-button: #ffe8ff;
   --bg-button-hover: rgb(225, 168, 255);
   --bg-cell: rgb(255, 255, 255);
+  --border-cell-hover: rgb(255, 255, 255);
   --bg-cell-active: rgb(94, 94, 94);
   --bg-menu: #1d1e35;
-  --disabled-color: rgb(62, 62, 62);
-  --disabled-bg-color: rgba(144, 144, 144, 0.7);
-  --disabled-border: rgba(91, 91, 91, 0.7);
+  --disabled-color: rgb(110, 110, 110);
+  --disabled-bg-color: rgba(87, 87, 87, 0.7);
+  --disabled-border: rgba(105, 105, 105, 0.7);
   --text-default: rgb(0, 0, 0);
   --text-element: rgb(35, 8, 55);
   --text-menu: #84838a;
@@ -21,7 +23,7 @@
   --shadow: rgba(106, 106, 106, 0.29);
   --image-button-theme: url('../assets/images/svg/sun.svg');
   --image-button-score: url('../assets/images/svg/starLight.svg');
-  --image-button-theme-media: url('../assets/images/svg/moon.svg');
+  --image-button-theme-media: url('../assets/images/svg/sunLight.svg');
   --image-button-score-media: url('../assets/images/svg/starDark.svg');
 }
 :root[data-theme='dark'] {
@@ -31,26 +33,27 @@
     rgb(39, 37, 69)
   );
   --bg-options: rgb(45, 43, 88);
+  --bg-options-hover: rgb(36, 31, 117);
   --bg-button: rgb(215, 148, 156);
-  --bg-button-hover: rgb(241, 113, 128);
-  --bg-cell: rgb(93, 93, 93);
+  --bg-button-hover: rgb(210, 99, 127);
+  --bg-cell: rgb(110, 110, 110);
   --bg-cell-active: rgb(210, 210, 210);
-  --bg-menu: #e4e4e4;
-  --disabled-color: rgb(48, 48, 48);
-  --disabled-bg-color: rgba(112, 112, 112, 0.7);
-  --disabled-border: rgba(59, 59, 59, 0.7);
+  --bg-menu: rgb(251, 236, 239);
+  --disabled-color: rgb(108, 108, 108);
+  --disabled-bg-color: rgba(145, 145, 145, 0.7);
+  --disabled-border: rgba(78, 78, 78, 0.7);
   --text-default: rgb(255, 255, 255);
   --text-element: rgb(255, 225, 231);
   --text-menu: #5d5c60;
   --text-select: #d7d3e1;
   --text-media-header: #000000;
   --border-cell: rgb(255, 255, 255);
-  --modal-bg: rgba(255, 255, 255, 0.7);
+  --modal-bg: rgba(91, 91, 91, 0.7);
   --modal: rgb(44, 44, 48);
   --modal-row: rgb(148, 148, 176);
   --shadow: rgba(169, 169, 169, 0.29);
   --image-button-theme: url('../assets/images/svg/moon.svg');
   --image-button-score: url('../assets/images/svg/starDark.svg');
-  --image-button-theme-media: url('../assets/images/svg/sun.svg');
+  --image-button-theme-media: url('../assets/images/svg/moonDark.svg');
   --image-button-score-media: url('../assets/images/svg/starLight.svg');
 }

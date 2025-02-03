@@ -183,7 +183,7 @@ class NonogramsController {
     this.view.renderOptionsSelectTemplate();
     this.view.renderGameField();
 
-    this.view.doActiveSaveGameAndReset();
+    this.view.doActiveSaveGameAndReset(true);
   };
 
   changeLevel = (event) => {
@@ -474,20 +474,7 @@ class NonogramsViews {
       this.buttonScoreTable,
     ]);
     this.stopWatch = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'stopWatch' }, ['']);
-    this.menu = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('aside', { class: 'menu' }, [
-      (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('p', { class: 'settings' }, [
-        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('h2', { class: 'titleSettings' }, ['Game settings:']),
-        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'buttonsSettingsMenu' }, [
-          this.selectLevel,
-          this.selectTemplate,
-        ]),
-      ]),
-      (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'buttonsMenu' }, [
-        this.buttonRandom,
-        this.buttonContinue,
-      ]),
-      this.buttonSolution,
-    ]);
+
     this.wrapperField = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'wrapperField' }, [
       this.genGameField(),
     ]);
@@ -507,9 +494,23 @@ class NonogramsViews {
       },
       ['Save game']
     );
+    this.menu = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('aside', { class: 'menu' }, [
+      (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('p', { class: 'settings' }, [
+        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('h2', { class: 'titleSettings' }, ['Game settings:']),
+        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'buttonsSettingsMenu' }, [
+          this.selectLevel,
+          this.selectTemplate,
+        ]),
+      ]),
+      (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'buttonsMenu' }, [
+        this.buttonSaveGame,
+        this.buttonContinue,
+      ]),
+      this.buttonRandom,
+    ]);
     this.wrapperNewButtons = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'wrapperNewButtons' }, [
       this.buttonReset,
-      this.buttonSaveGame,
+      this.buttonSolution,
     ]);
     this.header = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('header', { class: 'header' }, [
       this.leftSide,
@@ -693,7 +694,7 @@ class NonogramsViews {
       : this.buttonContinue.setAttribute('disabled');
   }
 
-  doActiveSaveGameAndReset() {
+  doActiveSaveGameAndReset(active = false) {
     this.model.gameStarted
       ? this.buttonSaveGame.removeAttribute('disabled')
       : this.buttonSaveGame.setAttribute('disabled', 'true');
@@ -703,6 +704,7 @@ class NonogramsViews {
     } else {
       this.buttonReset.removeAttribute('disabled');
     }
+    if (active) this.buttonReset.removeAttribute('disabled');
   }
 
   renderGameField() {
@@ -732,9 +734,9 @@ class NonogramsViews {
       .slice()
       .sort(
         (a, b) =>
-          b.time.slice(0, 2) +
-          b.time.slice(3) -
-          (a.time.slice(0, 2) + a.time.slice(3))
+          +a.time.slice(0, 2) * 60 +
+          +a.time.slice(3) -
+          (+b.time.slice(0, 2) * 60 + +b.time.slice(3))
       );
 
     const getKey = (value) =>
@@ -799,11 +801,11 @@ const TEMPLATES_EASY = [
   {
     name: 'boomerang',
     value: [
-      [1, 1, 0, 0, 0],
+      [1, 1, 1, 1, 1],
       [1, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0],
+      [1, 0, 0, 0, 0],
+      [1, 0, 0, 0, 0],
+      [1, 0, 0, 0, 0],
     ],
   },
   {
