@@ -35,14 +35,9 @@ export class NonogramsController {
   };
 
   showSolution = () => {
+    this.model.gameFinished = true;
     this.model.userMatrix = this.model.template.value;
     this.view.renderGameField();
-
-    this.view.wrapperField.removeEventListener('click', this.clickCell);
-    this.view.wrapperField.removeEventListener(
-      'contextmenu',
-      this.rightClickCell
-    );
   };
 
   changeTheme = () => {
@@ -62,9 +57,9 @@ export class NonogramsController {
     this.model.gameStarted = false;
     this.model.userMatrix = this.model.resetUserMatrix();
     this.view.renderGameField();
-    this.view.stopStopWatch(true);
-    this.view.message.innerHTML = '';
+    this.view.stopStopWatch(true); //
     this.view.time = '00:00';
+    this.view.doActiveSaveGameAndReset();
   };
 
   saveGame = () => {
@@ -88,7 +83,6 @@ export class NonogramsController {
 
   continueGame = () => {
     this.model.gameStarted = false;
-
     this.view.stopStopWatch(true);
     const getSavedItem = this.model.savedGameLS;
     this.model.level = +getSavedItem.level;
@@ -99,9 +93,13 @@ export class NonogramsController {
     this.view.min = getSavedItem.min;
     this.view.time = getSavedItem.time;
 
-    this.view.renderGameField();
     this.view.renderOptionsSelectLevel();
     this.view.renderOptionsSelectTemplate();
+    this.view.renderGameField();
+
+    this.view.doActiveSaveGameAndReset();
+
+    // активные кнопки
   };
 
   changeLevel = (event) => {
@@ -120,12 +118,12 @@ export class NonogramsController {
 
   clickCell = (event) => {
     if (event.target.classList.contains('cell')) {
+      if (this.model.gameFinished) {
+        return;
+      }
       if (!this.model.gameStarted) {
         this.view.renderStopWatch();
         this.model.gameStarted = true;
-      }
-      if (this.model.gameFinished) {
-        return;
       }
       this.playAudioClick();
       const [row, col] = event.target.getAttribute('data-key').split('-');
@@ -136,17 +134,17 @@ export class NonogramsController {
       if (isValid) {
         this.win();
       }
-      this.view.doActiveSaveGame(); //
+      this.view.doActiveSaveGameAndReset(); //
     }
   };
 
   win = () => {
+    this.model.gameStarted = false;
     this.model.gameFinished = true;
     this.playAudioWin();
     this.view.renderMessageModal();
     this.view.stopStopWatch();
-    this.view.doActiveSaveGame(); //
-
+    this.view.doActiveSaveGameAndReset(); //
     const infoAboutWinGame = {
       title: this.model.template.name,
       level: this.model.level,
@@ -158,7 +156,6 @@ export class NonogramsController {
       LS_KEY_SCORE_TABLE,
       JSON.stringify(this.model.tableLS)
     );
-
     this.model.time = '00:00';
   };
 
@@ -187,7 +184,7 @@ export class NonogramsController {
   selectRandomGame = () => {
     this.model.level = this.model.genRandomLevel();
     this.model.template = this.model.genRandomTemplate();
-    this.model.userMatrix = this.model.resetUserMatrix(0);
+    this.model.userMatrix = this.model.resetUserMatrix();
 
     this.view.renderOptionsSelectLevel();
     this.view.renderOptionsSelectTemplate();

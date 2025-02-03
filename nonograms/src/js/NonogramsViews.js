@@ -53,14 +53,18 @@ export class NonogramsViews {
       this.selectLevel,
       this.selectTemplate,
     ]);
-    this.message = genElement('div', { class: 'message' }, ['']);
     this.stopWatch = genElement('div', { class: 'stopWatch' }, ['']);
     this.wrapperField = genElement('div', { class: 'wrapperField' }, [
       this.genGameField(),
     ]);
-    this.buttonReset = genElement('button', { class: 'buttonReset' }, [
-      'Reset game',
-    ]);
+    this.buttonReset = genElement(
+      'button',
+      {
+        class: 'buttonReset',
+        ...(!this.model.gameStarted && { disabled: true }),
+      },
+      ['Reset game']
+    );
     this.buttonSaveGame = genElement(
       'button',
       {
@@ -79,7 +83,6 @@ export class NonogramsViews {
     ]);
     this.main = genElement('main', { class: 'main' }, [
       this.wrapperNewButtons,
-      this.message,
       this.wrapperField,
       this.stopWatch,
     ]);
@@ -256,10 +259,16 @@ export class NonogramsViews {
       : this.buttonContinue.setAttribute('disabled');
   }
 
-  doActiveSaveGame() {
+  doActiveSaveGameAndReset() {
     this.model.gameStarted
       ? this.buttonSaveGame.removeAttribute('disabled')
-      : this.buttonSaveGame.setAttribute('disabled');
+      : this.buttonSaveGame.setAttribute('disabled', 'true');
+
+    if (!this.model.gameStarted && !this.model.gameFinished) {
+      this.buttonReset.setAttribute('disabled', 'true');
+    } else {
+      this.buttonReset.removeAttribute('disabled');
+    }
   }
 
   renderGameField() {

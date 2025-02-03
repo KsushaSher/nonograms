@@ -135,15 +135,6 @@ body {
     border: 1.5px solid rgb(91, 91, 91);
   }
 }
-
-.message {
-  color: var(--text-messageWin);
-  text-align: center;
-  display: flex;
-  justify-content: center;
-  height: 45px;
-  padding: 6px;
-}
 .field {
   display: grid;
   grid-template-areas:
