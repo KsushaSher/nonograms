@@ -1,18 +1,19 @@
 :root {
   --bg-color: rgb(222, 212, 227);
-  --bg-accent: rgb(186, 170, 212);
-  --bg-options: rgb(152, 134, 161);
-  --bg-button: rgb(204, 186, 214);
+  --bg-accent: #e2e2e2;
+  --bg-options: #c4c8ff;
+  --bg-button: #ffe8ff;
   --bg-button-hover: rgb(225, 168, 255);
   --bg-cell: rgb(255, 255, 255);
   --bg-cell-active: rgb(94, 94, 94);
   --text-default: rgb(0, 0, 0);
-  --text-element: rgb(53, 44, 60);
+  --text-element: rgb(35, 8, 55);
   --border-page: rgb(110, 70, 170);
   --border-elements: rgb(66, 38, 95);
   --border-cell: rgb(0, 0, 0);
   --shadow: rgba(106, 106, 106, 0.29);
   --image-button-theme: url('../assets/images/svg/sun.svg');
+  --image-button-score: url('../assets/images/svg/starLight.svg');
 }
 :root[data-theme='dark'] {
   --bg-color: rgb(72, 72, 72);
@@ -29,4 +30,5 @@
   --border-cell: rgb(228, 228, 228);
   --shadow: rgba(104, 47, 203, 0.29);
   --image-button-theme: url('../assets/images/svg/moon.svg');
+  --image-button-score: url('../assets/images/svg/starDark.svg');
 }

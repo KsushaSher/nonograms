@@ -29,7 +29,7 @@ export class NonogramsViews {
     this.buttonScoreTable = genElement(
       'button',
       { class: 'buttonScoreTable' },
-      ['Score table']
+      []
     );
     this.selectLevel = genElement('label', { class: 'levelLabel' }, [
       'Level: ',
@@ -39,21 +39,27 @@ export class NonogramsViews {
       'Template: ',
       this.genOptionsSelectTemplate(),
     ]);
-    this.buttonTheme = genElement('div', { class: 'wrapperTheme' }, [
-      genElement('div', { class: 'theme' }, []),
-    ]);
+    this.buttonTheme = genElement('button', { class: 'buttonTheme' }, []);
     this.leftSide = genElement('div', { class: 'leftSide' }, [
-      this.buttonRandom,
-      this.buttonContinue,
-      this.buttonSolution,
-      this.buttonScoreTable,
+      genElement('h1', { class: 'title' }, ['NONOGRAMS']),
     ]);
     this.rightSide = genElement('div', { class: 'rightSide' }, [
       this.buttonTheme,
-      this.selectLevel,
-      this.selectTemplate,
+      this.buttonScoreTable,
     ]);
     this.stopWatch = genElement('div', { class: 'stopWatch' }, ['']);
+    this.menu = genElement('aside', { class: 'menu' }, [
+      genElement('p', { class: 'settings' }, [
+        genElement('h2', { class: 'titleSettings' }, ['Game settings:']),
+        this.selectLevel,
+        this.selectTemplate,
+      ]),
+      genElement('div', { class: 'buttonsMenu' }, [
+        this.buttonRandom,
+        this.buttonContinue,
+      ]),
+      this.buttonSolution,
+    ]);
     this.wrapperField = genElement('div', { class: 'wrapperField' }, [
       this.genGameField(),
     ]);
@@ -77,16 +83,16 @@ export class NonogramsViews {
       this.buttonReset,
       this.buttonSaveGame,
     ]);
-    this.header = genElement('div', { class: 'headerWrapper' }, [
+    this.header = genElement('header', { class: 'header' }, [
       this.leftSide,
       this.rightSide,
     ]);
     this.main = genElement('main', { class: 'main' }, [
-      this.wrapperNewButtons,
       this.wrapperField,
       this.stopWatch,
+      this.wrapperNewButtons,
     ]);
-    this.root.append(this.modalRoot);
+    this.root.append(this.modalRoot, this.header, this.menu, this.main);
   }
 
   addThemeForBody() {
@@ -297,11 +303,14 @@ export class NonogramsViews {
           (a.time.slice(0, 2) + a.time.slice(3))
       );
 
+    const getKey = (value) =>
+      Object.keys(LEVELS).find((key) => LEVELS[key] == value);
+
     const genTableData = () => {
-      return sortDataFromTable.map((item, index) => {
+      return sortDataFromTable.map((item) => {
         return genElement('tr', { class: 'bodyRow' }, [
           genElement('td', { class: 'td' }, [item.title]),
-          genElement('td', { class: 'td' }, [item.level]),
+          genElement('td', { class: 'td' }, [getKey(item.level)]),
           genElement('td', { class: 'td' }, [item.time]),
         ]);
       });

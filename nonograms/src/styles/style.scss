@@ -1,33 +1,32 @@
 @use './variables.scss';
+@use './reset.scss';
 
 html {
-  background-color: var(--bg-color);
-  display: flex;
-  justify-content: center;
-  align-items: center;
+  background-color: #e2e2e2;
   height: 100vh;
 }
 body {
+  height: 100%;
+  display: grid;
+  grid-template-areas:
+    'aside header'
+    'aside main';
+  grid-template-columns: 300px 1fr;
+  grid-template-rows: auto 1fr;
   color: var(--text-default);
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
   font-family: 'Montserrat', sans-serif;
-  max-width: 800px;
-  min-width: 800px;
-  height: 650px;
   font-size: 18px;
-  border: 2px solid var(--border-page);
-  box-shadow: 5px 5px 5px var(--shadow);
-  border-radius: 7px;
-  box-sizing: border-box;
-  margin: 15px;
-  padding: 30px 30px;
   font-family: Arial, sans-serif;
   background-color: var(--bg-accent);
   @media (max-width: 850px) {
     min-width: 700px;
     padding: 30px 30px;
+    grid-template-areas:
+      'header'
+      'aside'
+      'main';
+    grid-template-columns: auto;
+    grid-template-rows: auto auto auto;
   }
   @media (max-width: 750px) {
     min-width: 600px;
@@ -38,91 +37,124 @@ body {
     padding: 20px 10px;
   }
 }
-.headerWrapper {
-  display: flex;
-  justify-content: space-between;
+.modalRoot {
+  position: absolute;
 }
 .header {
+  grid-area: header;
+  padding-right: 50px;
   width: 100%;
-  height: 80px;
   display: flex;
-  justify-content: flex-end;
+  flex-direction: column;
+  align-items: flex-end;
   box-sizing: border-box;
-  align-items: flex-start;
-  gap: 20px;
 }
-.level-wrapper {
-  flex-shrink: 1;
+.rightSide {
   display: flex;
-  justify-content: center;
+  gap: 10px;
+}
+.buttonTheme,
+.buttonScoreTable {
+  width: 40px;
+  height: 40px;
+  color: var(--text-element);
+  font-size: 16px;
+  border-radius: 5px;
+  background-image: var(--image-button-theme);
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  &:hover {
+    scale: 1.3;
+  }
+}
+.buttonScoreTable {
+  background-image: var(--image-button-score);
+}
+.main {
+  grid-area: main;
+  padding-top: 40px;
+  padding-right: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
   align-items: center;
+  gap: 10px;
+}
+
+// start menu
+.menu {
+  grid-area: aside;
+  color: #77767c;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 60px;
+  top: 0;
+  left: 0;
+  height: 100%;
+  padding: 60px 30px;
+  box-sizing: border-box;
+  z-index: 1;
+  background: #1d1e35;
+  // background: #73737c;
+  transition: all 0.3s;
+}
+.settings {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  margin: 0;
+}
+.titleSettings {
+  font-size: 1.4em;
+  margin: 0 auto;
+}
+.levelLabel,
+.templateLabel {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding-top: 16px;
+}
+.levelLabel {
+  padding-top: 26px;
 }
 .level,
 .template {
-  color: var(--text-element);
-  padding: 0.5px 7px;
+  flex-grow: 1;
+  padding: 5px 7px;
   font-size: 16px;
   border-radius: 5px;
   border: 1.5px solid var(--border-elements);
   background-color: var(--bg-options);
 }
-.level {
-  width: 96px;
-}
-.template {
-  width: 120px;
-}
-.levelLabel,
-.templateLabel {
-  padding-left: 10px;
-  color: var(--text-element);
-}
-.wrapperTheme {
-}
-.theme {
-  width: 30px;
-  height: 30px;
-  color: var(--text-element);
-  padding: 3px 10px;
-  font-size: 16px;
-  border-radius: 7px;
-  border: 1.5px solid var(--border-elements);
-  margin-right: 7px;
-  background-color: var(--bg-button);
-  background-image: var(--image-button-theme);
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
-  &:hover {
-    background-color: var(--bg-button-hover);
-  }
-}
-
-.main {
-  padding-top: 20px;
+.buttonsMenu {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  align-items: center;
+  gap: 16px;
 }
+// end menu
+
 .wrapperNewButtons {
+  position: absolute;
+  right: 0;
   display: flex;
+  flex-direction: column;
   justify-content: center;
-  height: 30px;
-  padding: 6px;
+  gap: 12px;
+  padding-right: 50px;
 }
-.buttonReset,
-.buttonSaveGame,
+
 .randomGame,
-.buttonContinue,
-.buttonSolution,
-.buttonScoreTable,
-.buttonCloseModal {
+.buttonContinue {
   color: var(--text-element);
-  padding: 3px 10px;
+  padding: 6px 10px;
   font-size: 16px;
-  border-radius: 7px;
-  border: 1.5px solid var(--border-elements);
+  border-radius: 5px;
+  border: none;
   background-color: var(--bg-button);
   &:hover {
     cursor: pointer;
@@ -135,114 +167,97 @@ body {
     border: 1.5px solid rgb(91, 91, 91);
   }
 }
+
+.buttonSolution {
+  color: #ffe8ff;
+  padding: 6px 10px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1.5px solid #ffe8ff;
+  background-color: transparent;
+  &:hover {
+    cursor: pointer;
+    border: 1.5px solid var(--bg-button-hover);
+    color: var(--bg-button-hover);
+  }
+  &[disabled='true'] {
+    cursor: default;
+    color: rgb(62, 62, 62);
+    background-color: rgb(144, 144, 144);
+    border: 1.5px solid rgb(91, 91, 91);
+  }
+}
+.buttonReset,
+.buttonSaveGame,
+.buttonCloseModal {
+  color: var(--text-element);
+  padding: 6px 10px;
+  font-size: 16px;
+  border-radius: 5px;
+  border: 1.5px solid var(--text-element);
+  background-color: transparent;
+  &:hover {
+    cursor: pointer;
+    background-color: var(--bg-options);
+    // border: 1.5px solid #1b26bd;
+    // color: #1b26bd;
+  }
+  &[disabled='true'] {
+    cursor: default;
+    color: rgb(133, 133, 133);
+    background-color: rgb(215, 215, 215);
+    border: 1.5px solid rgb(175, 175, 175);
+  }
+}
+
+.empty {
+  grid-area: empty;
+  background-color: var(--bg-cell);
+  border-top: 3px solid var(--border-cell);
+  border-left: 3px solid var(--border-cell);
+}
+
+// start field
+.gameField {
+  grid-area: gameField;
+  border: 3px solid var(--border-cell);
+}
 .field {
   display: grid;
   grid-template-areas:
     'empty colHints'
     'rowHints gameField';
 }
-.empty {
-  grid-area: empty;
-  background-color: var(--bg-cell);
-  border-top: 2px solid var(--border-cell);
-  border-left: 2px solid var(--border-cell);
-}
 .row {
   display: flex;
   &:nth-child(5n) {
-    border-bottom: 2px solid var(--border-cell);
+    border-bottom: 3px solid var(--border-cell);
   }
   &:last-child {
     border-bottom: none;
   }
 }
-.cell {
-  width: 21px;
-  height: 21px;
-  background-color: var(--bg-cell);
-  outline: 1px solid var(--border-cell);
-  &:nth-child(5n) {
-    border-right: 2px solid var(--border-cell);
-  }
-  &:last-child {
-    border-right: none;
-  }
-  &.active {
-    background-color: var(--bg-cell-active);
-    background-color: red;
-  }
-  &.close {
-    background-color: var(--bg-cell);
-    &::after {
-      content: 'X';
-      color: var(--bg-cell-active);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
-  }
-}
-.colHints {
-  grid-area: colHints;
-  display: flex;
-  border: 2px solid var(--border-cell);
-  border-bottom: none;
-}
-.colHint {
-  flex-direction: column;
-  display: flex;
-  justify-content: flex-end;
-  width: 21px;
-  &:nth-child(5n) {
-    border-right: 2px solid var(--border-cell);
-  }
-  &:last-child {
-    border-right: none;
-  }
-}
-.cellHint {
-  display: flex;
-  justify-content: center;
-  width: 21px;
-  height: 21px;
-  background-color: var(--bg-cell);
-  outline: 1px solid var(--border-cell);
-}
-.rowHints {
-  grid-area: rowHints;
-  border: 2px solid var(--border-cell);
-  border-right: none;
-}
-.rowHint {
-  display: flex;
-  justify-content: flex-end;
-  &:nth-child(5n) {
-    border-bottom: 2px solid var(--border-cell);
-  }
-  &:last-child {
-    border-bottom: none;
-  }
-}
+
 .gameField {
   grid-area: gameField;
-  border: 2px solid var(--border-cell);
+  border: 3px solid var(--border-cell);
 }
 .row {
   display: flex;
   &:nth-child(5n) {
-    border-bottom: 2px solid var(--border-cell);
+    border-bottom: 3px solid var(--border-cell);
   }
   &:last-child {
     border-bottom: none;
   }
 }
 .cell {
-  width: 21px;
-  height: 21px;
+  width: 25px;
+  height: 25px;
   background-color: var(--bg-cell);
   outline: 1px solid var(--border-cell);
   &:nth-child(5n) {
-    border-right: 2px solid var(--border-cell);
+    border-right: 3px solid var(--border-cell);
   }
   &:last-child {
     border-right: none;
@@ -264,48 +279,47 @@ body {
 .colHints {
   grid-area: colHints;
   display: flex;
-  border: 2px solid var(--border-cell);
+  border: 3px solid var(--border-cell);
   border-bottom: none;
 }
 .colHint {
   flex-direction: column;
   display: flex;
   justify-content: flex-end;
-  width: 21px;
+  width: 25px;
   &:nth-child(5n) {
-    border-right: 2px solid var(--border-cell);
+    border-right: 3px solid var(--border-cell);
   }
   &:last-child {
     border-right: none;
   }
 }
+
 .cellHint {
   display: flex;
   justify-content: center;
-  width: 21px;
-  height: 21px;
+  width: 25px;
+  height: 25px;
   background-color: var(--bg-cell);
   outline: 1px solid var(--border-cell);
 }
 .rowHints {
   grid-area: rowHints;
-  border: 2px solid var(--border-cell);
+  border: 3px solid var(--border-cell);
   border-right: none;
 }
 .rowHint {
   display: flex;
   justify-content: flex-end;
   &:nth-child(5n) {
-    border-bottom: 2px solid var(--border-cell);
+    border-bottom: 3px solid var(--border-cell);
   }
   &:last-child {
     border-bottom: none;
   }
 }
-.gameField {
-  grid-area: gameField;
-  border: 2px solid var(--border-cell);
-}
+// end field
+
 .stopWatch {
   display: flex;
   justify-content: center;
@@ -336,13 +350,29 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  height: 400px;
-  width: 400px;
-  border-radius: 10px;
+  gap: 20px;
+  height: 300px;
+  width: 300px;
+  border-radius: 5px;
   transition: 0.5s;
   padding: 20px;
-  background-color: aliceblue;
+  background-color: rgb(192, 192, 207);
+}
+.table {
+  border: 3px solid var(--border-cell);
 }
 .noScroll {
   overflow: hidden;
+}
+.modalTitle {
+  margin: 0;
+}
+.headerRow {
+  border: 1px solid var(--border-cell);
+  background-color: rgb(109, 109, 131);
+}
+.th,
+.td {
+  text-align: start;
+  padding: 7px;
 }

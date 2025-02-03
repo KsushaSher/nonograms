@@ -36,8 +36,12 @@ export class NonogramsController {
 
   showSolution = () => {
     this.model.gameFinished = true;
+    this.model.gameStarted = false;
     this.model.userMatrix = this.model.template.value;
     this.view.renderGameField();
+    this.view.stopStopWatch(true); //
+    this.view.doActiveSaveGameAndReset();
+    // this.view.time = '00:00';
   };
 
   changeTheme = () => {
@@ -68,7 +72,7 @@ export class NonogramsController {
         level: this.model.level,
         template: this.model.template,
         userMatrix: this.model.userMatrix,
-        gameStarted: this.model.gameStarted, // убрать
+        // gameStarted: this.model.gameStarted, // убрать
         sec: this.view.sec,
         min: this.view.min,
         time: this.view.time,
@@ -88,18 +92,17 @@ export class NonogramsController {
     this.model.level = +getSavedItem.level;
     this.model.template = getSavedItem.template;
     this.model.userMatrix = JSON.parse(JSON.stringify(getSavedItem.userMatrix));
-    this.model.gameFinished = getSavedItem.gameFinished;
     this.view.sec = getSavedItem.sec;
     this.view.min = getSavedItem.min;
     this.view.time = getSavedItem.time;
+
+    this.model.gameFinished = false;
 
     this.view.renderOptionsSelectLevel();
     this.view.renderOptionsSelectTemplate();
     this.view.renderGameField();
 
     this.view.doActiveSaveGameAndReset();
-
-    // активные кнопки
   };
 
   changeLevel = (event) => {

@@ -13,7 +13,7 @@ export class Modal {
     closeButton.addEventListener('click', this.close);
     const modal = genElement('div', { class: 'wrapperModal' }, [
       genElement('div', { class: 'modal' }, [
-        genElement('div', { class: 'modalTitle' }, [title]),
+        genElement('h3', { class: 'modalTitle' }, [title]),
         content,
         closeButton,
       ]),
