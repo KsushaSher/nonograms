@@ -25,6 +25,10 @@
   --image-button-score: url('../assets/images/svg/starLight.svg');
   --image-button-theme-media: url('../assets/images/svg/sunLight.svg');
   --image-button-score-media: url('../assets/images/svg/starDark.svg');
+  --image-value: url('../assets/images/svg/volume.svg');
+  --image-value-off: url('../assets/images/svg/volumeOff.svg');
+  --image-value-media: url('../assets/images/svg/volumeDark.svg');
+  --image-value-off-media: url('../assets/images/svg/volumeOffDark.svg');
 }
 :root[data-theme='dark'] {
   --bg-color: linear-gradient(
@@ -56,4 +60,8 @@
   --image-button-score: url('../assets/images/svg/starDark.svg');
   --image-button-theme-media: url('../assets/images/svg/moonDark.svg');
   --image-button-score-media: url('../assets/images/svg/starLight.svg');
+  --image-value: url('../assets/images/svg/volumeDark.svg');
+  --image-value-off: url('../assets/images/svg/volumeOffDark.svg');
+  --image-value-media: url('../assets/images/svg/volume.svg');
+  --image-value-off-media: url('../assets/images/svg/volumeOffDark.svg');
 }

@@ -26,9 +26,17 @@ export class NonogramsController {
     this.view.buttonTheme.addEventListener('click', this.changeTheme);
     this.view.buttonSolution.addEventListener('click', this.showSolution);
     this.view.buttonScoreTable.addEventListener('click', this.showScoreTable);
+    this.view.buttonVolume.addEventListener('click', this.offVolume);
     this.view.render();
     this.view.addThemeForBody();
   }
+  offVolume = () => {
+    this.model.volume
+      ? (this.model.volume = false)
+      : (this.model.volume = true);
+
+    this.view.changeVolume();
+  };
 
   showScoreTable = () => {
     this.view.renderScoreTableModal();
@@ -128,7 +136,7 @@ export class NonogramsController {
         this.view.renderStopWatch();
         this.model.gameStarted = true;
       }
-      this.playAudioClick();
+      this.model.volume && this.playAudioClick();
       const [row, col] = event.target.getAttribute('data-key').split('-');
       const currentCell = this.model.userMatrix[row][col];
       this.model.userMatrix[row][col] = currentCell === 1 ? 0 : 1;
@@ -137,14 +145,14 @@ export class NonogramsController {
       if (isValid) {
         this.win();
       }
-      this.view.doActiveSaveGameAndReset(); //
+      this.view.doActiveSaveGameAndReset();
     }
   };
 
   win = () => {
     this.model.gameStarted = false;
     this.model.gameFinished = true;
-    this.playAudioWin();
+    this.model.volume && this.playAudioWin();
     this.view.renderMessageModal();
     this.view.stopStopWatch();
     this.view.doActiveSaveGameAndReset(); //
@@ -165,7 +173,7 @@ export class NonogramsController {
   rightClickCell = (event) => {
     if (event.target.classList.contains('cell')) {
       event.preventDefault();
-      this.playAudioClick();
+      this.model.volume && this.playAudioClick();
       const [row, col] = event.target.getAttribute('data-key').split('-');
       this.model.userMatrix[row][col] = 'x';
       this.view.closeCell([row, col]);

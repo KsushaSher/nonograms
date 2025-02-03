@@ -15,6 +15,7 @@ export class NonogramsModel {
     this.userMatrix = this.resetUserMatrix(0);
     this.gameStarted = false;
     this.gameFinished = false;
+    this.volume = true;
     this.tableLS = JSON.parse(localStorage.getItem(LS_KEY_SCORE_TABLE) || '[]');
     this.themeLS = localStorage.getItem(LS_KEY_THEME);
     this.savedGameLS = JSON.parse(localStorage.getItem(LS_KEY_SAVED_GAME));

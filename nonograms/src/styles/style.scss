@@ -57,10 +57,11 @@ body {
 }
 .rightSide {
   display: flex;
-  gap: 10px;
+  gap: 14px;
 }
 .buttonTheme,
-.buttonScoreTable {
+.buttonScoreTable,
+.buttonVolume {
   width: 40px;
   height: 40px;
   color: var(--text-element);
@@ -82,6 +83,18 @@ body {
   background-image: var(--image-button-score);
   @media (max-width: 1000px) {
     background-image: var(--image-button-score-media);
+  }
+}
+.buttonVolume {
+  background-image: var(--image-value);
+  @media (max-width: 1000px) {
+    background-image: var(--image-value-media);
+  }
+  &.off {
+    background-image: var(--image-value-off);
+    @media (max-width: 1000px) {
+      background-image: var(--image-value-off-media);
+    }
   }
 }
 .main {

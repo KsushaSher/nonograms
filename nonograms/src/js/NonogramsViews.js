@@ -43,9 +43,11 @@ export class NonogramsViews {
     this.leftSide = genElement('div', { class: 'leftSide' }, [
       genElement('h1', { class: 'title' }, ['NONOGRAMS']),
     ]);
+    this.buttonVolume = genElement('button', { class: 'buttonVolume' }, []);
     this.rightSide = genElement('div', { class: 'rightSide' }, [
       this.buttonTheme,
       this.buttonScoreTable,
+      this.buttonVolume,
     ]);
     this.stopWatch = genElement('div', { class: 'stopWatch' }, ['']);
 
@@ -96,6 +98,12 @@ export class NonogramsViews {
       this.wrapperNewButtons,
     ]);
     this.root.append(this.modalRoot, this.header, this.menu, this.main);
+  }
+
+  changeVolume() {
+    this.model.volume
+      ? this.buttonVolume.classList.remove('off')
+      : this.buttonVolume.classList.add('off');
   }
 
   addThemeForBody() {
