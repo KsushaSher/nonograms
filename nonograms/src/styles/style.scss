@@ -2,7 +2,6 @@
 @use './reset.scss';
 
 html {
-  background-color: #e2e2e2;
   height: 100vh;
 }
 body {
@@ -17,24 +16,14 @@ body {
   font-family: 'Montserrat', sans-serif;
   font-size: 18px;
   font-family: Arial, sans-serif;
-  background-color: var(--bg-accent);
-  @media (max-width: 850px) {
-    min-width: 700px;
-    padding: 30px 30px;
+  background: var(--bg-color);
+  @media (max-width: 1000px) {
     grid-template-areas:
       'header'
       'aside'
       'main';
     grid-template-columns: auto;
-    grid-template-rows: auto auto auto;
-  }
-  @media (max-width: 750px) {
-    min-width: 600px;
-    padding: 20px 20px;
-  }
-  @media (max-width: 650px) {
-    min-width: 470px;
-    padding: 20px 10px;
+    grid-template-rows: 60px 150px auto;
   }
 }
 .modalRoot {
@@ -42,12 +31,29 @@ body {
 }
 .header {
   grid-area: header;
-  padding-right: 50px;
+  padding-right: 70px;
   width: 100%;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
   box-sizing: border-box;
+  @media (max-width: 1000px) {
+    color: var(--text-media-header);
+    padding-right: 40px;
+    flex-direction: row;
+    justify-content: end;
+    align-items: end;
+    gap: 40px;
+    background-color: var(--bg-menu);
+  }
+}
+.title {
+  padding-top: 20px;
+  @media (max-width: 1000px) {
+    font-size: 1.8em;
+    padding-top: 0;
+    margin: 0;
+  }
 }
 .rightSide {
   display: flex;
@@ -68,61 +74,98 @@ body {
   &:hover {
     scale: 1.3;
   }
+  @media (max-width: 1000px) {
+    background-image: var(--image-button-theme-media);
+  }
 }
 .buttonScoreTable {
   background-image: var(--image-button-score);
+  @media (max-width: 1000px) {
+    background-image: var(--image-button-score-media);
+  }
 }
 .main {
   grid-area: main;
   padding-top: 40px;
-  padding-right: 160px;
+  padding-right: 180px;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: center;
   gap: 10px;
+  @media (max-width: 1000px) {
+    padding-right: 0;
+    padding-top: 60px;
+  }
+  @media (max-width: 850px) {
+    padding-top: 80px;
+  }
 }
 
 // start menu
 .menu {
   grid-area: aside;
-  color: #77767c;
+  color: var(--text-menu);
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  gap: 60px;
+  justify-content: space-between;
+  gap: 110px;
   top: 0;
   left: 0;
   height: 100%;
   padding: 60px 30px;
   box-sizing: border-box;
   z-index: 1;
-  background: #1d1e35;
-  // background: #73737c;
+  background: var(--bg-menu);
   transition: all 0.3s;
+  @media (max-width: 1000px) {
+    padding: 0 40px 20px;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: end;
+    gap: 16px;
+  }
+  @media (max-width: 620px) {
+    padding: 0 20px 20px;
+  }
+}
+
+.buttonsSettingsMenu {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  @media (max-width: 1000px) {
+    flex-direction: column;
+  }
 }
 .settings {
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
-  margin: 0;
+  gap: 16px;
+  @media (max-width: 1000px) {
+    width: 220px;
+    align-items: stretch;
+  }
 }
 .titleSettings {
   font-size: 1.4em;
-  margin: 0 auto;
+  text-align: center;
+  margin: 0;
+  @media (max-width: 1000px) {
+    text-align: start;
+  }
 }
 .levelLabel,
 .templateLabel {
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   gap: 6px;
-  padding-top: 16px;
 }
-.levelLabel {
-  padding-top: 26px;
-}
+
 .level,
 .template {
+  color: var(--text-select);
   flex-grow: 1;
   padding: 5px 7px;
   font-size: 16px;
@@ -135,6 +178,14 @@ body {
   flex-direction: column;
   justify-content: flex-start;
   gap: 16px;
+  @media (max-width: 1000px) {
+    flex-direction: row;
+    align-items: center;
+  }
+  @media (max-width: 850px) {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
 // end menu
 
@@ -145,11 +196,19 @@ body {
   flex-direction: column;
   justify-content: center;
   gap: 12px;
-  padding-right: 50px;
+  padding-right: 70px;
+  @media (max-width: 1000px) {
+    padding-right: 40px;
+  }
+  @media (max-width: 850px) {
+    flex-direction: row;
+    top: 230px;
+  }
 }
 
 .randomGame,
 .buttonContinue {
+  flex-shrink: 0;
   color: var(--text-element);
   padding: 6px 10px;
   font-size: 16px;
@@ -162,29 +221,33 @@ body {
   }
   &[disabled='true'] {
     cursor: default;
-    color: rgb(62, 62, 62);
-    background-color: rgb(144, 144, 144);
-    border: 1.5px solid rgb(91, 91, 91);
+    color: var(--disabled-color);
+    background-color: var(--disabled-bg-color);
+    border: 1.5px solid var(--disabled-border);
   }
 }
 
 .buttonSolution {
-  color: #ffe8ff;
-  padding: 6px 10px;
+  color: var(--bg-button);
+  padding: 5px 10px;
   font-size: 16px;
+  font-weight: 600;
   border-radius: 5px;
-  border: 1.5px solid #ffe8ff;
+  border: 2.5px solid var(--bg-button);
   background-color: transparent;
   &:hover {
     cursor: pointer;
-    border: 1.5px solid var(--bg-button-hover);
+    border: 2.5px solid var(--bg-button-hover);
     color: var(--bg-button-hover);
   }
   &[disabled='true'] {
     cursor: default;
-    color: rgb(62, 62, 62);
-    background-color: rgb(144, 144, 144);
-    border: 1.5px solid rgb(91, 91, 91);
+    color: var(--disabled-color);
+    background-color: var(--disabled-bg-color);
+    border: 1.5px solid var(--disabled-border);
+  }
+  @media (max-width: 1000px) {
+    width: 110px;
   }
 }
 .buttonReset,
@@ -199,14 +262,12 @@ body {
   &:hover {
     cursor: pointer;
     background-color: var(--bg-options);
-    // border: 1.5px solid #1b26bd;
-    // color: #1b26bd;
   }
   &[disabled='true'] {
     cursor: default;
-    color: rgb(133, 133, 133);
-    background-color: rgb(215, 215, 215);
-    border: 1.5px solid rgb(175, 175, 175);
+    color: var(--disabled-color);
+    background-color: var(--disabled-bg-color);
+    border: 1.5px solid var(--disabled-border);
   }
 }
 
@@ -252,6 +313,9 @@ body {
   }
 }
 .cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   width: 25px;
   height: 25px;
   background-color: var(--bg-cell);
@@ -274,6 +338,9 @@ body {
       justify-content: center;
       align-items: center;
     }
+  }
+  &:hover {
+    cursor: pointer;
   }
 }
 .colHints {
@@ -298,6 +365,7 @@ body {
 .cellHint {
   display: flex;
   justify-content: center;
+  align-items: center;
   width: 25px;
   height: 25px;
   background-color: var(--bg-cell);
@@ -339,7 +407,7 @@ body {
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  background-color: rgba(#000000, 0.6);
+  background-color: var(--modal-bg);
   &.notActive {
     display: none;
   }
@@ -353,10 +421,12 @@ body {
   gap: 20px;
   height: 300px;
   width: 300px;
-  border-radius: 5px;
   transition: 0.5s;
   padding: 20px;
-  background-color: rgb(192, 192, 207);
+  background-color: var(--modal);
+}
+.contentModal {
+  text-align: center;
 }
 .table {
   border: 3px solid var(--border-cell);
@@ -369,7 +439,7 @@ body {
 }
 .headerRow {
   border: 1px solid var(--border-cell);
-  background-color: rgb(109, 109, 131);
+  background-color: var(--modal-row);
 }
 .th,
 .td {

@@ -51,8 +51,10 @@ export class NonogramsViews {
     this.menu = genElement('aside', { class: 'menu' }, [
       genElement('p', { class: 'settings' }, [
         genElement('h2', { class: 'titleSettings' }, ['Game settings:']),
-        this.selectLevel,
-        this.selectTemplate,
+        genElement('div', { class: 'buttonsSettingsMenu' }, [
+          this.selectLevel,
+          this.selectTemplate,
+        ]),
       ]),
       genElement('div', { class: 'buttonsMenu' }, [
         this.buttonRandom,
@@ -97,7 +99,7 @@ export class NonogramsViews {
 
   addThemeForBody() {
     this.model.themeLS === 'darkTheme' &&
-      this.root.classList.add(this.model.themeLS);
+      document.documentElement.setAttribute('data-theme', 'dark');
   }
 
   genLevel() {
@@ -294,6 +296,12 @@ export class NonogramsViews {
 
   genScoreTableModalContent() {
     const dataFromTable = this.model.tableLS;
+    console.log('dataFromTable', dataFromTable);
+    if (!dataFromTable.length) {
+      return genElement('div', { class: 'text' }, [
+        "You haven't solved any games",
+      ]);
+    }
     const sortDataFromTable = dataFromTable
       .slice()
       .sort(

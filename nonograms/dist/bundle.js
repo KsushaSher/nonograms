@@ -14,6 +14,60 @@ __webpack_require__.r(__webpack_exports__);
 
 /***/ }),
 
+/***/ "./nonograms/src/js/Modal.js":
+/*!***********************************!*\
+  !*** ./nonograms/src/js/Modal.js ***!
+  \***********************************/
+/***/ ((__unused_webpack_module, __webpack_exports__, __webpack_require__) => {
+
+__webpack_require__.r(__webpack_exports__);
+/* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   Modal: () => (/* binding */ Modal)
+/* harmony export */ });
+/* harmony import */ var _utils_genElement__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./utils/genElement */ "./nonograms/src/js/utils/genElement.js");
+
+
+class Modal {
+  constructor(rootModal) {
+    this.root = document.getElementsByTagName('body')[0];
+    this.rootModal = rootModal;
+  }
+
+  genModal(title, content) {
+    const closeButton = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_0__.genElement)('button', { class: 'buttonCloseModal' }, [
+      'OK',
+    ]);
+    closeButton.addEventListener('click', this.close);
+    const modal = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_0__.genElement)('div', { class: 'wrapperModal' }, [
+      (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_0__.genElement)('div', { class: 'modal' }, [
+        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_0__.genElement)('h3', { class: 'modalTitle' }, [title]),
+        content,
+        closeButton,
+      ]),
+    ]);
+    return modal;
+  }
+
+  open(title, content) {
+    const modal = this.genModal(title, content);
+    this.rootModal.append(modal);
+    this.root.classList.toggle('.noScroll');
+    modal.addEventListener('click', (e) => {
+      if (e.target.classList.contains('wrapperModal')) {
+        this.close();
+      }
+    });
+  }
+
+  close = () => {
+    this.root.classList.toggle('.noScroll');
+    this.rootModal.innerHTML = '';
+  };
+}
+
+
+/***/ }),
+
 /***/ "./nonograms/src/js/NonogramsController.js":
 /*!*************************************************!*\
   !*** ./nonograms/src/js/NonogramsController.js ***!
@@ -28,6 +82,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony import */ var _NonogramsViews__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./NonogramsViews */ "./nonograms/src/js/NonogramsViews.js");
 /* harmony import */ var _assets_audio_knopka_klik_mp3__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ../assets/audio/knopka-klik.mp3 */ "./nonograms/src/assets/audio/knopka-klik.mp3");
 /* harmony import */ var _assets_audio_zvuk_pobedyi_mp3__WEBPACK_IMPORTED_MODULE_3__ = __webpack_require__(/*! ../assets/audio/zvuk-pobedyi.mp3 */ "./nonograms/src/assets/audio/zvuk-pobedyi.mp3");
+/* harmony import */ var _constants__WEBPACK_IMPORTED_MODULE_4__ = __webpack_require__(/*! ./constants */ "./nonograms/src/js/constants.js");
+
 
 
 
@@ -47,16 +103,48 @@ class NonogramsController {
     this.view.buttonReset.addEventListener('click', this.resetGame);
     this.view.buttonSaveGame.addEventListener('click', this.saveGame);
     this.view.buttonContinue.addEventListener('click', this.continueGame);
+    this.view.buttonRandom.addEventListener('click', this.selectRandomGame);
+    this.view.buttonTheme.addEventListener('click', this.changeTheme);
+    this.view.buttonSolution.addEventListener('click', this.showSolution);
+    this.view.buttonScoreTable.addEventListener('click', this.showScoreTable);
     this.view.render();
+    this.view.addThemeForBody();
   }
+
+  showScoreTable = () => {
+    this.view.renderScoreTableModal();
+  };
+
+  showSolution = () => {
+    this.model.gameFinished = true;
+    this.model.gameStarted = false;
+    this.model.userMatrix = this.model.template.value;
+    this.view.renderGameField();
+    this.view.stopStopWatch(true); //
+    this.view.doActiveSaveGameAndReset();
+    // this.view.time = '00:00';
+  };
+
+  changeTheme = () => {
+    const hasAttribute = document.documentElement.hasAttribute('data-theme');
+    if (hasAttribute) {
+      document.documentElement.removeAttribute('data-theme');
+      localStorage.setItem(_constants__WEBPACK_IMPORTED_MODULE_4__.LS_KEY_THEME, '');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem(_constants__WEBPACK_IMPORTED_MODULE_4__.LS_KEY_THEME, 'darkTheme');
+    }
+    this.model.themeLS = localStorage.getItem(_constants__WEBPACK_IMPORTED_MODULE_4__.LS_KEY_THEME);
+  };
+
   resetGame = () => {
     this.model.gameFinished = false;
     this.model.gameStarted = false;
     this.model.userMatrix = this.model.resetUserMatrix();
     this.view.renderGameField();
-    this.view.stopStopWatch(true);
-    this.view.wrapperNewButtons.innerHTML = '';
-    this.view.message.innerHTML = '';
+    this.view.stopStopWatch(true); //
+    this.view.time = '00:00';
+    this.view.doActiveSaveGameAndReset();
   };
 
   saveGame = () => {
@@ -65,32 +153,37 @@ class NonogramsController {
         level: this.model.level,
         template: this.model.template,
         userMatrix: this.model.userMatrix,
-        gameStarted: this.model.gameStarted,
+        // gameStarted: this.model.gameStarted, // убрать
         sec: this.view.sec,
         min: this.view.min,
         time: this.view.time,
       };
-      localStorage.setItem('savedGame', JSON.stringify(infoAboutGame));
-      const getSavedItem = localStorage.getItem('savedGame');
-      console.log('getSavedItem:', JSON.parse(getSavedItem));
+      localStorage.setItem(_constants__WEBPACK_IMPORTED_MODULE_4__.LS_KEY_SAVED_GAME, JSON.stringify(infoAboutGame));
+      this.model.savedGameLS = JSON.parse(
+        localStorage.getItem(_constants__WEBPACK_IMPORTED_MODULE_4__.LS_KEY_SAVED_GAME)
+      );
+      this.view.renderContinueButton();
     }
   };
 
   continueGame = () => {
-    const getSavedItem = JSON.parse(localStorage.getItem('savedGame'));
-
-    this.model.level = getSavedItem.level;
+    this.model.gameStarted = false;
+    this.view.stopStopWatch(true);
+    const getSavedItem = this.model.savedGameLS;
+    this.model.level = +getSavedItem.level;
     this.model.template = getSavedItem.template;
-    this.model.userMatrix = getSavedItem.userMatrix;
-    this.model.gameStarted = getSavedItem.gameStarted;
-    this.model.gameFinished = getSavedItem.gameFinished;
+    this.model.userMatrix = JSON.parse(JSON.stringify(getSavedItem.userMatrix));
     this.view.sec = getSavedItem.sec;
     this.view.min = getSavedItem.min;
     this.view.time = getSavedItem.time;
 
-    this.view.renderNewButtons();
+    this.model.gameFinished = false;
+
+    this.view.renderOptionsSelectLevel();
+    this.view.renderOptionsSelectTemplate();
     this.view.renderGameField();
-    this.view.genStopWatch();
+
+    this.view.doActiveSaveGameAndReset();
   };
 
   changeLevel = (event) => {
@@ -101,22 +194,21 @@ class NonogramsController {
   };
 
   changeTemplate = (event) => {
-    this.model.template =
-      this.model.getTemplatesByLevel()[event.target.value].value;
+    const templates = this.model.getTemplatesByLevel();
+    const template = templates.find((item) => item.name === event.target.value);
+    this.model.template = template;
     this.resetGame();
   };
 
   clickCell = (event) => {
     if (event.target.classList.contains('cell')) {
-      if (!this.model.gameStarted) {
-        this.view.genStopWatch();
-        this.view.renderNewButtons();
-        this.model.gameStarted = true;
-      }
       if (this.model.gameFinished) {
         return;
       }
-
+      if (!this.model.gameStarted) {
+        this.view.renderStopWatch();
+        this.model.gameStarted = true;
+      }
       this.playAudioClick();
       const [row, col] = event.target.getAttribute('data-key').split('-');
       const currentCell = this.model.userMatrix[row][col];
@@ -124,15 +216,31 @@ class NonogramsController {
       this.view.doActiveCell([row, col]);
       const isValid = this.model.checkUserInput();
       if (isValid) {
-        this.model.gameFinished = true;
-        this.playAudioWin();
-        this.view.showMessage(
-          `Great! You have solved the nonogram in ${this.view.time} seconds!`
-        );
-        this.view.stopStopWatch();
+        this.win();
       }
-      console.log('userMatrix', this.model.userMatrix);
+      this.view.doActiveSaveGameAndReset(); //
     }
+  };
+
+  win = () => {
+    this.model.gameStarted = false;
+    this.model.gameFinished = true;
+    this.playAudioWin();
+    this.view.renderMessageModal();
+    this.view.stopStopWatch();
+    this.view.doActiveSaveGameAndReset(); //
+    const infoAboutWinGame = {
+      title: this.model.template.name,
+      level: this.model.level,
+      time: this.view.time,
+    };
+    this.model.tableLS.unshift(infoAboutWinGame);
+    this.model.tableLS.length > 5 && this.model.tableLS.pop();
+    localStorage.setItem(
+      _constants__WEBPACK_IMPORTED_MODULE_4__.LS_KEY_SCORE_TABLE,
+      JSON.stringify(this.model.tableLS)
+    );
+    this.model.time = '00:00';
   };
 
   rightClickCell = (event) => {
@@ -140,12 +248,13 @@ class NonogramsController {
       event.preventDefault();
       this.playAudioClick();
       const [row, col] = event.target.getAttribute('data-key').split('-');
-      // const currentCell = this.model.userMatrix[row][col];
-      // this.model.userMatrix[row][col] = currentCell === 1 ? 0 : 1;
       this.model.userMatrix[row][col] = 'x';
       this.view.closeCell([row, col]);
+      const isValid = this.model.checkUserInput();
+      if (isValid) {
+        this.win();
+      }
     }
-    console.log('userMatrix', this.model.userMatrix);
   };
 
   playAudioClick() {
@@ -156,6 +265,15 @@ class NonogramsController {
     const createdAudioWin = new Audio(_assets_audio_zvuk_pobedyi_mp3__WEBPACK_IMPORTED_MODULE_3__);
     createdAudioWin.play();
   }
+  selectRandomGame = () => {
+    this.model.level = this.model.genRandomLevel();
+    this.model.template = this.model.genRandomTemplate();
+    this.model.userMatrix = this.model.resetUserMatrix();
+
+    this.view.renderOptionsSelectLevel();
+    this.view.renderOptionsSelectTemplate();
+    this.view.renderGameField();
+  };
 }
 
 
@@ -181,12 +299,15 @@ class NonogramsModel {
     this.userMatrix = this.resetUserMatrix(0);
     this.gameStarted = false;
     this.gameFinished = false;
+    this.tableLS = JSON.parse(localStorage.getItem(_constants__WEBPACK_IMPORTED_MODULE_0__.LS_KEY_SCORE_TABLE) || '[]');
+    this.themeLS = localStorage.getItem(_constants__WEBPACK_IMPORTED_MODULE_0__.LS_KEY_THEME);
+    this.savedGameLS = JSON.parse(localStorage.getItem(_constants__WEBPACK_IMPORTED_MODULE_0__.LS_KEY_SAVED_GAME));
   }
 
   getFirstTemplateByLevel() {
-    if (this.level == 5) return _constants__WEBPACK_IMPORTED_MODULE_0__.TEMPLATES_EASY.sharp.value;
-    if (this.level == 10) return _constants__WEBPACK_IMPORTED_MODULE_0__.TEMPLATES_MEDIUM['design 1'].value;
-    if (this.level == 15) return _constants__WEBPACK_IMPORTED_MODULE_0__.TEMPLATES_HARD['smiley 1'].value;
+    if (this.level == 5) return _constants__WEBPACK_IMPORTED_MODULE_0__.TEMPLATES_EASY[0];
+    if (this.level == 10) return _constants__WEBPACK_IMPORTED_MODULE_0__.TEMPLATES_MEDIUM[0];
+    if (this.level == 15) return _constants__WEBPACK_IMPORTED_MODULE_0__.TEMPLATES_HARD[0];
   }
 
   getTemplatesByLevel() {
@@ -195,15 +316,15 @@ class NonogramsModel {
     if (this.level == 15) return _constants__WEBPACK_IMPORTED_MODULE_0__.TEMPLATES_HARD;
   }
   getHints() {
-    const template = this.template;
+    const templateValue = this.template.value;
     const columnHints = [];
     const rowHints = [];
     //iterate columns
-    for (let i = 0; i < template[0].length; i++) {
+    for (let i = 0; i < templateValue[0].length; i++) {
       const arrayColumnHints = [];
       let sum = 0;
-      for (let j = 0; j < template.length; j++) {
-        if (template[j][i] === 1) {
+      for (let j = 0; j < templateValue.length; j++) {
+        if (templateValue[j][i] === 1) {
           sum += 1;
         } else {
           if (sum > 0) {
@@ -218,11 +339,11 @@ class NonogramsModel {
       columnHints.push(arrayColumnHints);
     }
     //iterate rows
-    for (let i = 0; i < template.length; i++) {
+    for (let i = 0; i < templateValue.length; i++) {
       const arrayRowHints = [];
       let sum = 0;
-      for (let j = 0; j < template[i].length; j++) {
-        if (template[i][j] === 1) {
+      for (let j = 0; j < templateValue[i].length; j++) {
+        if (templateValue[i][j] === 1) {
           sum += 1;
         } else {
           if (sum > 0) {
@@ -268,7 +389,22 @@ class NonogramsModel {
         return 0;
       });
     });
-    return clearUserMatrix.flat().join(',') === this.template.flat().join(',');
+    return (
+      clearUserMatrix.flat().join(',') === this.template.value.flat().join(',')
+    );
+  }
+
+  genRandomLevel() {
+    const levels = Object.values(_constants__WEBPACK_IMPORTED_MODULE_0__.LEVELS);
+    const randomLevel = levels.slice().sort(() => Math.random() - 0.5)[0];
+    return randomLevel;
+  }
+  genRandomTemplate() {
+    const templatesByLevel = this.getTemplatesByLevel();
+    const randomTemplate = templatesByLevel
+      .slice()
+      .sort(() => Math.random() - 0.5)[0];
+    return randomTemplate;
   }
 }
 
@@ -287,6 +423,8 @@ __webpack_require__.r(__webpack_exports__);
 /* harmony export */ });
 /* harmony import */ var _constants__WEBPACK_IMPORTED_MODULE_0__ = __webpack_require__(/*! ./constants */ "./nonograms/src/js/constants.js");
 /* harmony import */ var _utils_genElement__WEBPACK_IMPORTED_MODULE_1__ = __webpack_require__(/*! ./utils/genElement */ "./nonograms/src/js/utils/genElement.js");
+/* harmony import */ var _Modal__WEBPACK_IMPORTED_MODULE_2__ = __webpack_require__(/*! ./Modal */ "./nonograms/src/js/Modal.js");
+
 
 
 
@@ -298,73 +436,131 @@ class NonogramsViews {
     this.timer = null;
     this.time = '00:00';
     this.root = document.getElementsByTagName('body')[0];
+    this.modalRoot = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'modalRoot' }, []);
+    this.modal = new _Modal__WEBPACK_IMPORTED_MODULE_2__.Modal(this.modalRoot);
     this.buttonRandom = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('button', { class: 'randomGame' }, [
       'Random game',
     ]);
-    this.buttonContinue = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('button', { class: 'buttonContinue' }, [
-      'Continue last game',
+    this.buttonContinue = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
+      'button',
+      {
+        class: 'buttonContinue',
+        ...(!this.model.savedGameLS && { disabled: true }),
+      },
+      ['Continue last game']
+    );
+    this.buttonSolution = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('button', { class: 'buttonSolution' }, [
+      'Solution',
     ]);
+    this.buttonScoreTable = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
+      'button',
+      { class: 'buttonScoreTable' },
+      []
+    );
     this.selectLevel = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('label', { class: 'levelLabel' }, [
       'Level: ',
-      (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('select', { class: 'level' }, [
-        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('option', { value: _constants__WEBPACK_IMPORTED_MODULE_0__.LEVELS.easy, selected: true }, ['easy']),
-        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('option', { value: _constants__WEBPACK_IMPORTED_MODULE_0__.LEVELS.medium }, ['medium']),
-        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('option', { value: _constants__WEBPACK_IMPORTED_MODULE_0__.LEVELS.hard }, ['hard']),
-      ]),
+      this.genLevel(),
     ]);
     this.selectTemplate = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('label', { class: 'templateLabel' }, [
       'Template: ',
       this.genOptionsSelectTemplate(),
     ]);
+    this.buttonTheme = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('button', { class: 'buttonTheme' }, []);
     this.leftSide = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'leftSide' }, [
-      this.buttonRandom,
-      this.buttonContinue,
+      (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('h1', { class: 'title' }, ['NONOGRAMS']),
     ]);
     this.rightSide = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'rightSide' }, [
-      this.selectLevel,
-      this.selectTemplate,
+      this.buttonTheme,
+      this.buttonScoreTable,
     ]);
-    this.message = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'message' }, ['']);
     this.stopWatch = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'stopWatch' }, ['']);
+    this.menu = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('aside', { class: 'menu' }, [
+      (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('p', { class: 'settings' }, [
+        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('h2', { class: 'titleSettings' }, ['Game settings:']),
+        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'buttonsSettingsMenu' }, [
+          this.selectLevel,
+          this.selectTemplate,
+        ]),
+      ]),
+      (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'buttonsMenu' }, [
+        this.buttonRandom,
+        this.buttonContinue,
+      ]),
+      this.buttonSolution,
+    ]);
     this.wrapperField = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'wrapperField' }, [
       this.genGameField(),
     ]);
+    this.buttonReset = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
+      'button',
+      {
+        class: 'buttonReset',
+        ...(!this.model.gameStarted && { disabled: true }),
+      },
+      ['Reset game']
+    );
+    this.buttonSaveGame = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
+      'button',
+      {
+        class: 'buttonSaveGame',
+        ...(!this.model.gameStarted && { disabled: true }),
+      },
+      ['Save game']
+    );
     this.wrapperNewButtons = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'wrapperNewButtons' }, [
-      '',
+      this.buttonReset,
+      this.buttonSaveGame,
     ]);
-    this.buttonReset = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('button', { class: 'buttonReset' }, [
-      'Reset game',
-    ]);
-    this.buttonSaveGame = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('button', { class: 'buttonSaveGame' }, [
-      'Save game',
-    ]);
-    this.header = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'headerWrapper' }, [
+    this.header = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('header', { class: 'header' }, [
       this.leftSide,
       this.rightSide,
     ]);
     this.main = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('main', { class: 'main' }, [
-      this.wrapperNewButtons,
-      this.message,
       this.wrapperField,
       this.stopWatch,
+      this.wrapperNewButtons,
     ]);
+    this.root.append(this.modalRoot, this.header, this.menu, this.main);
   }
 
-  renderNewButtons() {
-    this.wrapperNewButtons.innerHTML = '';
-    this.wrapperNewButtons.append(this.buttonReset);
-    this.wrapperNewButtons.append(this.buttonSaveGame);
+  addThemeForBody() {
+    this.model.themeLS === 'darkTheme' &&
+      document.documentElement.setAttribute('data-theme', 'dark');
+  }
+
+  genLevel() {
+    return (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
+      'select',
+      {
+        class: 'level',
+      },
+      Object.keys(_constants__WEBPACK_IMPORTED_MODULE_0__.LEVELS).map((key) =>
+        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
+          'option',
+          {
+            value: _constants__WEBPACK_IMPORTED_MODULE_0__.LEVELS[key],
+            ...(this.model.level == _constants__WEBPACK_IMPORTED_MODULE_0__.LEVELS[key] && { selected: 'selected' }),
+          },
+          [key]
+        )
+      )
+    );
   }
 
   genOptionsSelectTemplate() {
-    const templates = Object.values(this.model.getTemplatesByLevel());
+    const templates = this.model.getTemplatesByLevel();
     return (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
       'select',
       { class: 'template' },
-      templates.map((item, index) =>
+      templates.map((item) =>
         (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)(
           'option',
-          { value: item.name, ...(index === 0 && { selected: true }) },
+          {
+            value: item.name,
+            ...(this.model.template.name === item.name && {
+              selected: 'selected',
+            }),
+          },
           [item.name]
         )
       )
@@ -397,7 +593,6 @@ class NonogramsViews {
     const genMatrixNode = () => {
       const contentCell = (i, j) => {
         const userMatrix = this.model.userMatrix;
-        // console.log('userMatrix:', userMatrix);
         if (userMatrix[i][j] == 1) {
           return 'active';
         } else if (userMatrix[i][j] === 'x') {
@@ -427,6 +622,7 @@ class NonogramsViews {
           )
         )
       );
+
       return playingField;
     };
     const field = genMatrixNode();
@@ -450,14 +646,8 @@ class NonogramsViews {
     cell.classList.remove('active');
   }
 
-  showMessage(message) {
-    this.message.innerHTML = '';
-    this.message.append(message);
-  }
-
   genStopWatch() {
     this.stopWatch.textContent = this.time;
-
     const updateStopWatch = () => {
       this.sec++;
       if (this.sec >= 60) {
@@ -469,8 +659,12 @@ class NonogramsViews {
       this.time = twoDigitMin + ':' + twoDigitSec;
       this.stopWatch.textContent = this.time;
     };
-    // if (this.sec === 0 && this.sec === 0) updateStopWatch();
     this.timer = setInterval(updateStopWatch, 1000);
+  }
+
+  renderStopWatch() {
+    this.stopWatch.innerHTML = '';
+    this.genStopWatch();
   }
 
   stopStopWatch(clear) {
@@ -482,14 +676,96 @@ class NonogramsViews {
     }
   }
 
+  renderOptionsSelectLevel() {
+    this.selectLevel.innerHTML = '';
+    this.selectLevel.append('Level: ', this.genLevel());
+  }
+
   renderOptionsSelectTemplate() {
     this.selectTemplate.innerHTML = '';
     this.selectTemplate.append('Template: ', this.genOptionsSelectTemplate());
   }
 
+  renderContinueButton() {
+    //изменить название
+    this.model.savedGameLS
+      ? this.buttonContinue.removeAttribute('disabled')
+      : this.buttonContinue.setAttribute('disabled');
+  }
+
+  doActiveSaveGameAndReset() {
+    this.model.gameStarted
+      ? this.buttonSaveGame.removeAttribute('disabled')
+      : this.buttonSaveGame.setAttribute('disabled', 'true');
+
+    if (!this.model.gameStarted && !this.model.gameFinished) {
+      this.buttonReset.setAttribute('disabled', 'true');
+    } else {
+      this.buttonReset.removeAttribute('disabled');
+    }
+  }
+
   renderGameField() {
     this.wrapperField.innerHTML = '';
     this.wrapperField.append(this.genGameField());
+  }
+
+  genWinMessageModalContent() {
+    return (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'contentModal' }, [
+      `Great! You have solved the nonogram in ${this.time} seconds!`,
+    ]);
+  }
+
+  renderMessageModal() {
+    this.modal.open('Congratulations!', this.genWinMessageModalContent());
+  }
+
+  genScoreTableModalContent() {
+    const dataFromTable = this.model.tableLS;
+    console.log('dataFromTable', dataFromTable);
+    if (!dataFromTable.length) {
+      return (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'text' }, [
+        "You haven't solved any games",
+      ]);
+    }
+    const sortDataFromTable = dataFromTable
+      .slice()
+      .sort(
+        (a, b) =>
+          b.time.slice(0, 2) +
+          b.time.slice(3) -
+          (a.time.slice(0, 2) + a.time.slice(3))
+      );
+
+    const getKey = (value) =>
+      Object.keys(_constants__WEBPACK_IMPORTED_MODULE_0__.LEVELS).find((key) => _constants__WEBPACK_IMPORTED_MODULE_0__.LEVELS[key] == value);
+
+    const genTableData = () => {
+      return sortDataFromTable.map((item) => {
+        return (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('tr', { class: 'bodyRow' }, [
+          (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('td', { class: 'td' }, [item.title]),
+          (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('td', { class: 'td' }, [getKey(item.level)]),
+          (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('td', { class: 'td' }, [item.time]),
+        ]);
+      });
+    };
+
+    const table = (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('table', { class: 'table' }, [
+      (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('thead', { class: 'thead' }, [
+        (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('tr', { class: 'headerRow' }, [
+          (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('th', { class: 'th' }, ['title']),
+          (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('th', { class: 'th' }, ['level']),
+          (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('th', { class: 'th' }, ['time']),
+        ]),
+      ]),
+      (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('tbody', { class: 'tbody' }, genTableData()),
+    ]);
+
+    return (0,_utils_genElement__WEBPACK_IMPORTED_MODULE_1__.genElement)('div', { class: 'contentModal' }, [table]);
+  }
+
+  renderScoreTableModal() {
+    this.modal.open('Score table:', this.genScoreTableModalContent());
   }
 
   render() {
@@ -510,53 +786,27 @@ class NonogramsViews {
 
 __webpack_require__.r(__webpack_exports__);
 /* harmony export */ __webpack_require__.d(__webpack_exports__, {
+/* harmony export */   ALL_TEMPLATES: () => (/* binding */ ALL_TEMPLATES),
 /* harmony export */   LEVELS: () => (/* binding */ LEVELS),
+/* harmony export */   LS_KEY_SAVED_GAME: () => (/* binding */ LS_KEY_SAVED_GAME),
+/* harmony export */   LS_KEY_SCORE_TABLE: () => (/* binding */ LS_KEY_SCORE_TABLE),
+/* harmony export */   LS_KEY_THEME: () => (/* binding */ LS_KEY_THEME),
 /* harmony export */   TEMPLATES_EASY: () => (/* binding */ TEMPLATES_EASY),
 /* harmony export */   TEMPLATES_HARD: () => (/* binding */ TEMPLATES_HARD),
 /* harmony export */   TEMPLATES_MEDIUM: () => (/* binding */ TEMPLATES_MEDIUM)
 /* harmony export */ });
-const TEMPLATES_EASY = {
-  sharp: {
-    name: 'sharp',
+const TEMPLATES_EASY = [
+  {
+    name: 'boomerang',
     value: [
-      [0, 1, 0, 1, 0],
-      [1, 1, 1, 1, 1],
-      [0, 1, 0, 1, 0],
-      [1, 1, 1, 1, 1],
-      [0, 1, 0, 1, 0],
+      [1, 1, 0, 0, 0],
+      [1, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0],
     ],
   },
-  percent: {
-    name: 'percent',
-    value: [
-      [1, 1, 0, 0, 1],
-      [1, 1, 0, 1, 0],
-      [0, 0, 1, 0, 0],
-      [0, 1, 0, 1, 1],
-      [1, 0, 0, 1, 1],
-    ],
-  },
-  snowflake: {
-    name: 'snowflake',
-    value: [
-      [1, 0, 1, 0, 1],
-      [0, 1, 1, 1, 0],
-      [1, 1, 1, 1, 1],
-      [0, 1, 1, 1, 0],
-      [1, 0, 1, 0, 1],
-    ],
-  },
-  rhombus: {
-    name: 'rhombus',
-    value: [
-      [0, 0, 1, 0, 0],
-      [0, 1, 1, 1, 0],
-      [1, 1, 1, 1, 1],
-      [0, 1, 1, 1, 0],
-      [0, 0, 1, 0, 0],
-    ],
-  },
-  snake: {
+  {
     name: 'snake',
     value: [
       [1, 1, 1, 1, 1],
@@ -566,188 +816,228 @@ const TEMPLATES_EASY = {
       [1, 1, 1, 1, 1],
     ],
   },
-};
-const TEMPLATES_MEDIUM = {
-  'design 1': {
-    name: 'design 1',
+  {
+    name: 'snowflake',
     value: [
-      [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
-      [0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
-      [0, 0, 1, 1, 0, 0, 1, 1, 0, 0],
-      [0, 1, 1, 0, 0, 0, 0, 1, 1, 0],
-      [1, 1, 0, 0, 1, 1, 0, 0, 1, 1],
-      [1, 1, 0, 0, 1, 1, 0, 0, 1, 1],
-      [0, 1, 1, 0, 0, 0, 0, 1, 1, 0],
-      [0, 0, 1, 1, 0, 0, 1, 1, 0, 0],
-      [0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
-      [0, 0, 0, 0, 1, 1, 0, 0, 0, 0],
+      [1, 0, 1, 0, 1],
+      [0, 1, 1, 1, 0],
+      [1, 1, 1, 1, 1],
+      [0, 1, 1, 1, 0],
+      [1, 0, 1, 0, 1],
     ],
   },
-  'design 2': {
-    name: 'design 2',
+  {
+    name: 'rhombus',
+    value: [
+      [0, 0, 1, 0, 0],
+      [0, 1, 1, 1, 0],
+      [1, 1, 1, 1, 1],
+      [0, 1, 1, 1, 0],
+      [0, 0, 1, 0, 0],
+    ],
+  },
+  {
+    name: 'castle',
+    value: [
+      [1, 0, 1, 0, 1],
+      [1, 1, 1, 1, 1],
+      [0, 1, 1, 1, 0],
+      [0, 1, 0, 1, 0],
+      [0, 1, 1, 1, 0],
+    ],
+  },
+];
+const TEMPLATES_MEDIUM = [
+  {
+    name: 'cross',
+    value: [
+      [0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
+      [0, 0, 0, 1, 0, 0, 1, 0, 0, 0],
+      [0, 0, 0, 1, 0, 0, 1, 0, 0, 0],
+      [1, 1, 1, 1, 0, 0, 1, 1, 1, 1],
+      [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 0, 0, 0, 0, 0, 1],
+      [1, 1, 1, 1, 0, 0, 1, 1, 1, 1],
+      [0, 0, 0, 1, 0, 0, 1, 0, 0, 0],
+      [0, 0, 0, 1, 0, 0, 1, 0, 0, 0],
+      [0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
+    ],
+  },
+  {
+    name: 'percent',
     value: [
       [0, 0, 0, 0, 1, 0, 0, 1, 1, 1],
       [0, 1, 1, 0, 1, 0, 0, 1, 1, 1],
       [0, 1, 1, 0, 1, 0, 0, 1, 1, 1],
-      [0, 0, 0, 0, 1, 0, 0, 0, 0, 0],
-      [1, 1, 1, 1, 1, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 1, 1, 1, 1, 1],
-      [0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+      [0, 0, 0, 0, 1, 0, 0, 1, 1, 1],
+      [1, 1, 1, 1, 1, 0, 0, 1, 1, 1],
+      [1, 1, 1, 0, 0, 1, 1, 1, 1, 1],
+      [1, 1, 1, 0, 0, 1, 0, 0, 0, 0],
       [1, 1, 1, 0, 0, 1, 0, 1, 1, 0],
       [1, 1, 1, 0, 0, 1, 0, 1, 1, 0],
       [1, 1, 1, 0, 0, 1, 0, 0, 0, 0],
     ],
   },
-  'design 3': {
-    name: 'design 3',
+  {
+    name: 'flag',
     value: [
-      [0, 0, 0, 1, 0, 1, 1, 0, 0, 0],
-      [0, 0, 0, 1, 0, 1, 1, 0, 0, 0],
-      [0, 0, 0, 1, 0, 1, 1, 0, 0, 0],
-      [0, 0, 0, 1, 0, 1, 1, 0, 0, 0],
-      [1, 1, 1, 1, 0, 0, 0, 0, 0, 0],
-      [0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
-      [0, 0, 0, 1, 1, 0, 1, 0, 0, 0],
-      [0, 0, 0, 1, 1, 0, 1, 0, 0, 0],
-      [0, 0, 0, 1, 1, 0, 1, 0, 0, 0],
-      [0, 0, 0, 1, 1, 0, 1, 0, 0, 0],
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 0, 0, 0, 1, 1, 0, 0, 0, 1],
+      [1, 0, 0, 0, 1, 1, 0, 0, 0, 1],
+      [1, 0, 0, 0, 1, 1, 0, 0, 0, 1],
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0],
     ],
   },
-  'design 4': {
-    name: 'design 4',
+  {
+    name: 'chess',
     value: [
-      [1, 1, 1, 1, 0, 0, 1, 1, 1, 1],
-      [1, 0, 0, 1, 0, 0, 1, 0, 0, 1],
+      [1, 1, 1, 0, 0, 0, 0, 1, 1, 1],
+      [1, 0, 1, 0, 0, 0, 0, 1, 0, 1],
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
       [0, 0, 0, 1, 0, 0, 1, 0, 0, 0],
       [0, 0, 0, 1, 0, 0, 1, 0, 0, 0],
-      [0, 0, 0, 1, 0, 0, 1, 0, 0, 0],
-      [0, 0, 0, 1, 0, 0, 1, 0, 0, 0],
+      [0, 0, 0, 1, 1, 1, 1, 0, 0, 0],
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-      [1, 0, 0, 1, 0, 0, 1, 0, 0, 1],
-      [1, 1, 1, 1, 0, 0, 1, 1, 1, 1],
+      [1, 0, 1, 0, 0, 0, 0, 1, 0, 1],
+      [1, 1, 1, 0, 0, 0, 0, 1, 1, 1],
     ],
   },
-  'design 5': {
-    name: 'design 5',
+  {
+    name: 'yin yang',
     value: [
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-      [0, 1, 1, 0, 0, 0, 0, 0, 0, 1],
-      [0, 0, 1, 1, 0, 0, 1, 1, 0, 1],
-      [0, 0, 0, 1, 1, 0, 0, 1, 0, 1],
-      [0, 0, 0, 0, 1, 1, 0, 0, 0, 1],
-      [0, 0, 0, 0, 0, 1, 1, 0, 0, 1],
-      [0, 0, 1, 0, 0, 0, 1, 1, 0, 1],
-      [0, 0, 1, 1, 0, 0, 0, 1, 1, 1],
-      [0, 0, 0, 0, 0, 0, 0, 0, 1, 1],
+      [0, 1, 1, 1, 1, 1, 0, 0, 0, 1],
+      [0, 0, 1, 1, 1, 1, 0, 0, 0, 1],
+      [0, 0, 0, 1, 1, 1, 0, 0, 0, 1],
+      [0, 0, 0, 0, 1, 1, 1, 1, 1, 1],
+      [0, 0, 0, 0, 0, 1, 1, 1, 1, 1],
+      [0, 1, 1, 1, 0, 0, 1, 1, 1, 1],
+      [0, 1, 1, 1, 0, 0, 0, 1, 1, 1],
+      [0, 1, 1, 1, 0, 0, 0, 0, 1, 1],
       [0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
     ],
   },
-};
-const TEMPLATES_HARD = {
-  'smiley 1': {
-    name: 'smiley 1',
+];
+const TEMPLATES_HARD = [
+  {
+    name: 'fork',
     value: [
-      [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0],
-      [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-      [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
-      [0, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0],
-      [1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1],
-      [1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-      [1, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 1],
-      [1, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1],
-      [1, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 1],
-      [1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1],
-      [0, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 0],
-      [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
-      [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
-      [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0],
-    ],
-  },
-  'smiley 2': {
-    name: 'smiley 2',
-    value: [
-      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-      [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
-      [1, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 1, 1],
-      [1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1],
-      [1, 0, 0, 1, 0, 1, 1, 0, 1, 1, 0, 1, 0, 0, 1],
-      [1, 0, 0, 0, 0, 1, 1, 0, 1, 1, 0, 0, 0, 0, 1],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-      [1, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1],
-      [1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 1],
-      [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
       [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1],
-      [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
-      [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
-      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-    ],
-  },
-  'smiley 3': {
-    name: 'smiley 3',
-    value: [
-      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-      [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
-      [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
       [1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1],
-      [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1],
-      [1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 0, 1, 1, 1, 1],
-      [1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 1, 0, 0, 1],
-      [1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-      [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
-      [1, 0, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0, 1],
-      [1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1],
-      [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
-      [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
+      [1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1],
+      [1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1],
+      [1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1],
+      [1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1],
+      [1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1],
+      [1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1],
+      [1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1],
+      [1, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 0, 0, 1, 1],
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0],
     ],
   },
-  'smiley 4': {
-    name: 'smiley 4',
+  {
+    name: 'star',
     value: [
-      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-      [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
-      [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
-      [1, 1, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 1, 1],
-      [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
-      [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-      [1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1],
-      [1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1],
-      [1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 1],
-      [1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 1],
-      [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
-      [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
-      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 1, 1, 1, 1, 1, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0],
+      [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
+      [0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0],
+      [1, 1, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 1, 1, 1],
+      [0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0],
+      [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
+      [0, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
+      [0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0],
     ],
   },
-  'smiley 5': {
-    name: 'smiley 5',
+  {
+    name: 'at',
     value: [
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
-      [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
-      [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
-      [1, 1, 0, 0, 0, 0, 1, 1, 1, 0, 0, 0, 0, 1, 1],
-      [1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1],
-      [1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1],
       [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
       [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
       [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1],
-      [1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1],
-      [1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1],
+      [1, 0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      [1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0],
+      [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0, 0],
+    ],
+  },
+  {
+    name: 'scull',
+    value: [
+      [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
+      [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
+      [0, 0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 0, 0],
+      [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 1, 1],
       [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1],
-      [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
-      [1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1],
+      [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1],
+      [1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1],
+      [1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1],
+      [1, 1, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 1, 1],
+      [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1],
+      [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1],
+      [1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1],
       [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1],
+      [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0],
+      [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0],
     ],
   },
-};
+  {
+    name: 'mario',
+    value: [
+      [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+      [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0],
+      [0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0],
+      [0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0],
+      [0, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 0],
+      [0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0],
+      [1, 1, 1, 1, 0, 1, 1, 1, 1, 1, 0, 1, 1, 1, 1],
+      [1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 0, 1, 1, 1],
+      [1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1],
+      [1, 1, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 1, 1],
+      [1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1],
+      [0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0],
+      [0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 0],
+      [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+      [0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0],
+    ],
+  },
+];
+
+const ALL_TEMPLATES = [
+  ...TEMPLATES_EASY,
+  ...TEMPLATES_MEDIUM,
+  ...TEMPLATES_HARD,
+];
 
 const LEVELS = { easy: 5, medium: 10, hard: 15 };
+
+const LS_KEY_SCORE_TABLE = 'scoreTable';
+const LS_KEY_THEME = 'theme';
+const LS_KEY_SAVED_GAME = 'savedGame';
 
 
 /***/ }),
