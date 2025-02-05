@@ -196,6 +196,13 @@ export class NonogramsController {
     this.model.level = this.model.genRandomLevel();
     this.model.template = this.model.genRandomTemplate();
     this.model.userMatrix = this.model.resetUserMatrix();
+    this.view.time = '00:00';
+    this.view.sec = 0;
+    this.view.min = 0;
+
+    this.view.stopStopWatch(true);
+    this.model.gameStarted = false;
+    this.model.gameFinished = false;
 
     this.view.renderOptionsSelectLevel();
     this.view.renderOptionsSelectTemplate();
