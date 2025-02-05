@@ -150,7 +150,7 @@ class NonogramsController {
     this.model.gameStarted = false;
     this.model.userMatrix = this.model.resetUserMatrix();
     this.view.renderGameField();
-    this.view.stopStopWatch(true); //
+    this.view.stopStopWatch(true);
     this.view.time = '00:00';
     this.view.doActiveSaveGameAndReset();
   };
@@ -276,11 +276,10 @@ class NonogramsController {
   selectRandomGame = () => {
     this.model.level = this.model.genRandomLevel();
     this.model.template = this.model.genRandomTemplate();
-    this.model.userMatrix = this.model.resetUserMatrix();
+    this.resetGame();
 
     this.view.renderOptionsSelectLevel();
     this.view.renderOptionsSelectTemplate();
-    this.view.renderGameField();
   };
 }
 
